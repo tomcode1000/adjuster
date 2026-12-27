@@ -10,11 +10,9 @@
 ![AgentMail](https://img.shields.io/badge/connector-AgentMail-111111)
 ![DeepSeek](https://img.shields.io/badge/connector-DeepSeek-4d6bfe)
 
-Costco, Target, Nike and The Home Depot all refund the difference if the price of something you bought drops within 14 to 30 days. Almost nobody claims it, because you have to remember to check every day until the window closes.
+If the price drops within 14 to 30 days of buying, Costco, Target, Nike and The Home Depot refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
-Adjuster is a personal agent that lives on a **Fly.io Sprite** and does the checking for you. You drop a receipt into **Box**. The agent reads it, works out the store's refund window, and files a note back beside the receipt: what it is watching and the last day to claim. Every morning it wakes itself and checks today's price, and the day the price drops it puts the claim together (receipt, today's price, the store's policy line and the message to send) in a Box folder and emails it to you.
-
-The keys to Box, email and the model stay in **Sprites connectors**. They never enter the Sprite, so nothing the agent reads (a receipt, a product page, an email) can make it leak them.
+Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, it wakes itself every morning to check the price, and the day it drops it hands you the claim. Its keys stay in **Sprites connectors**, never on the Sprite.
 
 **What that looks like:** on 27 December a Costco order confirmation went into `Adjuster/Receipts` in Box: a TCL 75" QM6K TV, $999.99 on 15 December. The agent on the Sprite read it, found Costco's 30-day window, and filed `demo-costco-tcl-75.status-1-watching.txt` beside it: *"the window closes on 2027-01-14 (18 days left)"*, with Costco's policy page. The receipt is a demo; [the product page](https://www.costco.com/p/-/4000364018) is real, and its live price that day was **$799.99**.
 
