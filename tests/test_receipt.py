@@ -159,3 +159,8 @@ def test_extract_text_unknown_type():
 
 def test_extract_text_is_capped():
     assert len(receipt.extract_text("r.txt", b"a" * 100_000)) == receipt.MAX_TEXT
+
+
+def test_order_word_is_not_an_order_number():
+    o = receipt.regex_read("COSTCO\nOrder Confirmation\nOrder Number: 1190388472\nTV $999.99\n")
+    assert o.order_no == "1190388472"

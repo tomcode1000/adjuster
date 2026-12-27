@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "label": "tests",
+  "message": "75 passed",
+  "color": "brightgreen",
+  "passed": 75,
+  "failed": 0,
+  "skipped": 0,
+  "generated_at": "2026-12-27T17:02:40+00:00"
+}

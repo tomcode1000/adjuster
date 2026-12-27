@@ -78,7 +78,7 @@ _MONEY = r"\$\s?(\d{1,3}(?:,\d{3})*|\d+)(\.\d{2})?"
 _SKIP_LINE = re.compile(r"(?i)\b(sub\s*total|total|tax|shipping|delivery fee|discount|savings|"
                         r"balance|change|tender|visa|mastercard|amex|paid|refund)\b")
 _ORDER = re.compile(r"(?i)\b(?:order|receipt|transaction|invoice)\s*(?:#|no\.?|number|id)?\s*[:#]?\s*"
-                    r"([A-Z0-9][A-Z0-9-]{4,})")
+                    r"((?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{4,})\b")  # a real number has a digit
 _URL = re.compile(r"https?://[^\s<>\"')\]]+")
 _MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 

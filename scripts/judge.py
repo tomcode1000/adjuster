@@ -1,0 +1,92 @@
+"""Check Adjuster's claims from a clone: no account, key or network needed.
+
+    python scripts/judge.py
+
+Prints PASS or FAIL for each claim and ends with "N of N passed".
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from adjuster import policies, receipt  # noqa: E402
+
+results: list[tuple[bool, str]] = []
+
+
+def check(ok: bool, claim: str, detail: str = "") -> None:
+    results.append((ok, claim))
+    print(f"{'PASS' if ok else 'FAIL'}  {claim}" + (f"\n      {detail}" if detail else ""))
+
+
+def sha1(s: str) -> str:
+    return hashlib.sha1(s.encode()).hexdigest()
+
+
+def runs() -> list[tuple[str, dict]]:
+    return [(p.name, json.loads(p.read_text(encoding="utf-8"))) for p in sorted((ROOT / "docs" / "runs").glob("*.json"))]
+
+
+def check_intake_run(name: str, r: dict) -> None:
+    up, back, out = r["receipt_upload"], r["read_back"], r["intake_output"]["processed"][0]
+    check(sha1(up["receipt_text"]) == up["box_sha1"],
+          f"{name}: the receipt saved here is byte for byte the file in Box",
+          f"sha1 {up['box_sha1']}")
+    check(sha1(back["status_note_text"]) == back["sha1_returned_by_box_on_upload"] == back["sha1_of_downloaded_bytes"],
+          f"{name}: the agent's status note in Box matches the sha1 Box returned, read back after upload",
+          f"sha1 {back['sha1_returned_by_box_on_upload']}")
+
+    run_day = date.fromisoformat(r["intake_output"]["today"])
+    plain = receipt.read(up["receipt_text"], ask=None, today=run_day)
+    same = (plain.store, plain.price_paid_cents, plain.missing()) == \
+           (out["store"], receipt.cents(out["price_paid"]), []) and f"order {plain.order_no}," in back["status_note_text"]
+    check(same, f"{name}: plain code (no model) reads the same store, order number "
+                "and price the agent used",
+          f"{plain.store}, order {plain.order_no}, paid {out['price_paid']}")
+
+    p = policies.load()[out["store"]]
+    end = p.window_end(date.fromisoformat(plain.bought))
+    days = (end - run_day).days
+    note = back["status_note_text"]
+    check(end.isoformat() == out["window_end"] and f"closes on {end.isoformat()} ({days} days left)" in note,
+          f"{name}: the refund deadline follows from {p.name}'s published {p.window_days}-day window",
+          f"bought {plain.bought} + {p.window_days} days = {end.isoformat()}; {days} days left on {run_day}")
+    check(p.source_url in note, f"{name}: the note cites {p.name}'s own policy page", p.source_url)
+
+
+def main() -> int:
+    for name, r in runs():
+        if "receipt_upload" in r:
+            check_intake_run(name, r)
+
+    table = policies.load()
+    bad = [p.name for p in table.values() if not (p.source_url.startswith("https://") and p.owns(p.source_url))]
+    check(not bad, f"every store window ({len(table)} stores) comes with a source on that store's own website",
+          ", ".join(f"{p.name} {p.window_days}d" for p in table.values()))
+
+    pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]{16,}|am_[A-Za-z0-9]{20,})")
+    leaks = [str(f.relative_to(ROOT)) for f in (ROOT / "adjuster").rglob("*.py") if pat.search(f.read_text(encoding="utf-8"))]
+    check(not leaks, "no API key anywhere in the agent's code: every call goes through a Sprites connector")
+
+    t = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=ROOT,
+                       capture_output=True, text=True)
+    m = re.search(r"(\d+) passed", t.stdout)
+    check(t.returncode == 0 and bool(m), f"the test suite passes ({m.group(1) if m else 0} tests)",
+          (t.stdout.strip().splitlines() or [""])[-1])
+
+    n = sum(ok for ok, _ in results)
+    print(f"\n{n} of {len(results)} passed")
+    return 0 if n == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -10,7 +10,8 @@
     "name": "demo-costco-tcl-75.txt",
     "box_file_id": "2682628850280",
     "box_sha1": "c20240428038205e0ed12df56319fec8ded77844",
-    "note": "demo receipt for a real Costco product page: https://www.costco.com/p/-/4000364018 (live price that day $799.99, in stock)"
+    "note": "demo receipt for a real Costco product page: https://www.costco.com/p/-/4000364018 (live price that day $799.99, in stock)",
+    "receipt_text": "COSTCO WHOLESALE  -  costco.com\nOrder Confirmation   (demo receipt for Adjuster)\nOrder Number: 1190388472\nOrder Date: December 15, 2026\nItem: TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV   1 @ $999.99\nItem #4000364018\nhttps://www.costco.com/p/-/4000364018\nSubtotal $999.99\nShipping $0.00\nTax $65.00\nOrder Total $1,064.99\n"
   },
   "intake_output": {
     "today": "2026-12-27",
@@ -39,7 +40,8 @@
     "box_file_id": "2682627370960",
     "sha1_returned_by_box_on_upload": "ce37f0ca7e34f6f3716b5eefe4a9b5918387033f",
     "sha1_of_downloaded_bytes": "ce37f0ca7e34f6f3716b5eefe4a9b5918387033f",
-    "match": true
+    "match": true,
+    "status_note_text": "Adjuster — 2026-12-27\n\nWatching: TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV\nCostco order 1190388472, paid $999.99 on 2026-12-15.\nCostco refunds the difference if the price drops within 30 days, so the window closes on 2027-01-14 (18 days left).\nI'll check the price every morning and file a claim here the day it drops.\n\nPolicy: https://customerservice.costco.com/app/answers/answer_view/a_id/9832\n"
   },
   "gateway_incident": "first attempt at 16:41Z returned 500 {\"error\":\"gateway error: :oauth_unreachable\"} from the Box connector (its token had expired at 16:39Z); it cleared by 16:43Z. The client now retries 5xx with backoff (tests/test_gateway.py)."
 }
