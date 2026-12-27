@@ -50,3 +50,14 @@ def test_lookalike_domain_does_not_match():
 
 def test_unknown_store_returns_none():
     assert policies.match("Walmart", "https://www.walmart.com/ip/1") is None
+
+
+def test_home_depot_is_a_launch_store():
+    p = policies.load()["homedepot"]
+    assert p.window_days == 30 and p.owns("https://www.homedepot.com/p/123")
+
+
+def test_store_names_match_loosely():
+    assert policies.match("The Home Depot").key == "homedepot"
+    assert policies.match("Home Depot").key == "homedepot"
+    assert policies.match("COSTCO WHOLESALE").key == "costco"

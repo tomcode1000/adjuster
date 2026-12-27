@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -44,12 +45,20 @@ def load(path: Path = TABLE) -> dict[str, Policy]:
             for k, v in raw.items()}
 
 
+def _norm(name: str | None) -> str:
+    """'The Home Depot' -> 'homedepot'; 'COSTCO WHOLESALE' -> 'costcowholesale'."""
+    s = (name or "").strip().lower()
+    s = s[4:] if s.startswith("the ") else s
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
 def match(store: str, url: str = "", table: dict[str, Policy] | None = None) -> Policy | None:
     """Find the policy by store name, falling back to the product URL's domain."""
     table = table or load()
-    s = (store or "").strip().lower()
+    s = _norm(store)
     for p in table.values():
-        if s and (s == p.key or s == p.name.lower()):
+        names = {p.key, _norm(p.name)}
+        if s and (s in names or any(s.startswith(n) for n in names)):
             return p
     for p in table.values():
         if url and p.owns(url):

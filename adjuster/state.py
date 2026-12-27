@@ -1,0 +1,90 @@
+"""The agent's working memory: SQLite on the Sprite's own durable disk.
+
+Box holds the owner's record; this holds what the agent needs to wake up and
+carry on (which Box files it has handled, which orders it is watching).
+"""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+DB_PATH = Path(os.environ.get("ADJUSTER_DB", Path.home() / "adjuster" / "state.db"))
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS files (
+  file_id TEXT PRIMARY KEY, name TEXT, origin TEXT, result TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  receipt_file_id TEXT, receipt_name TEXT,
+  store TEXT, item TEXT, order_no TEXT, price_paid_cents INTEGER,
+  bought TEXT, delivered TEXT, window_end TEXT, url TEXT,
+  status TEXT, status_seq INTEGER DEFAULT 1, created_at TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS mail (message_id TEXT PRIMARY KEY, result TEXT, at TEXT);
+"""
+
+ORDER_FIELDS = ("receipt_file_id", "receipt_name", "store", "item", "order_no", "price_paid_cents",
+                "bought", "delivered", "window_end", "url", "status")
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class State:
+    def __init__(self, path: Path | str = DB_PATH):
+        if str(path) != ":memory:":
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(str(path))
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+
+    # files seen in Box (receipts read, and files the agent wrote itself)
+    def file_known(self, file_id: str) -> bool:
+        return self.db.execute("SELECT 1 FROM files WHERE file_id=?", (file_id,)).fetchone() is not None
+
+    def mark_file(self, file_id: str, name: str, origin: str, result: str) -> None:
+        self.db.execute("INSERT OR REPLACE INTO files VALUES (?,?,?,?,?)", (file_id, name, origin, result, now()))
+        self.db.commit()
+
+    # forwarded emails
+    def mail_known(self, message_id: str) -> bool:
+        return self.db.execute("SELECT 1 FROM mail WHERE message_id=?", (message_id,)).fetchone() is not None
+
+    def mark_mail(self, message_id: str, result: str) -> None:
+        self.db.execute("INSERT OR REPLACE INTO mail VALUES (?,?,?)", (message_id, result, now()))
+        self.db.commit()
+
+    # orders
+    def add_order(self, **f) -> int:
+        cols = [k for k in ORDER_FIELDS if k in f]
+        cur = self.db.execute(
+            f"INSERT INTO orders ({','.join(cols)},created_at,updated_at) VALUES ({','.join('?' * len(cols))},?,?)",
+            [f[k] for k in cols] + [now(), now()])
+        self.db.commit()
+        return cur.lastrowid
+
+    def update_order(self, order_id: int, **f) -> None:
+        cols = [k for k in ORDER_FIELDS if k in f]
+        self.db.execute(f"UPDATE orders SET {','.join(k + '=?' for k in cols)}, "
+                        f"status_seq=status_seq+1, updated_at=? WHERE id=?",
+                        [f[k] for k in cols] + [now(), order_id])
+        self.db.commit()
+
+    def order(self, order_id: int) -> dict:
+        return dict(self.db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone())
+
+    def find_order(self, store: str, order_no: str) -> dict | None:
+        if not (store and order_no):
+            return None
+        r = self.db.execute("SELECT * FROM orders WHERE store=? AND lower(order_no)=lower(?) "
+                            "ORDER BY id DESC LIMIT 1", (store, order_no)).fetchone()
+        return dict(r) if r else None
+
+    def orders(self, status: str | None = None) -> list[dict]:
+        q, a = "SELECT * FROM orders", ()
+        if status:
+            q, a = q + " WHERE status=?", (status,)
+        return [dict(r) for r in self.db.execute(q + " ORDER BY id", a)]
