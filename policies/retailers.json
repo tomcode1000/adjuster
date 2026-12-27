@@ -1,0 +1,35 @@
+{
+  "costco": {
+    "name": "Costco",
+    "domains": ["costco.com", "www.costco.com"],
+    "window_days": 30,
+    "window_from": "purchase_or_delivery",
+    "channel": "form",
+    "claim_url": "https://www.costco.com/PriceAdjustmentView",
+    "exclusions": ["items sold by third parties", "Costco Next items"],
+    "source_url": "https://customerservice.costco.com/app/answers/answer_view/a_id/9832",
+    "checked_on": null
+  },
+  "target": {
+    "name": "Target",
+    "domains": ["target.com", "www.target.com"],
+    "window_days": 14,
+    "window_from": "purchase",
+    "channel": "chat",
+    "claim_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee",
+    "exclusions": ["Target Plus partner items", "clearance", "Black Friday doorbusters"],
+    "source_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee",
+    "checked_on": null
+  },
+  "nike": {
+    "name": "Nike",
+    "domains": ["nike.com", "www.nike.com"],
+    "window_days": 14,
+    "window_from": "purchase",
+    "channel": "chat",
+    "claim_url": "https://www.nike.com/help/a/price-adjustment-gs",
+    "exclusions": ["promo-code discounts", "Nike Factory Store purchases"],
+    "source_url": "https://www.nike.com/help/a/price-adjustment-gs",
+    "checked_on": null
+  }
+}

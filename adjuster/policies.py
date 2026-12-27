@@ -1,0 +1,57 @@
+"""Store price-adjustment policies and window maths."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urlparse
+
+TABLE = Path(__file__).resolve().parent.parent / "policies" / "retailers.json"
+
+
+@dataclass(frozen=True)
+class Policy:
+    key: str
+    name: str
+    domains: tuple[str, ...]
+    window_days: int
+    channel: str
+    claim_url: str
+    exclusions: tuple[str, ...]
+    source_url: str
+
+    def window_end(self, bought: date, delivered: date | None = None) -> date:
+        """Last day a claim is accepted; counts from delivery when the store does."""
+        start = delivered if delivered and delivered > bought else bought
+        return start + timedelta(days=self.window_days)
+
+    def is_open(self, bought: date, today: date, delivered: date | None = None) -> bool:
+        return bought <= today <= self.window_end(bought, delivered)
+
+    def owns(self, url: str) -> bool:
+        host = (urlparse(url).hostname or "").lower()
+        return any(host == d or host.endswith("." + d) for d in self.domains)
+
+
+def load(path: Path = TABLE) -> dict[str, Policy]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {k: Policy(key=k, name=v["name"], domains=tuple(v["domains"]),
+                      window_days=int(v["window_days"]), channel=v["channel"],
+                      claim_url=v["claim_url"], exclusions=tuple(v["exclusions"]),
+                      source_url=v["source_url"])
+            for k, v in raw.items()}
+
+
+def match(store: str, url: str = "", table: dict[str, Policy] | None = None) -> Policy | None:
+    """Find the policy by store name, falling back to the product URL's domain."""
+    table = table or load()
+    s = (store or "").strip().lower()
+    for p in table.values():
+        if s and (s == p.key or s == p.name.lower()):
+            return p
+    for p in table.values():
+        if url and p.owns(url):
+            return p
+    return None

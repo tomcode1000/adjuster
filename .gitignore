@@ -1,0 +1,11 @@
+# planning notes stay local
+PLAN.md
+PLAN-unspent.md
+IDEAS.md
+RESEARCH.md
+__pycache__/
+*.pyc
+.pytest_cache/
+report.xml
+state/
+.env*
