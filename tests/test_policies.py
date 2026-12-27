@@ -15,14 +15,12 @@ def test_costco_window_is_30_days_from_purchase():
     assert p.window_end(date(2026, 12, 5)) == date(2027, 1, 4)
 
 
-def test_window_counts_from_delivery_when_later():
+def test_window_counts_from_purchase_unless_the_store_says_delivery():
     p = policies.load()["costco"]
-    assert p.window_end(date(2026, 12, 5), delivered=date(2026, 12, 10)) == date(2027, 1, 9)
-
-
-def test_delivery_before_purchase_is_ignored():
-    p = policies.load()["costco"]
-    assert p.window_end(date(2026, 12, 5), delivered=date(2026, 12, 1)) == date(2027, 1, 4)
+    assert p.window_end(date(2026, 12, 5), delivered=date(2026, 12, 10)) == date(2027, 1, 4)
+    q = policies.Policy("x", "X", ("x.test",), 30, "chat", "", (), "https://x.test", window_from="purchase_or_delivery")
+    assert q.window_end(date(2026, 12, 5), delivered=date(2026, 12, 10)) == date(2027, 1, 9)
+    assert q.window_end(date(2026, 12, 5), delivered=date(2026, 12, 1)) == date(2027, 1, 4)
 
 
 def test_window_open_and_closed():
@@ -52,15 +50,15 @@ def test_unknown_store_returns_none():
     assert policies.match("Walmart", "https://www.walmart.com/ip/1") is None
 
 
-def test_home_depot_is_a_launch_store():
-    p = policies.load()["homedepot"]
-    assert p.window_days == 30 and p.owns("https://www.homedepot.com/p/123")
+def test_home_depot_is_not_watched():
+    # its product pages answer 403 to the Sprite's browser, so the agent couldn't check a price
+    assert "homedepot" not in policies.load()
+    assert policies.match("The Home Depot", "https://www.homedepot.com/p/1") is None
 
 
 def test_store_names_match_loosely():
-    assert policies.match("The Home Depot").key == "homedepot"
-    assert policies.match("Home Depot").key == "homedepot"
     assert policies.match("COSTCO WHOLESALE").key == "costco"
+    assert policies.match("Target Store T-1234").key == "target"
 
 
 def test_target_holiday_purchase_must_drop_by_dec_24():

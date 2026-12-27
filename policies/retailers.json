@@ -6,7 +6,7 @@
       "www.costco.com"
     ],
     "window_days": 30,
-    "window_from": "purchase_or_delivery",
+    "window_from": "purchase",
     "channel": "form",
     "claim_url": "https://www.costco.com/PriceAdjustmentView",
     "exclusions": [
@@ -58,24 +58,6 @@
       "final sale items"
     ],
     "source_url": "https://www.nike.com/help/a/nike-price-adjustment-policy",
-    "checked_on": null
-  },
-  "homedepot": {
-    "name": "The Home Depot",
-    "domains": [
-      "homedepot.com",
-      "www.homedepot.com"
-    ],
-    "window_days": 30,
-    "window_from": "purchase",
-    "channel": "chat",
-    "claim_url": "https://www.homedepot.com/c/price-match-and-price-check",
-    "exclusions": [
-      "items sold by third-party sellers",
-      "clearance and closing-sale items",
-      "special services and installation"
-    ],
-    "source_url": "https://www.homedepot.com/c/price-match-and-price-check",
     "checked_on": null
   }
 }

@@ -76,8 +76,8 @@ def main() -> int:
     raw = sv.with_suffix(".txt").read_bytes()
     s = missed.summary(raw.decode("utf-8"))
     check(hashlib.sha1(raw).hexdigest() == rec["page_text_sha1"] and
-          (s["items"], s["total_off_cents"]) == (rec["items"], rec["total_off_cents"]) == (225, 573970),
-          "Costco's own savings list adds up to $5,739.70 off 225 items (recomputed from the saved page)",
+          (s["items"], s["total_off_cents"]) == (rec["items"], rec["total_off_cents"]) == (220, 476170),
+          "Costco's own savings list adds up to $4,761.70 off 220 items (recomputed from the saved page)",
           f"{s['valid']}; biggest: " + ", ".join(f"{missed.money(r['off_cents'])} {r['name'][:28]}" for r in s["biggest"][:3]))
 
     tr = ROOT / "docs" / "runs"
@@ -95,7 +95,7 @@ def main() -> int:
 
     table = policies.load()
     bad = [p.name for p in table.values() if not (p.source_url.startswith("https://") and p.owns(p.source_url))]
-    check(not bad, f"every store window ({len(table)} stores) links to that store's own policy page",
+    check(not bad and set(table) == {"costco", "target", "nike"}, f"every store window ({len(table)} stores) links to that store's own policy page",
           ", ".join(f"{p.name} {p.window_days}d" for p in table.values()))
 
     pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]{16,}|am_[A-Za-z0-9]{20,})")

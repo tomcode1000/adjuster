@@ -86,6 +86,11 @@ def test_counts_every_fixed_discount_once():
     assert s["total_off_cents"] == 52600
 
 
+def test_range_offers_on_a_group_are_not_counted():
+    page = "Select LG Appliances\nOnline Only\nSelect LG Appliances\nSave\n\n$\n350\n\n-\n\n$\n1\n,\n000\n\nBuy Online\n"
+    assert missed.items(page) == []
+
+
 def test_online_only_items_are_read():
     assert any(r["name"] == "Derry Fabric Sectional" for r in missed.items(PAGE))
 
@@ -108,7 +113,7 @@ def test_no_discount_and_shop_cards_are_not_counted():
 def test_the_saved_costco_page_gives_the_readme_number():
     root = Path(__file__).resolve().parent.parent / "docs" / "runs"
     s = missed.summary((root / "2026-12-27-costco-warehouse-savings.txt").read_text(encoding="utf-8"))
-    assert (s["items"], s["total_off_cents"]) == (225, 573970)
+    assert (s["items"], s["total_off_cents"]) == (220, 476170)
 
 
 AD = {"promotion_id": "0003-20261227", "pages": [{"hotspots": [

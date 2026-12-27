@@ -1,15 +1,15 @@
 {
-  "what": "Costco's own warehouse savings list, read by Chromium on the Sprite adjuster-home on 27 Dec 2026. Every item went down on 21 Dec; Costco refunds a price drop within 30 days of purchase, so a full-price purchase from 21 Nov to 20 Dec is owed the discount.",
+  "what": "Costco's own warehouse savings list, read by Chromium on the Sprite adjuster-home on 27 Dec 2026 (scripts/fetch_sales.py). Every item went down on 21 Dec; Costco refunds a price drop within 30 days of purchase, so a full-price purchase from 21 Nov to 20 Dec could claim the discount.",
   "source": "https://www.costco.com/o/-/warehouse-savings",
   "read_at_utc": "2026-12-27T17:20Z",
   "page_text": "2026-12-27-costco-warehouse-savings.txt",
   "page_text_sha1": "7e8d48cf6eaed147d3c922d5e3e194a1ec278d9b",
   "screenshot": "2026-12-27-costco-warehouse-savings.png",
   "policy": "https://customerservice.costco.com/app/answers/answer_view/a_id/9832",
-  "counted": "each item once; only fixed dollar discounts ('After $X OFF', 'Save $X'). Not counted: shop cards, % offers, 'each additional pair' deals, items with no stated discount.",
+  "counted": "each item once; only one fixed dollar discount per item ('After $X OFF', 'Save $X'). Not counted: ranges on a group of products ('Save $350 - $1,000'), shop cards, % offers, 'each additional pair' deals, items with no stated discount.",
   "valid": "Valid 12/21/26 - 1/18/27",
-  "items": 225,
-  "total_off_cents": 573970,
+  "items": 220,
+  "total_off_cents": 476170,
   "biggest": [
     {
       "name": "Derry Fabric Sectional",
@@ -36,12 +36,6 @@
       "price_after_cents": null
     },
     {
-      "name": "Select LG Appliances",
-      "item": "item numbers vary",
-      "off_cents": 35000,
-      "price_after_cents": null
-    },
-    {
       "name": "HP OmniBook 3 17.3\" Touchscreen Copilot+ PC",
       "item": "2056767",
       "off_cents": 30000,
@@ -54,22 +48,28 @@
       "price_after_cents": null
     },
     {
-      "name": "Atomi Smart Tempestas Inverter Ductless Mini-Split Air Conditioner and Heat Pump",
-      "item": "item numbers vary",
-      "off_cents": 25000,
-      "price_after_cents": null
-    },
-    {
       "name": "Sealy Posturepedic Pro Lincoln Heights Firm 14\" Queen Mattress",
       "item": "1900569",
       "off_cents": 20000,
       "price_after_cents": 79999
     },
     {
-      "name": "Select Whirlpool Appliances",
-      "item": "item numbers vary",
-      "off_cents": 19000,
+      "name": "Dyson V10 Konical Cordless Stick Vacuum with Car Cleaning Kit",
+      "item": "6264351",
+      "off_cents": 15000,
       "price_after_cents": null
+    },
+    {
+      "name": "Acer Aspire Go 15.6\" Laptop",
+      "item": "2099843",
+      "off_cents": 15000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Sanders Leather Power Recliner with Power Headrest",
+      "item": "1646063",
+      "off_cents": 15000,
+      "price_after_cents": 54999
     }
   ],
   "rows": [
@@ -134,33 +134,9 @@
       "price_after_cents": null
     },
     {
-      "name": "Select Whirlpool Appliances",
-      "item": "item numbers vary",
-      "off_cents": 19000,
-      "price_after_cents": null
-    },
-    {
-      "name": "Select Samsung Appliances",
-      "item": "item numbers vary",
-      "off_cents": 18000,
-      "price_after_cents": null
-    },
-    {
-      "name": "Select LG Appliances",
-      "item": "item numbers vary",
-      "off_cents": 35000,
-      "price_after_cents": null
-    },
-    {
       "name": "Dyson Ball Animal Optic Corded Upright Vacuum",
       "item": "6990603",
       "off_cents": 10000,
-      "price_after_cents": null
-    },
-    {
-      "name": "Atomi Smart Tempestas Inverter Ductless Mini-Split Air Conditioner and Heat Pump",
-      "item": "item numbers vary",
-      "off_cents": 25000,
       "price_after_cents": null
     },
     {
@@ -606,12 +582,6 @@
       "item": "1901845",
       "off_cents": 2000,
       "price_after_cents": 5999
-    },
-    {
-      "name": "Brita 10-Cup Water Pitcher + 2 Filters AND/OR Filters 10 ct",
-      "item": "987554",
-      "off_cents": 800,
-      "price_after_cents": null
     },
     {
       "name": "FoodSaver Vacuum Sealer Rolls and Bags",

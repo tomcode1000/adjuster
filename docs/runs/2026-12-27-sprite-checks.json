@@ -1,0 +1,47 @@
+{
+  "what": "Checks run from the Sprites on 27 Dec 2026 (~18:30 UTC).",
+  "product_pages_from_adjuster_home": {
+    "costco": {
+      "url": "https://www.costco.com/p/-/4000364018",
+      "final_url": "https://www.costco.com/p/-/4000364018",
+      "status": 200,
+      "title": "TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV - Allstate 3-Year Protection",
+      "ld_json_product": true
+    },
+    "target": {
+      "url": "https://www.target.com/p/-/A-95003216",
+      "final_url": "https://www.target.com/p/-/A-95003216",
+      "status": 200,
+      "title": "Roku 55\" Select Series 4K QLED HDR Smart Roku TV with Voice Remote : Target",
+      "ld_json_product": false
+    },
+    "nike": {
+      "url": "https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100",
+      "status": 200,
+      "title": "Nike P-6000 Men's Shoes. Nike.com",
+      "ld_json_price": [
+        "115"
+      ]
+    },
+    "homedepot": {
+      "url": "https://www.homedepot.com/p/315071298",
+      "final_url": "https://www.homedepot.com/p/315071298",
+      "status": 403,
+      "title": "Error Page",
+      "ld_json_product": false
+    }
+  },
+  "connector_access": {
+    "adjuster-home (label agent:home), http://sprite.internal/v1/gateway": {
+      "box": "500 oauth_unreachable on the first try, 200 one minute later",
+      "agentmail": 200,
+      "deepseek": 200
+    },
+    "doris-trap (no agent:home label), https://api.sprites.dev/v1/gateway": {
+      "box": 403,
+      "agentmail": 403,
+      "deepseek": 403
+    }
+  },
+  "env_vars_named_like_key_secret_token_password_on_adjuster_home": 0
+}

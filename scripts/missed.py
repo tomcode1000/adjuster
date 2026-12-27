@@ -46,8 +46,10 @@ def items(text: str) -> list[dict]:
         body = "\n".join(lines[idx:end])
         off = re.search(rf"After \${MONEY} OFF", body)
         save = re.search(rf"(?m)^Save\s*\n?\s*\${MONEY}\s*$", body)
+        if re.search(r"\$[\d,.]+\n-\n\$[\d,.]+", body):
+            continue  # "Save $350 - $1,000" on a group of products: a range, not one item's drop
         if not (off or save):
-            continue  # "save $50 on each additional pair", percentages, rebates: not a fixed price drop
+            continue  # "save $50 on each additional pair", percentages, rebates, shop cards
         m = off or save
         after = re.search(rf"\${MONEY}\s*\n\s*After \$", body)
         item = re.search(r"Item (\d{5,})", body)
