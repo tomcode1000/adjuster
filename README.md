@@ -12,7 +12,7 @@
 
 If the price drops within 14 to 30 days of buying, Costco, Target and Nike refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
-Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, it wakes itself every morning to check the price, and the day it drops it hands you the claim. Its keys stay in **Sprites connectors**, never on the Sprite.
+Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Its keys stay in **Sprites connectors**, never on the Sprite.
 
 ## What it would have got you: up to $6,380.70
 
@@ -24,7 +24,7 @@ What the stores' own sale lists would refund **one buyer who paid full price for
 | Target | 25 | **$1,619.00** | 25 Dec (online) or 26 Dec, at the same store | [weekly ad](https://www.target.com/weekly-ad) from 27 Dec |
 | **Total** | **245** | **$6,380.70** | | |
 
-"Up to" because the store decides each claim. A buyer gets the full drop only if they paid the regular price; an item bought during an earlier sale is owed the difference from what was actually paid. Costco can refuse an adjustment at its discretion, and Target matches only the same store's price. Target's 2026 holiday rule covers purchases from 1 Nov to 24 Dec only for drops by 24 Dec, so its 27 Dec ad is owed to 25–26 Dec buyers.
+"Up to" because the store decides each claim. A buyer gets the full drop only if they paid the regular price; an item bought during an earlier sale is owed the difference from what was actually paid. Costco's [policy](https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US) says the claim must be made within 30 days of purchase and while the sale runs (here until 18 Jan), excludes resellers and precious metals, and Costco can refuse at its discretion; and Target matches only the same store's price. Target's 2026 holiday rule covers purchases from 1 Nov to 24 Dec only for drops by 24 Dec, so its 27 Dec ad is owed to 25–26 Dec buyers.
 
 | Biggest drops | Store | Off |
 |---|---|---:|
@@ -140,7 +140,7 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 
 | Store | Window | Counted from | Source |
 |---|---|---|---|
-| Costco | 30 days | purchase | [costco.com help page](https://customerservice.costco.com/app/answers/answer_view/a_id/9832) (it answered `401` to the Sprite's browser; the same 30-day rule is described by [Slickdeals](https://daily.slickdeals.net/tech/costco-price-adjustment-policy/) and [Motley Fool](https://fool.com/the-ascent/personal-finance/articles/did-you-buy-something-at-costco-right-before-it-went-on-sale-you-could-get-some-money-back/)) |
+| Costco | 30 days; for items with sale dates, claim while the sale is still on | purchase | [costco.com: Requesting a Price Match](https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US): *"purchases that reduce in price within 30 days of the date of purchase are eligible"* |
 | Target | 14 days; 2026 holiday rule: bought 1 Nov – 24 Dec, the drop must come by 24 Dec | purchase | [target.com](https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines), quoted in [retailers.json](policies/retailers.json) |
 | Nike | 14 days | purchase | [nike.com](https://www.nike.com/help/a/nike-price-adjustment-policy) |
 

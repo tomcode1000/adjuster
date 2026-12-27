@@ -5,7 +5,7 @@
   "page_text": "2026-12-27-costco-warehouse-savings.txt",
   "page_text_sha1": "7e8d48cf6eaed147d3c922d5e3e194a1ec278d9b",
   "screenshot": "2026-12-27-costco-warehouse-savings.png",
-  "policy": "https://customerservice.costco.com/app/answers/answer_view/a_id/9832",
+  "policy": "https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US",
   "counted": "each item once; only one fixed dollar discount per item ('After $X OFF', 'Save $X'). Not counted: ranges on a group of products ('Save $350 - $1,000'), shop cards, % offers, 'each additional pair' deals, items with no stated discount.",
   "valid": "Valid 12/21/26 - 1/18/27",
   "items": 220,

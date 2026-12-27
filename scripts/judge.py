@@ -63,7 +63,9 @@ def check_intake_run(name: str, r: dict) -> None:
     check(end.isoformat() == out["window_end"] and f"closes on {end.isoformat()} ({days} days left)" in note,
           f"{name}: the refund deadline follows from {p.name}'s published {p.window_days}-day window",
           f"bought {plain.bought} + {p.window_days} days = {end.isoformat()}; {days} days left on {run_day}")
-    check(p.source_url in note, f"{name}: the note cites {p.name}'s own policy page", p.source_url)
+    cited = re.search(r"Policy: (\S+)", note)
+    check(bool(cited) and p.owns(cited.group(1)), f"{name}: the note cites {p.name}'s own policy page",
+          cited.group(1) if cited else "no policy link")
 
 
 def main() -> int:

@@ -10,11 +10,19 @@
     "channel": "form",
     "claim_url": "https://www.costco.com/PriceAdjustmentView",
     "exclusions": [
-      "items sold by third parties",
-      "Costco Next items"
+      "precious metals",
+      "purchases by resellers",
+      "items sold by third parties"
     ],
-    "source_url": "https://customerservice.costco.com/app/answers/answer_view/a_id/9832",
-    "checked_on": null
+    "source_url": "https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US",
+    "checked_on": "2026-12-27",
+    "quote": "For members other than resellers, purchases that reduce in price within 30 days of the date of purchase are eligible for a price match.",
+    "promo_rule": "Items with specific sale dates: a price match request must be submitted within both the active promotional dates and 30 days of the purchase date.",
+    "claim_channels": {
+      "costco.com": "the Request a Price Match form on the policy page",
+      "warehouse": "ask at the warehouse where you bought it"
+    },
+    "checked_how": "read in a real browser; the older answer a_id/9832 now says 'This answer is no longer available.'"
   },
   "target": {
     "name": "Target",
