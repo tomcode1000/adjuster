@@ -12,7 +12,8 @@ import os
 import urllib.error
 import urllib.request
 
-GATEWAY = os.environ.get("ADJUSTER_GATEWAY", "https://api.sprites.dev/v1/gateway")
+# Sprites 2 gateway; Sprites 1 used https://api.sprites.dev/v1/gateway
+GATEWAY = os.environ.get("ADJUSTER_GATEWAY", "http://sprite.internal/v1/gateway")
 
 CONNECTORS = {
     "box": os.environ.get("ADJUSTER_BOX", "box/6XfQ8yQYDbdfhV2kgsmKoA"),
