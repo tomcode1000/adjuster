@@ -1,0 +1,277 @@
+{
+  "what": "Target's weekly ad starting 27 Dec 2026 (store 0003), read by Chromium on the Sprite adjuster-home from api.target.com/weekly_ads/v1/promotions/0003-20261227. Under Target's 2026 holiday rule, purchases from 1 Nov to 24 Dec are only covered for drops up to 24 Dec; from 25 Dec the normal 14-day rule is back. So these drops are owed to anyone who paid the regular price on 25 or 26 Dec.",
+  "source": "https://www.target.com/weekly-ad",
+  "read_at_utc": "2026-12-27T17:50Z",
+  "ad_data": "2026-12-27-target-weekly-ad.json",
+  "ad_data_sha1": "365d502038599a0ab00ad53614ccd1bd24358b4a",
+  "policy": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines",
+  "who_is_owed": "bought at the regular price on 25 or 26 Dec 2026",
+  "counted": "named products with a regular price and a lower sale price, each once. Not counted: % off, buy-one-get-one, Target Circle offers, gift-card deals.",
+  "ad": "0003-20261227",
+  "starts": "2026-12-27",
+  "items": 27,
+  "total_off_cents": 171900,
+  "biggest": [
+    {
+      "name": "Dyson Ball Animal Total Clean carpet cleaner",
+      "item": "95085832",
+      "reg_cents": 49999,
+      "price_after_cents": 29999,
+      "off_cents": 20000
+    },
+    {
+      "name": "Shark Lift-Away LA486 vacuum cleaner",
+      "item": "1003785937",
+      "reg_cents": 34999,
+      "price_after_cents": 19999,
+      "off_cents": 15000
+    },
+    {
+      "name": "Shark Rotator Pet Lift-Away vacuum cleaner",
+      "item": "94371680",
+      "reg_cents": 39999,
+      "price_after_cents": 24999,
+      "off_cents": 15000
+    },
+    {
+      "name": "Tineco GO Pet Plus cordless vacuum",
+      "item": "95196283",
+      "reg_cents": 29999,
+      "price_after_cents": 16999,
+      "off_cents": 13000
+    },
+    {
+      "name": "Dyson Cyclone V10 cordless vacuum",
+      "item": "95085836",
+      "reg_cents": 49999,
+      "price_after_cents": 37999,
+      "off_cents": 12000
+    },
+    {
+      "name": "Ray-Ban Meta (Gen. 2) Wayfarer smart glasses",
+      "item": "94938802",
+      "reg_cents": 45999,
+      "price_after_cents": 34499,
+      "off_cents": 11500
+    },
+    {
+      "name": "Theragun Mini Y2K Edition electric handheld massager",
+      "item": "90856903",
+      "reg_cents": 22999,
+      "price_after_cents": 12999,
+      "off_cents": 10000
+    },
+    {
+      "name": "Shark Navigator Lift-Away Deluxe upright vacuum",
+      "item": "14392936",
+      "reg_cents": 19999,
+      "price_after_cents": 12499,
+      "off_cents": 7500
+    },
+    {
+      "name": "Roku 55\" Select Series 4K QLED HDR LED Smart TV",
+      "item": "95003216",
+      "reg_cents": 29999,
+      "price_after_cents": 22999,
+      "off_cents": 7000
+    },
+    {
+      "name": "JBL Charge 6 portable Bluetooth speaker",
+      "item": "94644913",
+      "reg_cents": 19999,
+      "price_after_cents": 13999,
+      "off_cents": 6000
+    }
+  ],
+  "rows": [
+    {
+      "name": "Premier Protein 4-pk. 11-oz. nutritional shakes",
+      "item": "87935391",
+      "reg_cents": 1099,
+      "price_after_cents": 999,
+      "off_cents": 100
+    },
+    {
+      "name": "Quest 4-pk. 1.1-oz. protein chips",
+      "item": "1012105227",
+      "reg_cents": 949,
+      "price_after_cents": 849,
+      "off_cents": 100
+    },
+    {
+      "name": "Apple Watch® SE 3",
+      "item": "94966464",
+      "reg_cents": 24999,
+      "price_after_cents": 19999,
+      "off_cents": 5000
+    },
+    {
+      "name": "AirPods Pro 3",
+      "item": "85978609",
+      "reg_cents": 24999,
+      "price_after_cents": 19999,
+      "off_cents": 5000
+    },
+    {
+      "name": "Roku 55\" Select Series 4K QLED HDR LED Smart TV",
+      "item": "95003216",
+      "reg_cents": 29999,
+      "price_after_cents": 22999,
+      "off_cents": 7000
+    },
+    {
+      "name": "NBA 2K7 for Nintendo Switch 2",
+      "item": "1012695228",
+      "reg_cents": 6999,
+      "price_after_cents": 2999,
+      "off_cents": 4000
+    },
+    {
+      "name": "Birdbuddy Nook Extended Edition",
+      "item": "95019577",
+      "reg_cents": 19999,
+      "price_after_cents": 17999,
+      "off_cents": 2000
+    },
+    {
+      "name": "Theragun Mini Y2K Edition electric handheld massager",
+      "item": "90856903",
+      "reg_cents": 22999,
+      "price_after_cents": 12999,
+      "off_cents": 10000
+    },
+    {
+      "name": "Polaroid Now Gen 3 Bundle",
+      "item": "95100751",
+      "reg_cents": 14499,
+      "price_after_cents": 11499,
+      "off_cents": 3000
+    },
+    {
+      "name": "Ray-Ban Meta (Gen. 2) Wayfarer smart glasses",
+      "item": "94938802",
+      "reg_cents": 45999,
+      "price_after_cents": 34499,
+      "off_cents": 11500
+    },
+    {
+      "name": "JBL Soundgear clip",
+      "item": "1013038325",
+      "reg_cents": 14999,
+      "price_after_cents": 9999,
+      "off_cents": 5000
+    },
+    {
+      "name": "JBL Charge 6 portable Bluetooth speaker",
+      "item": "94644913",
+      "reg_cents": 19999,
+      "price_after_cents": 13999,
+      "off_cents": 6000
+    },
+    {
+      "name": "Brita 10-cup water filter pitcher",
+      "item": "85731859",
+      "reg_cents": 3899,
+      "price_after_cents": 2999,
+      "off_cents": 900
+    },
+    {
+      "name": "Ninja CREAMi ice cream & sorbet maker",
+      "item": "94966452",
+      "reg_cents": 22999,
+      "price_after_cents": 16999,
+      "off_cents": 6000
+    },
+    {
+      "name": "SodaStream E-Duo sparkling water maker",
+      "item": "95065972",
+      "reg_cents": 17999,
+      "price_after_cents": 14999,
+      "off_cents": 3000
+    },
+    {
+      "name": "Mr. Coffee 60-oz. 12-cup coffee maker",
+      "item": "",
+      "reg_cents": 2699,
+      "price_after_cents": 1899,
+      "off_cents": 800
+    },
+    {
+      "name": "Ninja 4-qt. Crispi 4-in-1 glass air fryer",
+      "item": "94576872",
+      "reg_cents": 17999,
+      "price_after_cents": 15999,
+      "off_cents": 2000
+    },
+    {
+      "name": "Dyson Cyclone V10 cordless vacuum",
+      "item": "95085836",
+      "reg_cents": 49999,
+      "price_after_cents": 37999,
+      "off_cents": 12000
+    },
+    {
+      "name": "Dyson Ball Animal Total Clean carpet cleaner",
+      "item": "95085832",
+      "reg_cents": 49999,
+      "price_after_cents": 29999,
+      "off_cents": 20000
+    },
+    {
+      "name": "Shark Lift-Away LA486 vacuum cleaner",
+      "item": "1003785937",
+      "reg_cents": 34999,
+      "price_after_cents": 19999,
+      "off_cents": 15000
+    },
+    {
+      "name": "Shark Rotator Pet Lift-Away vacuum cleaner",
+      "item": "94371680",
+      "reg_cents": 39999,
+      "price_after_cents": 24999,
+      "off_cents": 15000
+    },
+    {
+      "name": "Shark StainStriker HairPro portable carpet cleaner",
+      "item": "94371689",
+      "reg_cents": 16999,
+      "price_after_cents": 11999,
+      "off_cents": 5000
+    },
+    {
+      "name": "Shark Navigator Lift-Away Deluxe upright vacuum",
+      "item": "14392936",
+      "reg_cents": 19999,
+      "price_after_cents": 12499,
+      "off_cents": 7500
+    },
+    {
+      "name": "BISSELL PowerClean FurGuard cordless stick vacuum",
+      "item": "94243203",
+      "reg_cents": 25999,
+      "price_after_cents": 19999,
+      "off_cents": 6000
+    },
+    {
+      "name": "Tineco GO Pet Plus cordless vacuum",
+      "item": "95196283",
+      "reg_cents": 29999,
+      "price_after_cents": 16999,
+      "off_cents": 13000
+    },
+    {
+      "name": "Levoit Core 200S-P smart air purifier",
+      "item": "82174242",
+      "reg_cents": 8999,
+      "price_after_cents": 6999,
+      "off_cents": 2000
+    },
+    {
+      "name": "Shark NeverChange Compact Pro air purifier",
+      "item": "94590134",
+      "reg_cents": 17999,
+      "price_after_cents": 12999,
+      "off_cents": 5000
+    }
+  ]
+}

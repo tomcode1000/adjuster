@@ -32,7 +32,15 @@
       "Black Friday doorbusters"
     ],
     "source_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee",
-    "checked_on": null
+    "checked_on": "2026-12-27",
+    "holiday": {
+      "bought_from": "2026-11-01",
+      "bought_to": "2026-12-24",
+      "claim_by": "2026-12-24",
+      "quote": "Starting November 1, 2026, if you purchase an item in store or online and the price goes lower at Target on or before December 24, 2026, you can request a price match.",
+      "source_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines",
+      "checked_on": "2026-12-27"
+    }
   },
   "nike": {
     "name": "Nike",

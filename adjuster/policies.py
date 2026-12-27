@@ -22,9 +22,16 @@ class Policy:
     claim_url: str
     exclusions: tuple[str, ...]
     source_url: str
+    holiday: dict | None = None
 
     def window_end(self, bought: date, delivered: date | None = None) -> date:
-        """Last day a claim is accepted; counts from delivery when the store does."""
+        """Last day a claim is accepted; counts from delivery when the store does.
+
+        A holiday rule replaces the normal window for purchases inside it
+        (Target 2026: bought Nov 1 - Dec 24, the drop must come by Dec 24)."""
+        h = self.holiday
+        if h and date.fromisoformat(h["bought_from"]) <= bought <= date.fromisoformat(h["bought_to"]):
+            return date.fromisoformat(h["claim_by"])
         start = delivered if delivered and delivered > bought else bought
         return start + timedelta(days=self.window_days)
 
@@ -41,7 +48,7 @@ def load(path: Path = TABLE) -> dict[str, Policy]:
     return {k: Policy(key=k, name=v["name"], domains=tuple(v["domains"]),
                       window_days=int(v["window_days"]), channel=v["channel"],
                       claim_url=v["claim_url"], exclusions=tuple(v["exclusions"]),
-                      source_url=v["source_url"])
+                      source_url=v["source_url"], holiday=v.get("holiday"))
             for k, v in raw.items()}
 
 

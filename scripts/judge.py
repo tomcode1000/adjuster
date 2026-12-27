@@ -80,6 +80,19 @@ def main() -> int:
           "Costco's own savings list adds up to $5,739.70 off 225 items (recomputed from the saved page)",
           f"{s['valid']}; biggest: " + ", ".join(f"{missed.money(r['off_cents'])} {r['name'][:28]}" for r in s["biggest"][:3]))
 
+    tr = ROOT / "docs" / "runs"
+    trec = json.loads((tr / "2026-12-27-target-weekly-ad-drops.json").read_text(encoding="utf-8"))
+    traw = (tr / "2026-12-27-target-weekly-ad.json").read_bytes()
+    ts = missed.target_summary(json.loads(traw))
+    check(hashlib.sha1(traw).hexdigest() == trec["ad_data_sha1"] and
+          (ts["items"], ts["total_off_cents"]) == (trec["items"], trec["total_off_cents"]) == (27, 171900),
+          "Target's own weekly ad (from 27 Dec) adds up to $1,719.00 off 27 items (recomputed from the saved ad)",
+          ", ".join(f"{missed.money(r['off_cents'])} {r['name'][:28]}" for r in ts["biggest"][:3]))
+    tp = policies.load()["target"]
+    check(tp.window_end(date(2026, 12, 20)) == date(2026, 12, 24) and tp.window_end(date(2026, 12, 25)) == date(2027, 1, 8),
+          "Target's holiday rule is applied: a 20 Dec purchase is not owed the 27 Dec drop, a 25 Dec one is",
+          tp.holiday["quote"][:110] + "...")
+
     table = policies.load()
     bad = [p.name for p in table.values() if not (p.source_url.startswith("https://") and p.owns(p.source_url))]
     check(not bad, f"every store window ({len(table)} stores) comes with a source on that store's own website",

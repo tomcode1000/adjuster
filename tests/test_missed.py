@@ -109,3 +109,26 @@ def test_the_saved_costco_page_gives_the_readme_number():
     root = Path(__file__).resolve().parent.parent / "docs" / "runs"
     s = missed.summary((root / "2026-12-27-costco-warehouse-savings.txt").read_text(encoding="utf-8"))
     assert (s["items"], s["total_off_cents"]) == (225, 573970)
+
+
+AD = {"promotion_id": "0003-20261227", "pages": [{"hotspots": [
+    {"title": "Dyson Ball Animal", "price": "299.99", "reg_price": "Reg. 499.99", "tcin": "95085832", "fine_print": ""},
+    {"title": "AirPods Pro 3", "price": "Starting at 199.99", "reg_price": "Reg. 249.99", "tcin": "85978609"},
+    {"title": "Board games", "price": "BOGO 50% off", "reg_price": "", "tcin": "1"},
+    {"title": "Toys", "price": "30% off", "reg_price": "Reg. 20.00"},
+    {"title": "Gift card deal", "price": "49.99", "reg_price": "Reg. 59.99",
+     "fine_print": "Get a $10 Target GiftCard with purchase"},
+    {"title": "Price up?", "price": "19.99", "reg_price": "Reg. 9.99"}]}, {"hotspots": None}]}
+
+
+def test_target_counts_regular_to_sale_drops_only():
+    s = missed.target_summary(AD)
+    assert [(r["name"], r["off_cents"]) for r in s["rows"]] == [("Dyson Ball Animal", 20000), ("AirPods Pro 3", 5000)]
+    assert s["starts"] == "2026-12-27" and s["total_off_cents"] == 25000
+
+
+def test_the_saved_target_ad_gives_the_readme_number():
+    import json
+    root = Path(__file__).resolve().parent.parent / "docs" / "runs"
+    s = missed.target_summary(json.loads((root / "2026-12-27-target-weekly-ad.json").read_text(encoding="utf-8")))
+    assert (s["items"], s["total_off_cents"]) == (27, 171900)

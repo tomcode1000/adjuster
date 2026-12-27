@@ -1,4 +1,4 @@
-"""What Adjuster would have got back for you: Costco's own savings list, added up.
+"""What Adjuster would have got back for you: the stores' own sale lists, added up.
 
 Costco's warehouse savings list (https://www.costco.com/o/-/warehouse-savings) says
 "Valid 12/21/26 - 1/18/27". Every item on it went down on 21 Dec. Costco refunds
@@ -6,6 +6,7 @@ the difference for 30 days after purchase, so anyone who paid full price for
 one of these items from 21 Nov to 20 Dec is owed that discount.
 
     python scripts/missed.py docs/runs/2026-12-27-costco-warehouse-savings.txt
+    python scripts/missed.py docs/runs/2026-12-27-target-weekly-ad.json
 
 Reads the page text saved by the Sprite and prints each item and the total.
 """
@@ -68,12 +69,45 @@ def summary(text: str) -> dict:
             "biggest": top, "rows": rows}
 
 
+def target_items(ad: dict) -> list[dict]:
+    """Target's weekly ad (api.target.com/weekly_ads/v1/promotions/<store>-<start date>).
+
+    Counted: a named product with a regular price and a lower sale price.
+    Not counted: % off, buy-one-get-one, Circle offers, gift-card deals (Target
+    won't price-match an item with a gift-card promotion)."""
+    def num(s):
+        m = re.search(r"(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d\d))?", s or "")
+        return cents(m.group(1), m.group(2)) if m else None
+    out = []
+    for page in ad.get("pages") or []:
+        for h in page.get("hotspots") or []:
+            price, reg = h.get("price") or "", h.get("reg_price") or ""
+            fine = (h.get("fine_print") or "") + price + (h.get("price_qualifier") or "")
+            r, p = num(reg), num(price)
+            if not (r and p and r > p) or "%" in price or "giftcard" in fine.lower().replace(" ", ""):
+                continue
+            out.append({"name": h.get("title") or "", "item": h.get("tcin") or "", "reg_cents": r,
+                        "price_after_cents": p, "off_cents": r - p})
+    return out
+
+
+def target_summary(ad: dict) -> dict:
+    rows = target_items(ad)
+    start = (ad.get("promotion_id") or "").rsplit("-", 1)[-1]
+    return {"ad": ad.get("promotion_id"), "starts": f"{start[:4]}-{start[4:6]}-{start[6:]}" if len(start) == 8 else "",
+            "items": len(rows), "total_off_cents": sum(r["off_cents"] for r in rows),
+            "biggest": sorted(rows, key=lambda r: -r["off_cents"])[:10], "rows": rows}
+
+
 def money(c: int) -> str:
     return f"${c / 100:,.2f}"
 
 
 if __name__ == "__main__":
-    s = summary(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    src = Path(sys.argv[1])
+    s = target_summary(json.loads(src.read_text(encoding="utf-8"))) if src.suffix == ".json" else \
+        summary(src.read_text(encoding="utf-8"))
+    s.setdefault("valid", f"Target ad {s.get('ad')} from {s.get('starts')}")
     for r in s["biggest"]:
         print(f"{money(r['off_cents']):>10}  {r['name'][:70]}  (item {r['item']})")
     print(f"\n{s['valid']}: {s['items']} items, {money(s['total_off_cents'])} off in total (one of each)")

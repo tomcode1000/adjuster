@@ -14,20 +14,27 @@ If the price drops within 14 to 30 days of buying, Costco, Target, Nike and The 
 
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, it wakes itself every morning to check the price, and the day it drops it hands you the claim. Its keys stay in **Sprites connectors**, never on the Sprite.
 
-## What it would have got you: $5,739.70
+## What it would have got you: $7,458.70
 
-On 21 December Costco cut the price of **225 items** ([its own savings list](https://www.costco.com/o/-/warehouse-savings): "Valid 12/21/26 - 1/18/27"). Costco refunds a price drop for 30 days after you buy. So if you paid full price for these items between 21 November and 20 December, Costco owes you **$5,739.70** (one of each), and nobody tells you. Adjuster would have caught every one and handed you the claim.
+Two stores' own sale lists, read by the agent on its Sprite on 27 December, one of each item:
 
-| Biggest drops | Off |
-|---|---:|
-| Derry Fabric Sectional | $500 |
-| Sanders Leather Power Reclining Sofa | $500 |
-| Dell 16" Touchscreen Laptop | $400 |
-| Dell Plus 16" Touchscreen Copilot+ PC | $400 |
-| Select LG Appliances | $350 |
-| HP OmniBook 3 17.3" Copilot+ PC · Lenovo IdeaPad 5 2-in-1 | $300 each |
+| Store | Items | Off | Who is owed it | Source |
+|---|---:|---:|---|---|
+| Costco | 225 | **$5,739.70** | paid full price 21 Nov – 20 Dec (30 days before the 21 Dec sale) | [warehouse savings list](https://www.costco.com/o/-/warehouse-savings), "Valid 12/21/26 - 1/18/27" |
+| Target | 27 | **$1,719.00** | paid the regular price 25 or 26 Dec (Target's holiday rule covers earlier buys only for drops by 24 Dec) | [weekly ad](https://www.target.com/weekly-ad) from 27 Dec |
+| **Total** | **252** | **$7,458.70** | | |
 
-All 225 items, each with its Costco item number: [docs/runs/2026-12-27-costco-warehouse-savings.json](docs/runs/2026-12-27-costco-warehouse-savings.json). The agent read the page on its Sprite on 27 Dec; the page text it saved is next to it, and `python scripts/missed.py docs/runs/2026-12-27-costco-warehouse-savings.txt` adds it up again. Only fixed dollar discounts are counted, not shop cards or % offers.
+| Biggest drops | Store | Off |
+|---|---|---:|
+| Derry Fabric Sectional | Costco | $500 |
+| Sanders Leather Power Reclining Sofa | Costco | $500 |
+| Dell 16" Touchscreen Laptop · Dell Plus 16" Copilot+ PC | Costco | $400 each |
+| Select LG Appliances | Costco | $350 |
+| HP OmniBook 3 17.3" · Lenovo IdeaPad 5 2-in-1 | Costco | $300 each |
+| Dyson Ball Animal Total Clean | Target | $200 |
+| Shark Rotator Pet Lift-Away · Shark Lift-Away LA486 | Target | $150 each |
+
+Every item, with its store item number: [Costco](docs/runs/2026-12-27-costco-warehouse-savings.json) · [Target](docs/runs/2026-12-27-target-weekly-ad-drops.json). The pages the agent saved are next to them, and `python scripts/missed.py <file>` adds them up again. Only fixed price drops are counted: no shop cards, % offers, buy-one-get-one or gift-card deals.
 
 **Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/) (26 Dec 2026 – 1 Jan 2027) · **Runs on:** the Sprite `adjuster-home` (Sprites 2) · **Full run record:** [docs/runs/2026-12-27-intake-live.json](docs/runs/2026-12-27-intake-live.json)
 
@@ -40,8 +47,8 @@ All 225 items, each with its Costco item number: [docs/runs/2026-12-27-costco-wa
 | API keys on the Sprite or in the code | **0**: Box, AgentMail and DeepSeek are called only through Sprites connectors |
 | Box files the agent has edited or deleted | **0**: it only adds files, so the folder is a timeline nobody can quietly rewrite |
 | Stores with a published window, each sourced from the store's own site | **4**: Costco 30 days, The Home Depot 30, Target 14, Nike 14 ([policies/retailers.json](policies/retailers.json)) |
-| Money Costco's own savings list owes anyone who paid full price in the 30 days before 21 Dec | **$5,739.70** across 225 items ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)) |
-| Tests | **81 passing** on every push, plus CodeQL |
+| Money the stores' own sale lists owe people who paid full price inside the window | **$7,458.70** across 252 items: Costco $5,739.70 ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)), Target $1,719.00 ([list](docs/runs/2026-12-27-target-weekly-ad-drops.json)) |
+| Tests | **86 passing** on every push, plus CodeQL |
 
 ## For judges: verify it first (1 minute)
 
@@ -53,9 +60,10 @@ python -m pip install pytest
 python scripts/judge.py
 ```
 
-It ends with `9 of 9 passed`. What it checks:
+It ends with `11 of 11 passed`. What it checks:
 
-1. **The $5,739.70.** It adds up the saved Costco savings page again (225 items) and checks the page is the one the agent saved (sha1).
+1. **The $7,458.70.** It adds up the saved Costco savings page (225 items, $5,739.70) and Target weekly ad (27 items, $1,719.00) again, and checks each is the file the agent saved (sha1).
+1. **Target's holiday rule is applied:** a 20 Dec purchase is not owed the 27 Dec drop; a 25 Dec purchase is.
 1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
 2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
 3. **The reading doesn't depend on the model.** Plain code, with no model, reads the same store, order number and price from the receipt that the agent used.
@@ -131,7 +139,7 @@ Each row has a test in [tests/](tests/).
 |---|---|---|---|
 | Costco | 30 days | purchase, or delivery if later | [costco.com](https://customerservice.costco.com/app/answers/answer_view/a_id/9832) |
 | The Home Depot | 30 days | purchase | [homedepot.com](https://www.homedepot.com/c/price-match-and-price-check) |
-| Target | 14 days | purchase | [target.com](https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee) |
+| Target | 14 days (2026 holiday rule: bought 1 Nov – 24 Dec, the drop must come by 24 Dec) | purchase | [target.com](https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee) |
 | Nike | 14 days | purchase | [nike.com](https://www.nike.com/help/a/nike-price-adjustment-policy) |
 
 ## Run it yourself
