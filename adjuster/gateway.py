@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -20,6 +21,10 @@ CONNECTORS = {
     "agentmail": os.environ.get("ADJUSTER_AGENTMAIL", "agentmail/Z-qKSX_PzzNud4FO3iIvXA"),
     "llm": os.environ.get("ADJUSTER_LLM", "custom_api/VRPrYkHmKZ6HILznRLwLBw"),
 }
+
+
+RETRY_WAITS = (5.0, 30.0, 120.0)
+_sleep = time.sleep
 
 
 class GatewayError(RuntimeError):
@@ -42,12 +47,19 @@ def call(service: str, method: str, path: str, body=None, timeout: float = 60,
         else:
             data = json.dumps(body).encode()
             hdrs.setdefault("Content-Type", "application/json")
-    req = urllib.request.Request(f"{GATEWAY}/{conn}{path}", data=data, method=method, headers=hdrs)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            payload = r.read()
-    except urllib.error.HTTPError as e:
-        raise GatewayError(e.code, e.read().decode("utf-8", "replace")) from None
+    for attempt, wait in enumerate(RETRY_WAITS + (None,)):
+        req = urllib.request.Request(f"{GATEWAY}/{conn}{path}", data=data, method=method, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                payload = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            err = GatewayError(e.code, e.read().decode("utf-8", "replace"))
+            # 5xx from the gateway (e.g. "oauth_unreachable" while it refreshes an
+            # expired token) clears within minutes; 4xx is an answer, not a glitch.
+            if e.code < 500 or wait is None:
+                raise err from None
+            _sleep(wait)
     if raw:
         return payload
     return json.loads(payload) if payload else None
