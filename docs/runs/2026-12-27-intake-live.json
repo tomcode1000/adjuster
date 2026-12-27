@@ -1,0 +1,45 @@
+{
+  "what": "Live intake run on the Fly.io Sprite adjuster-home: a receipt dropped into Box Adjuster/Receipts became a watched order, and the agent filed its status note back to Box.",
+  "run_at_utc": "2026-12-27T16:45Z",
+  "sprite": "adjuster-home (Sprites 2)",
+  "connectors_used": [
+    "box (folders, upload, download)",
+    "custom_api: DeepSeek (receipt reading)"
+  ],
+  "receipt_upload": {
+    "name": "demo-costco-tcl-75.txt",
+    "box_file_id": "2682628850280",
+    "box_sha1": "c20240428038205e0ed12df56319fec8ded77844",
+    "note": "demo receipt for a real Costco product page: https://www.costco.com/p/-/4000364018 (live price that day $799.99, in stock)"
+  },
+  "intake_output": {
+    "today": "2026-12-27",
+    "receipts_folder": "https://app.box.com/folder/451697783632",
+    "forwarded": [],
+    "processed": [
+      {
+        "file": "demo-costco-tcl-75.txt",
+        "order_id": 1,
+        "status": "watching",
+        "store": "costco",
+        "item": "TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV",
+        "price_paid": "$999.99",
+        "window_end": "2027-01-14",
+        "missing": [],
+        "read_by": "model",
+        "status_file": {
+          "id": "2682627370960",
+          "name": "demo-costco-tcl-75.status-1-watching.txt",
+          "sha1": "ce37f0ca7e34f6f3716b5eefe4a9b5918387033f"
+        }
+      }
+    ]
+  },
+  "read_back": {
+    "box_file_id": "2682627370960",
+    "sha1_returned_by_box_on_upload": "ce37f0ca7e34f6f3716b5eefe4a9b5918387033f",
+    "sha1_of_downloaded_bytes": "ce37f0ca7e34f6f3716b5eefe4a9b5918387033f",
+    "match": true
+  },
+  "gateway_incident": "first attempt at 16:41Z returned 500 {\"error\":\"gateway error: :oauth_unreachable\"} from the Box connector (its token had expired at 16:39Z); it cleared by 16:43Z. The client now retries 5xx with backoff (tests/test_gateway.py)."
+}

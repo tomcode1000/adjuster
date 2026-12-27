@@ -17,7 +17,11 @@ Built for [The 12 Days of Hack-mas](https://fly.io/hackmas/) (Dec 26, 2026 – J
 
 | Claim | Evidence |
 |---|---|
-| Runs on a Fly.io Sprite, uses Sprites connectors | _added as each piece goes live_ |
+| Runs on a Fly.io Sprite; Box, DeepSeek and AgentMail reached only through Sprites connectors (no key in code or on the Sprite) | [gateway.py](adjuster/gateway.py) · [test: no Authorization header ever sent](tests/test_gateway.py) |
+| A receipt dropped into Box becomes a watched order with its refund deadline, filed back to Box | [live run record, Dec 27](docs/runs/2026-12-27-intake-live.json) · [intake tests](tests/test_intake.py) |
+| Box is an append-only record: the agent only creates files, and Box's own sha1 is read back | [run record: sha1 match](docs/runs/2026-12-27-intake-live.json) · [test: only GET/POST](tests/test_intake.py) |
+| A receipt can't make the agent claim a price or link it doesn't print | [receipt checks](adjuster/receipt.py) · [tests](tests/test_receipt.py) |
+| Only the owner's own forwarded emails become receipts | [test: stranger's email never saved](tests/test_intake.py) |
 
 ## Run the tests
 
