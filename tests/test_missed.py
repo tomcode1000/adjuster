@@ -123,12 +123,16 @@ AD = {"promotion_id": "0003-20261227", "pages": [{"hotspots": [
 
 def test_target_counts_regular_to_sale_drops_only():
     s = missed.target_summary(AD)
-    assert [(r["name"], r["off_cents"]) for r in s["rows"]] == [("Dyson Ball Animal", 20000), ("AirPods Pro 3", 5000)]
-    assert s["starts"] == "2026-12-27" and s["total_off_cents"] == 25000
+    assert [(r["name"], r["off_cents"]) for r in s["rows"]] == [("Dyson Ball Animal", 20000)]
+    assert s["starts"] == "2026-12-27" and s["total_off_cents"] == 20000
+
+
+def test_target_starting_at_prices_are_not_counted():
+    assert "AirPods Pro 3" not in [r["name"] for r in missed.target_items(AD)]
 
 
 def test_the_saved_target_ad_gives_the_readme_number():
     import json
     root = Path(__file__).resolve().parent.parent / "docs" / "runs"
     s = missed.target_summary(json.loads((root / "2026-12-27-target-weekly-ad.json").read_text(encoding="utf-8")))
-    assert (s["items"], s["total_off_cents"]) == (27, 171900)
+    assert (s["items"], s["total_off_cents"]) == (25, 161900)

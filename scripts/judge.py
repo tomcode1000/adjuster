@@ -85,8 +85,8 @@ def main() -> int:
     traw = (tr / "2026-12-27-target-weekly-ad.json").read_bytes()
     ts = missed.target_summary(json.loads(traw))
     check(hashlib.sha1(traw).hexdigest() == trec["ad_data_sha1"] and
-          (ts["items"], ts["total_off_cents"]) == (trec["items"], trec["total_off_cents"]) == (27, 171900),
-          "Target's own weekly ad (from 27 Dec) adds up to $1,719.00 off 27 items (recomputed from the saved ad)",
+          (ts["items"], ts["total_off_cents"]) == (trec["items"], trec["total_off_cents"]) == (25, 161900),
+          "Target's own weekly ad (from 27 Dec) adds up to $1,619.00 off 25 items (recomputed from the saved ad)",
           ", ".join(f"{missed.money(r['off_cents'])} {r['name'][:28]}" for r in ts["biggest"][:3]))
     tp = policies.load()["target"]
     check(tp.window_end(date(2026, 12, 20)) == date(2026, 12, 24) and tp.window_end(date(2026, 12, 25)) == date(2027, 1, 8),
@@ -95,7 +95,7 @@ def main() -> int:
 
     table = policies.load()
     bad = [p.name for p in table.values() if not (p.source_url.startswith("https://") and p.owns(p.source_url))]
-    check(not bad, f"every store window ({len(table)} stores) comes with a source on that store's own website",
+    check(not bad, f"every store window ({len(table)} stores) links to that store's own policy page",
           ", ".join(f"{p.name} {p.window_days}d" for p in table.values()))
 
     pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]{16,}|am_[A-Za-z0-9]{20,})")

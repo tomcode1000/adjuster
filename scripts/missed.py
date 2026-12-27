@@ -73,7 +73,7 @@ def target_items(ad: dict) -> list[dict]:
     """Target's weekly ad (api.target.com/weekly_ads/v1/promotions/<store>-<start date>).
 
     Counted: a named product with a regular price and a lower sale price.
-    Not counted: % off, buy-one-get-one, Circle offers, gift-card deals (Target
+    Not counted: % off, buy-one-get-one, 'starting at' prices, Circle offers, gift-card deals (Target
     won't price-match an item with a gift-card promotion)."""
     def num(s):
         m = re.search(r"(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d\d))?", s or "")
@@ -84,7 +84,9 @@ def target_items(ad: dict) -> list[dict]:
             price, reg = h.get("price") or "", h.get("reg_price") or ""
             fine = (h.get("fine_print") or "") + price + (h.get("price_qualifier") or "")
             r, p = num(reg), num(price)
-            if not (r and p and r > p) or "%" in price or "giftcard" in fine.lower().replace(" ", ""):
+            # "Starting at $199.99" is only the cheapest version's price, so the drop isn't one number
+            if not (r and p and r > p) or "%" in price or "starting at" in price.lower() \
+                    or "giftcard" in fine.lower().replace(" ", ""):
                 continue
             out.append({"name": h.get("title") or "", "item": h.get("tcin") or "", "reg_cents": r,
                         "price_after_cents": p, "off_cents": r - p})

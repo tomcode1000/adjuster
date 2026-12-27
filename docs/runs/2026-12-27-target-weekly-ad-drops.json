@@ -6,11 +6,11 @@
   "ad_data_sha1": "365d502038599a0ab00ad53614ccd1bd24358b4a",
   "policy": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines",
   "who_is_owed": "bought at the regular price on 25 or 26 Dec 2026",
-  "counted": "named products with a regular price and a lower sale price, each once. Not counted: % off, buy-one-get-one, Target Circle offers, gift-card deals.",
+  "counted": "named products with a regular price and one lower sale price, each once. Not counted: % off, buy-one-get-one, 'starting at' prices, Target Circle offers, gift-card deals.",
   "ad": "0003-20261227",
   "starts": "2026-12-27",
-  "items": 27,
-  "total_off_cents": 171900,
+  "items": 25,
+  "total_off_cents": 161900,
   "biggest": [
     {
       "name": "Dyson Ball Animal Total Clean carpet cleaner",
@@ -97,20 +97,6 @@
       "reg_cents": 949,
       "price_after_cents": 849,
       "off_cents": 100
-    },
-    {
-      "name": "Apple Watch® SE 3",
-      "item": "94966464",
-      "reg_cents": 24999,
-      "price_after_cents": 19999,
-      "off_cents": 5000
-    },
-    {
-      "name": "AirPods Pro 3",
-      "item": "85978609",
-      "reg_cents": 24999,
-      "price_after_cents": 19999,
-      "off_cents": 5000
     },
     {
       "name": "Roku 55\" Select Series 4K QLED HDR LED Smart TV",
