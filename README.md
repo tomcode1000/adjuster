@@ -14,7 +14,20 @@ If the price drops within 14 to 30 days of buying, Costco, Target, Nike and The 
 
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, it wakes itself every morning to check the price, and the day it drops it hands you the claim. Its keys stay in **Sprites connectors**, never on the Sprite.
 
-**What that looks like:** on 27 December a Costco order confirmation went into `Adjuster/Receipts` in Box: a TCL 75" QM6K TV, $999.99 on 15 December. The agent on the Sprite read it, found Costco's 30-day window, and filed `demo-costco-tcl-75.status-1-watching.txt` beside it: *"the window closes on 2027-01-14 (18 days left)"*, with Costco's policy page. The receipt is a demo; [the product page](https://www.costco.com/p/-/4000364018) is real, and its live price that day was **$799.99**.
+## What it would have got you: $5,739.70
+
+On 21 December Costco cut the price of **225 items** ([its own savings list](https://www.costco.com/o/-/warehouse-savings): "Valid 12/21/26 - 1/18/27"). Costco refunds a price drop for 30 days after you buy. So if you paid full price for these items between 21 November and 20 December, Costco owes you **$5,739.70** (one of each), and nobody tells you. Adjuster would have caught every one and handed you the claim.
+
+| Biggest drops | Off |
+|---|---:|
+| Derry Fabric Sectional | $500 |
+| Sanders Leather Power Reclining Sofa | $500 |
+| Dell 16" Touchscreen Laptop | $400 |
+| Dell Plus 16" Touchscreen Copilot+ PC | $400 |
+| Select LG Appliances | $350 |
+| HP OmniBook 3 17.3" Copilot+ PC · Lenovo IdeaPad 5 2-in-1 | $300 each |
+
+All 225 items, each with its Costco item number: [docs/runs/2026-12-27-costco-warehouse-savings.json](docs/runs/2026-12-27-costco-warehouse-savings.json). The agent read the page on its Sprite on 27 Dec; the page text it saved is next to it, and `python scripts/missed.py docs/runs/2026-12-27-costco-warehouse-savings.txt` adds it up again. Only fixed dollar discounts are counted, not shop cards or % offers.
 
 **Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/) (26 Dec 2026 – 1 Jan 2027) · **Runs on:** the Sprite `adjuster-home` (Sprites 2) · **Full run record:** [docs/runs/2026-12-27-intake-live.json](docs/runs/2026-12-27-intake-live.json)
 
@@ -27,7 +40,8 @@ Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a r
 | API keys on the Sprite or in the code | **0**: Box, AgentMail and DeepSeek are called only through Sprites connectors |
 | Box files the agent has edited or deleted | **0**: it only adds files, so the folder is a timeline nobody can quietly rewrite |
 | Stores with a published window, each sourced from the store's own site | **4**: Costco 30 days, The Home Depot 30, Target 14, Nike 14 ([policies/retailers.json](policies/retailers.json)) |
-| Tests | **75 passing** on every push, plus CodeQL |
+| Money Costco's own savings list owes anyone who paid full price in the 30 days before 21 Dec | **$5,739.70** across 225 items ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)) |
+| Tests | **81 passing** on every push, plus CodeQL |
 
 ## For judges: verify it first (1 minute)
 
@@ -39,8 +53,9 @@ python -m pip install pytest
 python scripts/judge.py
 ```
 
-It ends with `8 of 8 passed`. What it checks:
+It ends with `9 of 9 passed`. What it checks:
 
+1. **The $5,739.70.** It adds up the saved Costco savings page again (225 items) and checks the page is the one the agent saved (sha1).
 1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
 2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
 3. **The reading doesn't depend on the model.** Plain code, with no model, reads the same store, order number and price from the receipt that the agent used.

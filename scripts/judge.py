@@ -20,6 +20,9 @@ sys.path.insert(0, str(ROOT))
 
 from adjuster import policies, receipt  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import missed  # noqa: E402
+
 results: list[tuple[bool, str]] = []
 
 
@@ -67,6 +70,15 @@ def main() -> int:
     for name, r in runs():
         if "receipt_upload" in r:
             check_intake_run(name, r)
+
+    sv = ROOT / "docs" / "runs" / "2026-12-27-costco-warehouse-savings"
+    rec = json.loads(sv.with_suffix(".json").read_text(encoding="utf-8"))
+    raw = sv.with_suffix(".txt").read_bytes()
+    s = missed.summary(raw.decode("utf-8"))
+    check(hashlib.sha1(raw).hexdigest() == rec["page_text_sha1"] and
+          (s["items"], s["total_off_cents"]) == (rec["items"], rec["total_off_cents"]) == (225, 573970),
+          "Costco's own savings list adds up to $5,739.70 off 225 items (recomputed from the saved page)",
+          f"{s['valid']}; biggest: " + ", ".join(f"{missed.money(r['off_cents'])} {r['name'][:28]}" for r in s["biggest"][:3]))
 
     table = policies.load()
     bad = [p.name for p in table.values() if not (p.source_url.startswith("https://") and p.owns(p.source_url))]

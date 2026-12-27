@@ -1,0 +1,1427 @@
+{
+  "what": "Costco's own warehouse savings list, read by Chromium on the Sprite adjuster-home on 27 Dec 2026. Every item went down on 21 Dec; Costco refunds a price drop within 30 days of purchase, so a full-price purchase from 21 Nov to 20 Dec is owed the discount.",
+  "source": "https://www.costco.com/o/-/warehouse-savings",
+  "read_at_utc": "2026-12-27T17:20Z",
+  "page_text": "2026-12-27-costco-warehouse-savings.txt",
+  "page_text_sha1": "7e8d48cf6eaed147d3c922d5e3e194a1ec278d9b",
+  "screenshot": "2026-12-27-costco-warehouse-savings.png",
+  "policy": "https://customerservice.costco.com/app/answers/answer_view/a_id/9832",
+  "counted": "each item once; only fixed dollar discounts ('After $X OFF', 'Save $X'). Not counted: shop cards, % offers, 'each additional pair' deals, items with no stated discount.",
+  "valid": "Valid 12/21/26 - 1/18/27",
+  "items": 225,
+  "total_off_cents": 573970,
+  "biggest": [
+    {
+      "name": "Derry Fabric Sectional",
+      "item": "1862077",
+      "off_cents": 50000,
+      "price_after_cents": 139999
+    },
+    {
+      "name": "Sanders Leather Power Reclining Sofa with Power Headrests",
+      "item": "1783024",
+      "off_cents": 50000,
+      "price_after_cents": 99999
+    },
+    {
+      "name": "Dell 16\" Touchscreen Laptop",
+      "item": "2096694",
+      "off_cents": 40000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Dell Plus 16\" Touchscreen Copilot+ PC",
+      "item": "2014292",
+      "off_cents": 40000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Select LG Appliances",
+      "item": "item numbers vary",
+      "off_cents": 35000,
+      "price_after_cents": null
+    },
+    {
+      "name": "HP OmniBook 3 17.3\" Touchscreen Copilot+ PC",
+      "item": "2056767",
+      "off_cents": 30000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Lenovo IdeaPad 5 2-in-1 14\" Touchscreen Copilot+ PC",
+      "item": "2041212",
+      "off_cents": 30000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Atomi Smart Tempestas Inverter Ductless Mini-Split Air Conditioner and Heat Pump",
+      "item": "item numbers vary",
+      "off_cents": 25000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Sealy Posturepedic Pro Lincoln Heights Firm 14\" Queen Mattress",
+      "item": "1900569",
+      "off_cents": 20000,
+      "price_after_cents": 79999
+    },
+    {
+      "name": "Select Whirlpool Appliances",
+      "item": "item numbers vary",
+      "off_cents": 19000,
+      "price_after_cents": null
+    }
+  ],
+  "rows": [
+    {
+      "name": "Mondetta Women's Active Pant",
+      "item": "2014371",
+      "off_cents": 500,
+      "price_after_cents": 999
+    },
+    {
+      "name": "Mondetta Women's Active Crewneck",
+      "item": "2023676",
+      "off_cents": 400,
+      "price_after_cents": 1099
+    },
+    {
+      "name": "Jessica Simpson Women's Relaxed Straight Leg Jean",
+      "item": "2039306",
+      "off_cents": 400,
+      "price_after_cents": 1399
+    },
+    {
+      "name": "Gloria Vanderbilt Women's Crewneck Sweater",
+      "item": "2031403",
+      "off_cents": 300,
+      "price_after_cents": 1199
+    },
+    {
+      "name": "Eddie Bauer Women's Long Sleeve Waffle Top",
+      "item": "2031221",
+      "off_cents": 300,
+      "price_after_cents": 1199
+    },
+    {
+      "name": "Lee Youth Jogger",
+      "item": "1203848",
+      "off_cents": 300,
+      "price_after_cents": 999
+    },
+    {
+      "name": "Dickies Men's Utility Pant",
+      "item": "2029485",
+      "off_cents": 500,
+      "price_after_cents": 1999
+    },
+    {
+      "name": "Spyder Men's Full Zip",
+      "item": "2014384",
+      "off_cents": 300,
+      "price_after_cents": 1599
+    },
+    {
+      "name": "Spyder Men's Sweatpant",
+      "item": "2014377",
+      "off_cents": 300,
+      "price_after_cents": 1399
+    },
+    {
+      "name": "Dyson V10 Konical Cordless Stick Vacuum with Car Cleaning Kit",
+      "item": "6264351",
+      "off_cents": 15000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Select Whirlpool Appliances",
+      "item": "item numbers vary",
+      "off_cents": 19000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Select Samsung Appliances",
+      "item": "item numbers vary",
+      "off_cents": 18000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Select LG Appliances",
+      "item": "item numbers vary",
+      "off_cents": 35000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Dyson Ball Animal Optic Corded Upright Vacuum",
+      "item": "6990603",
+      "off_cents": 10000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Atomi Smart Tempestas Inverter Ductless Mini-Split Air Conditioner and Heat Pump",
+      "item": "item numbers vary",
+      "off_cents": 25000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Michelin Tires",
+      "item": "item numbers vary",
+      "off_cents": 8000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Huggies® Plus Diapers",
+      "item": "item numbers vary",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "RICO Baby Wipes",
+      "item": "1692255",
+      "off_cents": 400,
+      "price_after_cents": 1599
+    },
+    {
+      "name": "Pampers Swaddlers Ultra Diapers",
+      "item": "item numbers vary",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Cetaphil Moisturizing Cream Ultimate",
+      "item": "1695155",
+      "off_cents": 500,
+      "price_after_cents": 1499
+    },
+    {
+      "name": "Cetaphil Gentle Skin Cleanser",
+      "item": "1695152",
+      "off_cents": 500,
+      "price_after_cents": 1499
+    },
+    {
+      "name": "Cetaphil Moisturizing Lotion",
+      "item": "1695130",
+      "off_cents": 500,
+      "price_after_cents": 1499
+    },
+    {
+      "name": "Pantene The Multi-Tasker 10 Molecular Bond Repair Shampoo AND/OR Conditioner",
+      "item": "item numbers vary",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "RoC Advanced Hydration + Water Cream",
+      "item": "1875033",
+      "off_cents": 1000,
+      "price_after_cents": 1999
+    },
+    {
+      "name": "Neutrogena® Makeup Remover Cleansing Towelettes",
+      "item": "1806649",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Gillette Venus ComfortGlide Essential Botanicals Razor & Refills",
+      "item": "1699741",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Acer Aspire Go 15.6\" Laptop",
+      "item": "2099843",
+      "off_cents": 15000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Dell 16\" Touchscreen Laptop",
+      "item": "2096694",
+      "off_cents": 40000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Samsung Galaxy Watch9",
+      "item": "item numbers vary",
+      "off_cents": 8000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Dell Plus 16\" Touchscreen Copilot+ PC",
+      "item": "2014292",
+      "off_cents": 40000,
+      "price_after_cents": null
+    },
+    {
+      "name": "HP OmniBook 3 17.3\" Touchscreen Copilot+ PC",
+      "item": "2056767",
+      "off_cents": 30000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Lenovo IdeaPad 5 2-in-1 14\" Touchscreen Copilot+ PC",
+      "item": "2041212",
+      "off_cents": 30000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Derry Fabric Sectional",
+      "item": "1862077",
+      "off_cents": 50000,
+      "price_after_cents": 139999
+    },
+    {
+      "name": "Sanders Leather Power Recliner with Power Headrest",
+      "item": "1646063",
+      "off_cents": 15000,
+      "price_after_cents": 54999
+    },
+    {
+      "name": "Sanders Leather Power Reclining Sofa with Power Headrests",
+      "item": "1783024",
+      "off_cents": 50000,
+      "price_after_cents": 99999
+    },
+    {
+      "name": "Spam",
+      "item": "202085",
+      "off_cents": 640,
+      "price_after_cents": null
+    },
+    {
+      "name": "Starbucks® Medium Roast Ground Coffee",
+      "item": "1911105",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Chobani 20g Protein Lowfat Greek Yogurt",
+      "item": "1920008",
+      "off_cents": 600,
+      "price_after_cents": 1299
+    },
+    {
+      "name": "Kirkland Signature Organic K-Cup® Pods",
+      "item": "4054210",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Humm Organic Probiotic Kombucha",
+      "item": "2083721",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Blue Buffalo Life Protection Formula Adult Chicken and Brown Rice Recipe Dog Food",
+      "item": "1344105",
+      "off_cents": 1500,
+      "price_after_cents": null
+    },
+    {
+      "name": "SLAPP Organic Ginger Turmeric Wellness Shots",
+      "item": "1797212",
+      "off_cents": 3000,
+      "price_after_cents": 6999
+    },
+    {
+      "name": "Celsius Sparkling Energy Drink",
+      "item": "1939979",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Olipop Mini Prebiotic Soda",
+      "item": "2041444",
+      "off_cents": 550,
+      "price_after_cents": null
+    },
+    {
+      "name": "Propel Fitness Water",
+      "item": "1415519",
+      "off_cents": 370,
+      "price_after_cents": null
+    },
+    {
+      "name": "Bare Bones Instant Beef Bone Broth Beverage Mix Packets",
+      "item": "2076596",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nongshim Shin Ramyun Noodles with Soup Mix",
+      "item": "1251429",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Seeds of Change Organic Quinoa & Brown Rice with Garlic & Lentils",
+      "item": "2038055",
+      "off_cents": 340,
+      "price_after_cents": null
+    },
+    {
+      "name": "Skippy OR Jif Peanut Butter",
+      "item": "917538",
+      "off_cents": 330,
+      "price_after_cents": null
+    },
+    {
+      "name": "Purely Elizabeth Organic Original Salty-Sweet Granola",
+      "item": "1875256",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Egmont Honey OR Comvita UMF 12+ Raw Manuka Honey",
+      "item": "1948305",
+      "off_cents": 470,
+      "price_after_cents": null
+    },
+    {
+      "name": "Jackson's Kettle Cooked Sweet Potato Chips with Avocado Oil",
+      "item": "1669857",
+      "off_cents": 180,
+      "price_after_cents": null
+    },
+    {
+      "name": "Only Snacks Crunchy Roasted Edamame Made with Avocado Oil",
+      "item": "1960946",
+      "off_cents": 280,
+      "price_after_cents": null
+    },
+    {
+      "name": "SunChips 100% Whole Grain Garden Salsa Chips",
+      "item": "1323575",
+      "off_cents": 200,
+      "price_after_cents": null
+    },
+    {
+      "name": "IQBAR Protein Bars",
+      "item": "1788968",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "That's it. Mini Fruit Bars",
+      "item": "1361170",
+      "off_cents": 440,
+      "price_after_cents": null
+    },
+    {
+      "name": "JOJO's Dark Chocolate Pistachio Almond Cranberry Bites",
+      "item": "1925186",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tropical Fields Organic Crispy Coconut Rolls",
+      "item": "1388332",
+      "off_cents": 260,
+      "price_after_cents": null
+    },
+    {
+      "name": "PopCorners Popped-Corn Snack",
+      "item": "1632656",
+      "off_cents": 470,
+      "price_after_cents": null
+    },
+    {
+      "name": "Cooper Farms Antibiotic-Free Herb Roasted Turkey",
+      "item": "1930151",
+      "off_cents": 400,
+      "price_after_cents": 1099
+    },
+    {
+      "name": "PuraVida Fire Roasted Root Vegetables",
+      "item": "1740150",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Cuisine Adventures Green Chile Chicken Firecrackers",
+      "item": "1458430",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Binggrae Samanco Cake Cone Fish-Shaped Frozen Dairy Dessert",
+      "item": "1822384",
+      "off_cents": 440,
+      "price_after_cents": null
+    },
+    {
+      "name": "Ajinomoto Japanese Style Shumai Steamed Dumplings",
+      "item": "1781395",
+      "off_cents": 330,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Raised Farms Seasoned Chicken Breast Strips",
+      "item": "2103660",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Good Foods Organic Avocado Mash OR WHOLLY® AVOCADO Organic Smashed Avocado with Sea Salt",
+      "item": "1239636",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Mama Mancini's Jumbo Beef Meatballs",
+      "item": "1006856",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Pasta Prima Chicken & Mozzarella Ravioli",
+      "item": "1023095",
+      "off_cents": 380,
+      "price_after_cents": 869
+    },
+    {
+      "name": "Greenridge Naturals Beef Snack Sticks",
+      "item": "1231893",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Pulmuone Teriyaki Stir-Fry Udon",
+      "item": "2062082",
+      "off_cents": 270,
+      "price_after_cents": 599
+    },
+    {
+      "name": "Vital Proteins Collagen Peptides",
+      "item": "1303463",
+      "off_cents": 600,
+      "price_after_cents": 2399
+    },
+    {
+      "name": "Optimum 100% Whey Protein Powder",
+      "item": "1243880",
+      "off_cents": 1900,
+      "price_after_cents": null
+    },
+    {
+      "name": "Optimum 100% Whey Protein Powder",
+      "item": "1243864",
+      "off_cents": 1900,
+      "price_after_cents": null
+    },
+    {
+      "name": "Orgain Organic Protein + Superfoods Plant-Based Protein Powder",
+      "item": "item numbers vary",
+      "off_cents": 800,
+      "price_after_cents": 2599
+    },
+    {
+      "name": "Orgain Organic Kids Nutritional Protein Shake",
+      "item": "9022010",
+      "off_cents": 900,
+      "price_after_cents": 2899
+    },
+    {
+      "name": "Optimum Nutrition Gold Standard Pre-Workout",
+      "item": "2088507",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Q-tips Cotton Swabs",
+      "item": "1896208",
+      "off_cents": 200,
+      "price_after_cents": null
+    },
+    {
+      "name": "Oral-B iO Deep Clean 9 ct AND/OR CrossAction Replacement Brush Heads 10 ct",
+      "item": "item numbers vary",
+      "off_cents": 1100,
+      "price_after_cents": null
+    },
+    {
+      "name": "Oral-B iO Series 2 Complete Clean Rechargeable Electric Toothbrush",
+      "item": "item numbers vary",
+      "off_cents": 3000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Colgate Total Advanced Whitening Toothbrush",
+      "item": "1689295",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Colgate Total Advanced Whitening Toothpaste",
+      "item": "1285702",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "GUM Professional Clean Floss Picks",
+      "item": "1968803",
+      "off_cents": 200,
+      "price_after_cents": null
+    },
+    {
+      "name": "Orgain Micronized Creatine Monohydrate Powder",
+      "item": "1927215",
+      "off_cents": 500,
+      "price_after_cents": 1499
+    },
+    {
+      "name": "Orgain Ultra-Filtered A2 Milk 30g Protein Shake",
+      "item": "2027490",
+      "off_cents": 600,
+      "price_after_cents": 2199
+    },
+    {
+      "name": "Ensure Original Nutrition Shake",
+      "item": "1252365",
+      "off_cents": 850,
+      "price_after_cents": null
+    },
+    {
+      "name": "Glucerna Original Shake",
+      "item": "555744",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Similac 360 Total Care Infant Formula Powder",
+      "item": "item numbers vary",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "PediaSure with OptiGRO Plus Kids Shake",
+      "item": "1268174",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "GreenPan 3-Piece Spectra Hybrid Frypan Set",
+      "item": "1901845",
+      "off_cents": 2000,
+      "price_after_cents": 5999
+    },
+    {
+      "name": "Brita 10-Cup Water Pitcher + 2 Filters AND/OR Filters 10 ct",
+      "item": "987554",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "FoodSaver Vacuum Sealer Rolls and Bags",
+      "item": "4569569",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "FoodSaver Preserve Vacuum Sealing System",
+      "item": "5248298",
+      "off_cents": 2000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kohler Haku™ Dual Mount Workstation Kitchen Sink Kit",
+      "item": "1938065",
+      "off_cents": 10000,
+      "price_after_cents": 29999
+    },
+    {
+      "name": "Kohler Rodean™ Kitchen Sink Faucet",
+      "item": "1806289",
+      "off_cents": 6000,
+      "price_after_cents": 11999
+    },
+    {
+      "name": "Kohler 45 L Step Trash Can",
+      "item": "1937930",
+      "off_cents": 1500,
+      "price_after_cents": 6499
+    },
+    {
+      "name": "Kohler Assert® Multifunction Handshower",
+      "item": "1806317",
+      "off_cents": 1500,
+      "price_after_cents": 3499
+    },
+    {
+      "name": "First Alert Fire Extinguisher",
+      "item": "540003",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "First Alert Wired OR Battery Combo Smoke/CO Alarm",
+      "item": "1758910",
+      "off_cents": 1500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Charmin Ultra Soft Bath Tissue",
+      "item": "2048748",
+      "off_cents": 600,
+      "price_after_cents": 2399
+    },
+    {
+      "name": "Kleenex® Trusted Care® Facial Tissue",
+      "item": "723675",
+      "off_cents": 400,
+      "price_after_cents": 1599
+    },
+    {
+      "name": "Tide Liquid Laundry Detergent",
+      "item": "1709318",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Cascade Platinum Plus Dishwasher Detergent Pacs",
+      "item": "2727590",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Clorox Disinfecting Wipes",
+      "item": "2189436",
+      "off_cents": 400,
+      "price_after_cents": 1499
+    },
+    {
+      "name": "Gain + OXI Liquid Laundry Detergent",
+      "item": "4160644",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nellie's Laundry Soda",
+      "item": "1318367",
+      "off_cents": 1200,
+      "price_after_cents": 4299
+    },
+    {
+      "name": "Tide Free & Gentle Advanced Care Liquid Laundry Detergent",
+      "item": "4223955",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tide Laundry Detergent PODS",
+      "item": "2725160",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tide + Ultra OXI Powder Laundry Detergent",
+      "item": "9675389",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Downy Fabric Softener",
+      "item": "1840548",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Downy Light Laundry Scent Booster Beads",
+      "item": "2675229",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Downy Unstopables Laundry Scent Booster Beads",
+      "item": "5161251",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Swiffer Heavy Duty Cloths",
+      "item": "1456660",
+      "off_cents": 320,
+      "price_after_cents": null
+    },
+    {
+      "name": "Swiffer Heavy Duty Cloths",
+      "item": "2218574",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Swiffer Heavy Duty Dusting Kit",
+      "item": "2218587",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Ziploc Freezer Gallon Storage Bags",
+      "item": "1897217",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Ziploc Storage Bags",
+      "item": "1897229",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Dawn Platinum Advanced Power Dishwashing Liquid",
+      "item": "2990929",
+      "off_cents": 200,
+      "price_after_cents": null
+    },
+    {
+      "name": "Febreze PLUG Air Freshener",
+      "item": "1907124",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Scotch-Brite® Lint Rollers",
+      "item": "1145682",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Scotch-Brite® Zero Scratch Scrub Sponges",
+      "item": "1717856",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Novaform 14\" ComfortGrande Advanced Gel Memory Foam Queen Mattress",
+      "item": "1723203",
+      "off_cents": 10000,
+      "price_after_cents": 41999
+    },
+    {
+      "name": "Sealy Posturepedic Pro Lincoln Heights Firm 14\" Queen Mattress",
+      "item": "1900569",
+      "off_cents": 20000,
+      "price_after_cents": 79999
+    },
+    {
+      "name": "Hotel Signature 400 Thread Count Egyptian Cotton 6-Piece Sheet Set",
+      "item": "item numbers vary",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Avocado Queen Organic Pillow",
+      "item": "2071017",
+      "off_cents": 1200,
+      "price_after_cents": 4799
+    },
+    {
+      "name": "Temptations Treats for Cats",
+      "item": "1899232",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Purina Fancy Feast Gravy Lovers Poultry & Beef Gourmet Cat Food",
+      "item": "1457668",
+      "off_cents": 750,
+      "price_after_cents": null
+    },
+    {
+      "name": "Jerky Treats Dog Snacks",
+      "item": "1402908",
+      "off_cents": 500,
+      "price_after_cents": 749
+    },
+    {
+      "name": "Dog Delights Chewy Duck Sticks",
+      "item": "2109637",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Bausch + Lomb PreserVision AREDS 2",
+      "item": "1148964",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature CoQ10",
+      "item": "648220",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Qunol Turmeric Capsules",
+      "item": "1812167",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Grüns Superfoods Greens Gummies Adults",
+      "item": "2025322",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Grüns Superfoods Greens Gummies Kids'",
+      "item": "2063186",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Men's 50+ Complete Multi",
+      "item": "2051903",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Women's 50+ Complete Multi",
+      "item": "2051907",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Seed DS-01 Daily Synbiotic",
+      "item": "2091926",
+      "off_cents": 1500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Country Farms FiberCare Fiber Gummies",
+      "item": "1719200",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Digestive Advantage Probiotic Gummies",
+      "item": "1816477",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Culturelle Digestive Daily Probiotic",
+      "item": "594518",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Adult Multi Gummies",
+      "item": "870735",
+      "off_cents": 250,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Children's Gummies",
+      "item": "897980",
+      "off_cents": 250,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Calcium Citrate Magnesium and Zinc",
+      "item": "588153",
+      "off_cents": 250,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Glucosamine Chondroitin",
+      "item": "1665191",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Vitamin C",
+      "item": "98268",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Vitamin B12",
+      "item": "690843",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "trunature Lutein & Zeaxanthin",
+      "item": "681272",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Triple Action Joint Health",
+      "item": "1017650",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Bausch + Lomb Biotrue Multi-Purpose Solution",
+      "item": "1316229",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Ocuvite Adult 50+ Eye Vitamins",
+      "item": "370945",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tylenol 8HR Arthritis Pain",
+      "item": "83829",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tylenol Rapid Release Gels",
+      "item": "504882",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tylenol Extra Strength",
+      "item": "2051218",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Tylenol PM",
+      "item": "482358",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "OLLY Kids Multi & Probiotic Gummies",
+      "item": "1969459",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "OLLY Sleep Gummies",
+      "item": "1969480",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made Vitamin D3",
+      "item": "572310",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made GLP-1 Companion Pack",
+      "item": "2080847",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made Vitamin B12",
+      "item": "864070",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "trunature Cranberry",
+      "item": "1235761",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "One A Day Men's 50+ Multi",
+      "item": "1274751",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "One A Day Women's 50+ Multi",
+      "item": "1274752",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "One A Day Men's Multi",
+      "item": "853467",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "One A Day Women's Multi",
+      "item": "853472",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Airborne Effervescent Tablets",
+      "item": "929505",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Airborne Immune Support Gummies",
+      "item": "1830585",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Schiff Move Free Advanced",
+      "item": "1116624",
+      "off_cents": 550,
+      "price_after_cents": null
+    },
+    {
+      "name": "Schiff Move Ultra",
+      "item": "1003144",
+      "off_cents": 550,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Men's Complete Multi",
+      "item": "2051892",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Women's Complete Multi",
+      "item": "2051895",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "trunature Advanced Digestive Probiotic",
+      "item": "1187500",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "trunature Women’s Daily Probiotic",
+      "item": "1423302",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made Magnesium",
+      "item": "1308590",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Neuro Energy & Focus Gum",
+      "item": "2059615",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made Prenatal Multi + DHA",
+      "item": "580664",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature Made CoQ10",
+      "item": "864024",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Super B-Complex",
+      "item": "238120",
+      "off_cents": 250,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Vitamin C Gummies",
+      "item": "1050777",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Fish Oil",
+      "item": "926628",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Glucosamine with MSM",
+      "item": "249375",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Force Factor Total Beets",
+      "item": "2025437",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Force Factor Hair Growth",
+      "item": "2056983",
+      "off_cents": 700,
+      "price_after_cents": null
+    },
+    {
+      "name": "Zena Creatine + D3/K2",
+      "item": "2114250",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Zena Organic Supergreens + Multi",
+      "item": "2093563",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Centrum Silver Men 50+ Multi",
+      "item": "1320303",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Centrum Silver Women 50+ Multi",
+      "item": "1320304",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Emergen-C Immune+",
+      "item": "1763447",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Emergen-C Vitamin C",
+      "item": "1674070",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "youtheory Ashwagandha",
+      "item": "1742398",
+      "off_cents": 550,
+      "price_after_cents": null
+    },
+    {
+      "name": "youtheory Concentrated Effect Verisol Collagen",
+      "item": "1985130",
+      "off_cents": 900,
+      "price_after_cents": null
+    },
+    {
+      "name": "youtheory Total Body Turmeric",
+      "item": "2049977",
+      "off_cents": 900,
+      "price_after_cents": null
+    },
+    {
+      "name": "Vicks DayQuil + NyQuil Severe Cold & Flu LiquiCaps",
+      "item": "1259303",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Vicks Liquid",
+      "item": "1561932",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "align Probiotic",
+      "item": "955263",
+      "off_cents": 1100,
+      "price_after_cents": null
+    },
+    {
+      "name": "Zarbee's Children’s Cough Syrup Daytime + Nighttime",
+      "item": "1700279",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "SmartyPants Kids Plus Multi & Omegas",
+      "item": "2032156",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nello Supercalm Drink Mix",
+      "item": "1995727",
+      "off_cents": 700,
+      "price_after_cents": null
+    },
+    {
+      "name": "MaryRuth’s Liquid Multivitamin + Hair Growth",
+      "item": "2009618",
+      "off_cents": 1000,
+      "price_after_cents": null
+    },
+    {
+      "name": "Citracal Calcium Citrate + D3",
+      "item": "808620",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Aleve Liquid Gels",
+      "item": "1987193",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Aleve Caplets",
+      "item": "667287",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "MiraLAX Laxative",
+      "item": "1014328",
+      "off_cents": 700,
+      "price_after_cents": null
+    },
+    {
+      "name": "Advil Tablets",
+      "item": "573015",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Advil Dual Action",
+      "item": "1993403",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Advil Liqui-Gels",
+      "item": "855643",
+      "off_cents": 450,
+      "price_after_cents": null
+    },
+    {
+      "name": "Bengay Ultra Strength",
+      "item": "935195",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Biofreeze Topical Pain Reliever",
+      "item": "1469910",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Amlactin Moisturizing Lotion",
+      "item": "657187",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Weider Prime Testosterone Support",
+      "item": "886740",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nordic Naturals Ultimate Omega Fish Oil Mini Softgels",
+      "item": "2036501",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Natrol Melatonin Tablets",
+      "item": "2089214",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Natrol Melatonin Gummies",
+      "item": "1998559",
+      "off_cents": 350,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature’s Truth Apple Cider Vinegar",
+      "item": "1241036",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Natural Vitality Calm Magnesium Powder",
+      "item": "1332345",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Sports Research Vitamin D3 + K2",
+      "item": "1674847",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Sports Research Multi Collagen",
+      "item": "1957813",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Sports Research Multi Vitamin",
+      "item": "1991771",
+      "off_cents": 600,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Optifiber",
+      "item": "1349614",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "trunature Ginkgo Biloba",
+      "item": "1408247",
+      "off_cents": 300,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature’s Bounty Hair, Skin & Nails Softgels",
+      "item": "553486",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Nature’s Bounty Vitamin D3",
+      "item": "1106007",
+      "off_cents": 400,
+      "price_after_cents": null
+    },
+    {
+      "name": "Qunol Magnesium Citrate Gummies",
+      "item": "1692715",
+      "off_cents": 500,
+      "price_after_cents": null
+    },
+    {
+      "name": "Qunol Turmeric + Ginger Gummies",
+      "item": "1607417",
+      "off_cents": 700,
+      "price_after_cents": null
+    },
+    {
+      "name": "Qunol Ultra CoQ10",
+      "item": "1687275",
+      "off_cents": 800,
+      "price_after_cents": null
+    },
+    {
+      "name": "Kirkland Signature Extra Strength Vitamin D3",
+      "item": "393914",
+      "off_cents": 250,
+      "price_after_cents": null
+    },
+    {
+      "name": "Qunol Brain Health Memory Plus",
+      "item": "1962753",
+      "off_cents": 1500,
+      "price_after_cents": null
+    }
+  ]
+}
