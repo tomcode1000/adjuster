@@ -108,7 +108,7 @@ function render(s) {
     else if (current) { cls = "now"; current = false; }
     if (x && x.done === false && x.failed) cls = "todo";
     const t = x && x.ms != null ? `${(x.ms / 1000).toFixed(1)} s` : "";
-    return `<div class="step ${cls}"><span class="dot"></span><div><h4>${esc(x ? x.title : fallback)}</h4>${x && x.detail ? `<p>${esc(x.detail)}</p>` : ""}</div><span class="t">${t}</span></div>`;
+    return `<div class="step ${cls}"><span class="dot"></span><div><h4>${esc(x ? x.title : fallback)}</h4>${x && x.detail ? `<p>${esc(x.detail)}</p>` : ""}${x && /^api\/try\/ADJ-[A-Z0-9]{4}\/answer$/.test(x.link || "") ? `<p><a class="step-link" href="${esc(x.link)}" target="_blank" rel="noopener">Read it back from Box ↗</a></p>` : ""}</div><span class="t">${t}</span></div>`;
   }).join("");
   $("status-line").textContent = s.message || "";
   if (s.result) {

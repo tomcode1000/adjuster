@@ -244,3 +244,6 @@ table.ledger { width: 100%; border-collapse: collapse; font-size: 14px; margin-t
 .code { user-select: all; }
 .rcpt-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 3px; transition: transform .15s; }
 a:hover .rcpt-img { transform: translateY(-2px); }
+
+.step-link { color: var(--mint, #4fe0b0); text-decoration: none; font-size: 13px; }
+.step-link:hover { text-decoration: underline; }

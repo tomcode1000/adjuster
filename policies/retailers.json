@@ -48,7 +48,11 @@
       "quote": "Starting November 1, 2026, if you purchase an item in store or online and the price goes lower at Target on or before December 24, 2026, you can request a price match.",
       "source_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines",
       "checked_on": "2026-12-27"
-    }
+    },
+    "quote": "It may qualify if it’s an eligible Target product purchased today, or in the last 14-days if purchased before November 1, 2026, or after December 24, 2026.",
+    "quote_source_url": "https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines",
+    "quote_checked_on": "2026-12-28",
+    "quote_checked_how": "Read by Chromium on the Sprite (help.target.com answered 200); the page also says: \"The item must be identical in brand, size, weight, color, quantity and model number, and the lower price must be found at Target.com or in a local Target store.\""
   },
   "nike": {
     "name": "Nike",

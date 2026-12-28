@@ -231,3 +231,36 @@ def test_attachment_is_fetched_from_agentmails_download_link_only():
             intake.attachment(lambda *a, **k: json.dumps({"download_url": bad}).encode(), INBOX, "m1", "a1",
                               get=lambda u: pytest.fail("must not fetch"))
     assert intake.attachment(lambda *a, **k: b"\x89PNG raw", INBOX, "m1", "a1") == b"\x89PNG raw"
+
+
+
+def test_the_page_links_the_answer_and_it_reads_back_from_box(env):
+    api, box, st = env
+    guest.poll(st, box, INBOX, None, at(79999), TODAY, call=FakeMail([mail("m1", "ADJ-AB12")]))
+    filed = next(x for x in guest.public(st, "ADJ-AB12", INBOX)["steps"] if x["key"] == "filed")
+    assert filed["link"] == "api/try/ADJ-AB12/answer"
+    af = guest.answer_file(st, "ADJ-AB12")
+    assert api.files[af["id"]]["name"] == "answer.txt" and api.files[af["id"]]["sha1"] == af["sha1"]
+    assert "answer_file" not in json.dumps(guest.public(st, "ADJ-AB12", INBOX))
+
+
+def test_site_reads_the_answer_back_from_box_and_checks_its_sha1(tmp_path):
+    db = str(tmp_path / "a.db")
+    api = FakeBoxAPI()
+    st = State(db)
+    st.add_guest("ADJ-AB12")
+    guest.poll(st, Box(call=api), INBOX, None, at(79999), TODAY, call=FakeMail([mail("m1", "ADJ-AB12")]))
+    web.Handler.agent = web.Agent(inbox=INBOX, poll=lambda: None, state=lambda: State(db), box=lambda: Box(call=api))
+    srv = web.ThreadingHTTPServer(("127.0.0.1", 0), web.Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    try:
+        code, body = req(base + "/api/try/ADJ-AB12/answer")
+        text = body.decode()
+        assert code == 200 and "Read from Box just now" in text and "(the same file)" in text and "$200.00 back" in text
+        af = guest.answer_file(st, "ADJ-AB12")
+        api.files[af["id"]]["data"] = b"changed"
+        assert "(DIFFERENT)" in req(base + "/api/try/ADJ-AB12/answer")[1].decode()
+        assert req(base + "/api/try/ADJ-ZZ99/answer")[0] == 404
+    finally:
+        srv.shutdown()

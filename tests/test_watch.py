@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from adjuster import intake, prices, watch
+from adjuster import intake, policies, prices, watch
 from adjuster.box import Box
 from adjuster.state import State
 from tests.fakes import FakeBoxAPI
@@ -283,3 +283,18 @@ def test_first_check_of_a_new_receipt_touches_only_that_order(env):
     watch.run(box, st, TODAY, lambda o: seen.append(o["id"]) or (prices.Price(url=o["url"], cents=99999, source="x"), {}),
               only={2})
     assert seen == [2]
+
+
+def test_target_claim_quotes_targets_own_rule():
+    p = policies.load()["target"]
+    o = {"item": "Lunch tote", "store": "target", "order_no": "912004567833", "price_paid_cents": 2499,
+         "bought": "2026-12-26", "window_end": "2027-01-09", "url": "https://www.target.com/p/-/A-1011631699"}
+    t = watch.claim_text(o, p, prices.Price(url=o["url"], cents=1999, source="target-weekly-ad"), date(2026, 12, 28))
+    assert "in the last 14-days if purchased before November 1, 2026, or after December 24, 2026" in t
+    assert "See the policy page below" not in t
+
+
+def test_the_owners_runs_never_share_a_box_file(env):
+    api, box, st, _ = env
+    watch.run(box, st, TODAY, at(79999))
+    assert not any(m in ("PUT", "DELETE") for m, _ in api.calls)

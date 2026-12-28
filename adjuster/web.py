@@ -11,6 +11,7 @@ GET  /api/activity     what the agent did on its own (no order numbers, no addre
 
 from __future__ import annotations
 
+import hashlib
 import json
 import mimetypes
 import os
@@ -33,13 +34,17 @@ POLL_EVERY = 4.0
 class Agent:
     """Wires the guest flow to the real connectors; tests swap in fakes."""
 
-    def __init__(self, inbox: str = "", poll=None, state=State):
+    def __init__(self, inbox: str = "", poll=None, state=State, box=None):
         self.inbox = inbox or os.environ.get("ADJUSTER_INBOX", "")
-        self._poll, self._state = poll, state
+        self._poll, self._state, self._box = poll, state, box
         self._lock, self._last = threading.Lock(), 0.0
 
     def state(self) -> State:
         return self._state()
+
+    def box(self):
+        from .box import Box
+        return self._box() if self._box else Box()
 
     def kick(self) -> None:
         """Check the inbox for waiting codes, at most every few seconds, in the background."""
@@ -115,11 +120,36 @@ class Handler(BaseHTTPRequestHandler):
             if s["status"] == "waiting":
                 self.agent.kick()
             return self._json(200, s)
+        if m := re.fullmatch(r"/api/try/(ADJ-[A-Z0-9]{4})/answer", path, re.I):
+            return self._answer(m.group(1).upper())
         if path == "/api/activity":
             return self._json(200, activity(self.agent.state()))
         if path == "/health":
             return self._json(200, {"ok": True})
         return self._static(path)
+
+    def _answer(self, code: str) -> None:
+        """Read the answer back from Box right now, and show that its bytes are the ones filed."""
+        af = guest.answer_file(self.agent.state(), code)
+        if not af:
+            return self._json(404, {"error": "no answer filed for this code yet"})
+        try:
+            data = self.agent.box().download(af["id"])
+        except Exception:
+            return self._json(502, {"error": "Box didn't answer just now. Try again in a minute."})
+        now = hashlib.sha1(data).hexdigest()
+        head = (f"Read from Box just now, through the Sprite's Box connector.\n"
+                f"File: Adjuster/Guests/{code}/answer.txt (Box file id {af['id']})\n"
+                f"sha1 Box gave when the agent filed it: {af['sha1']}\n"
+                f"sha1 of the bytes Box returned now:     {now} "
+                f"({'the same file' if now == af['sha1'] else 'DIFFERENT'})\n\n")
+        body = head.encode() + data
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def _static(self, path: str) -> None:
         rel = "index.html" if path in ("", "/") else path.lstrip("/")

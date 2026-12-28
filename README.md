@@ -33,7 +33,7 @@ Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a r
 | Read the receipt | Store, item, price paid, date, order number, product link, each checked against the receipt |
 | Looked up the store's rule | The window from [retailers.json](policies/retailers.json), quoted from the store's own page |
 | Checked today's price | Opened the store's own site in Chromium on the Sprite |
-| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 ([what it looks like](#how-box-is-used)) |
+| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1. **Read it back from Box ↗** fetches the answer from Box as you click and shows its sha1 is the one Box gave when it was filed ([what the folder looks like](#how-box-is-used)) |
 | Replied to your email | The answer, the store's rule and the message you'd send the store |
 
 ![The try-it page after a live run](docs/assets/site-try.jpg)
@@ -81,7 +81,7 @@ It ends with `13 of 13 passed`. What it checks:
 | Owner emailed by the agent the moment a claim was ready | **2**: Nike shoes, $20.00 back; Target lunch tote, *"$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027"* ([screenshot](docs/assets/owner-email.jpg) · [record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Receipts written to steer the AI that got a wrong fact into a claim | **0 of 378**, read by an AI that obeys them; 378 of 378 with no checks ([eval](docs/runs/2026-12-28-injection-eval.json)) |
 | Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
-| Tests | **162 passing** on every push, plus CodeQL |
+| Tests | **166 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
 

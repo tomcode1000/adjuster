@@ -59,10 +59,11 @@ class Session:
         row = st.guest(code)
         self.data = json.loads(row["data"]) if row else {}
 
-    def step(self, key: str, detail: str = "", t0: float | None = None, done: bool = True, title: str = "") -> None:
+    def step(self, key: str, detail: str = "", t0: float | None = None, done: bool = True, title: str = "",
+             link: str = "") -> None:
         steps = [s for s in self.data.setdefault("steps", []) if s["key"] != key]
         steps.append({"key": key, "title": title or STEP_TITLES[key], "detail": detail, "done": done,
-                      "ms": int((time.monotonic() - t0) * 1000) if t0 else None})
+                      "ms": int((time.monotonic() - t0) * 1000) if t0 else None, **({"link": link} if link else {})})
         self.data["steps"] = steps
         self.save()
 
@@ -71,6 +72,12 @@ class Session:
             self.data["status"] = status
         self.data.update(extra)
         self.st.save_guest(self.code, self.data.get("status", "waiting"), json.dumps(self.data))
+
+
+def answer_file(st: State, code: str) -> dict | None:
+    """The Box file the agent filed as this code's answer: {id, sha1}, or None."""
+    g = st.guest(code)
+    return (json.loads(g["data"] or "{}").get("answer_file") or None) if g else None
 
 
 def public(st: State, code: str, inbox: str) -> dict | None:
@@ -196,7 +203,9 @@ def handle(st: State, box: Box, call, inbox: str, code: str, m: dict, ask, price
     for fn, data in files:
         box.upload(folder, fn, data)
     up = box.upload(folder, "answer.txt", reply_text(r, o).encode())
-    s.step("filed", f"Adjuster/Guests/{code}: the email, its receipt and the answer. Box sha1 {up['sha1'][:8]}…", t0)
+    s.save(answer_file={"id": up["id"], "sha1": up["sha1"]})  # the page can read it back from Box
+    s.step("filed", f"Adjuster/Guests/{code}: the email, its receipt and the answer. Box sha1 {up['sha1'][:8]}…", t0,
+           link=f"api/try/{code}/answer")
 
     t0 = time.monotonic()
     call("POST", f"/v0/inboxes/{_q(inbox)}/messages/{_q(mid)}/reply", {"text": reply_text(r, o)})
