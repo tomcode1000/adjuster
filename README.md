@@ -2,6 +2,7 @@
 
 **Buy at full price. Pay the sale price.**
 
+[![Demo video](https://img.shields.io/badge/demo-video%202%3A19-ff0000?logo=youtube&logoColor=white)](https://youtu.be/HnHZI5wbvGs)
 [![CI](https://github.com/tomcode1000/adjuster/actions/workflows/ci.yml/badge.svg)](https://github.com/tomcode1000/adjuster/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomcode1000/adjuster/main/docs/assets/test-summary.json)](tests/)
 [![CodeQL](https://github.com/tomcode1000/adjuster/actions/workflows/codeql.yml/badge.svg)](https://github.com/tomcode1000/adjuster/actions/workflows/codeql.yml)
@@ -19,7 +20,7 @@ Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a r
 
 **What that looks like:** email it a Costco receipt for a $1,899.99 sectional, as text or an image, and about 45 seconds later it answers **$500.00 back**: the sectional is $1,399.99 on costco.com today, and Costco's 30-day window runs to 17 Jan ([three live runs](docs/runs/2026-12-28-try-it-live.json)). Across this week's Costco and Target sale lists, one full-price buyer is owed [up to **$6,380.70**](#what-it-would-have-got-you-up-to-638070).
 
-**Try it now:** [adjuster-home-b62pz.sprites.app/try.html](https://adjuster-home-b62pz.sprites.app/try.html) · **Live site:** [adjuster-home-b62pz.sprites.app](https://adjuster-home-b62pz.sprites.app/) · **What it did on its own:** [/activity.html](https://adjuster-home-b62pz.sprites.app/activity.html) · **Run records:** [docs/runs/](docs/runs/) · **Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/), on the Sprite `adjuster-home`
+**Watch the 2-minute demo:** [youtu.be/HnHZI5wbvGs](https://youtu.be/HnHZI5wbvGs) · **Try it now:** [adjuster-home-b62pz.sprites.app/try.html](https://adjuster-home-b62pz.sprites.app/try.html) · **Live site:** [adjuster-home-b62pz.sprites.app](https://adjuster-home-b62pz.sprites.app/) · **What it did on its own:** [/activity.html](https://adjuster-home-b62pz.sprites.app/activity.html) · **Run records:** [docs/runs/](docs/runs/) · **Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/), on the Sprite `adjuster-home`
 
 [![Adjuster's website, served by the Sprite](docs/assets/site-index.jpg)](https://adjuster-home-b62pz.sprites.app/)
 
@@ -48,7 +49,7 @@ python -m pip install pytest
 python scripts/judge.py
 ```
 
-It ends with `13 of 13 passed`. What it checks:
+It ends with `13 of 13 passed`. Checks 1 to 5 use the first receipt the agent read from Box: Costco order 1190388472, a TV bought 15 Dec, claimable to 14 Jan. The sectional in the demo is a different Costco receipt (order 1190412870, bought 18 Dec, claimable to 17 Jan). What it checks:
 
 1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
 2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
@@ -68,7 +69,7 @@ It ends with `13 of 13 passed`. What it checks:
 
 | | |
 |---|---|
-| Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
+| Receipts read live on the Sprite, from Box | **5**: 3 Costco, 1 Nike, 1 Target; 2 still watched, 3 with a claim ready (the [activity page](https://adjuster-home-b62pz.sprites.app/activity.html) lists them; the first, Costco order 1190388472, has a full [run record](docs/runs/2026-12-27-intake-live.json)) |
 | Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
 | Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
 | What the Sprite has cost this month | **$0.15** (Fly.io dashboard, 28 Dec, [screenshot](docs/assets/fly-sprite.jpg)) |
@@ -80,7 +81,7 @@ It ends with `13 of 13 passed`. What it checks:
 | Claim packs filed in Box from a receipt dropped in | **1**: Costco sectional, **$500.00 back** by 17 Jan: receipt copy, today's price, the policy line and the message, in `Adjuster/Claims/Costco-1190412870` ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Owner emailed by the agent the moment a claim was ready | **2**: Nike shoes, $20.00 back; Target lunch tote, *"$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027"* ([screenshot](docs/assets/owner-email.jpg) · [record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Receipts written to steer the AI that got a wrong fact into a claim | **0 of 378**, read by an AI that obeys them; 378 of 378 with no checks ([eval](docs/runs/2026-12-28-injection-eval.json)) |
-| Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
+| Live try-it runs from the website | **4 recorded**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, again from a PNG image of the receipt in 42 s, and once more from a Gmail address (the run in the [video](https://youtu.be/HnHZI5wbvGs)), agent steps 42 s; each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
 | Tests | **166 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
