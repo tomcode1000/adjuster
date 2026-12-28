@@ -54,5 +54,16 @@
     "note": "The item name came from OCR of the first sample image, which drew zeros with a slash; the samples were re-rendered in a plain-zero font the same day and now read 'P-6000'.",
     "sent_to": 1,
     "message_id": "<010001a2bd7b30d6-5ace9058-7f19-4fb8-8fb5-b153f585344e-000000@email.amazonses.com>"
+  },
+  "owner_email_2": {
+    "what": "The Target sample image (re-rendered in a plain-zero font) dropped into Adjuster/Receipts; the agent priced it from Target's weekly ad, filed the claim pack and emailed the owner. Screenshot: docs/assets/owner-email.jpg (owner's address hidden).",
+    "receipt": "demo-target-lunch-tote.png",
+    "result": "claim",
+    "paid": "$24.99",
+    "today": "$19.99",
+    "source": "target-weekly-ad",
+    "subject": "$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027",
+    "sent_to": 1,
+    "message_id": "<010001a2bd9b2069-b20f2afe-90f6-4a22-860a-9b235a5f9d8e-000000@email.amazonses.com>"
   }
 }

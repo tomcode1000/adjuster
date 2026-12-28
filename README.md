@@ -78,7 +78,7 @@ It ends with `13 of 13 passed`. What it checks:
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Claim packs filed in Box from a receipt dropped in | **1**: Costco sectional, **$500.00 back** by 17 Jan: receipt copy, today's price, the policy line and the message, in `Adjuster/Claims/Costco-1190412870` ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
-| Owner emailed by the agent the moment a claim was ready | **1**: Nike shoes receipt image dropped into Box, *"$20.00 back: … claim by 3 Jan 2027"* sent from the agent's inbox ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
+| Owner emailed by the agent the moment a claim was ready | **2**: Nike shoes, $20.00 back; Target lunch tote, *"$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027"* ([screenshot](docs/assets/owner-email.jpg) · [record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Receipts written to steer the AI that got a wrong fact into a claim | **0 of 378**, read by an AI that obeys them; 378 of 378 with no checks ([eval](docs/runs/2026-12-28-injection-eval.json)) |
 | Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
 | Tests | **162 passing** on every push, plus CodeQL |
@@ -133,6 +133,10 @@ flowchart TD
     H --> F
     F -->|"window closed"| I["Files a closed note<br/>and stops watching"]
 ```
+
+**What lands in your inbox** the day the price drops. This one was sent live on 28 Dec, after the Target sample receipt was dropped into Box ([record](docs/runs/2026-12-28-claim-pack-live.json)):
+
+![The email Adjuster sent: "$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027", with the claim pack link and the claim text](docs/assets/owner-email.jpg)
 
 Trying it from the website takes the same path, start to finish in under a minute:
 
