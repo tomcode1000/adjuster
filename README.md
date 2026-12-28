@@ -33,7 +33,7 @@ Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a r
 | Read the receipt | Store, item, price paid, date, order number, product link, each checked against the receipt |
 | Looked up the store's rule | The window from [retailers.json](policies/retailers.json), quoted from the store's own page |
 | Checked today's price | Opened the store's own site in Chromium on the Sprite |
-| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 |
+| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 ([what it looks like](#how-box-is-used)) |
 | Replied to your email | The answer, the store's rule and the message you'd send the store |
 
 ![The try-it page after a live run](docs/assets/site-try.jpg)
@@ -206,6 +206,20 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 | **The owner's record**: a status note beside every receipt, never edited | `POST /upload/files/content` (Box returns the sha1) |
 | **The claim pack**: receipt copy, today's price (JSON + screenshot), claim text | `GET /2.0/files/{id}/content`, then `POST /upload/files/content` |
 | **The agent's folders**, created on first run | `POST /2.0/folders` (an existing folder's `409` is reused) |
+
+What that looks like in Box, live on 28 Dec (the owner's name is hidden in these screenshots):
+
+**Receipts:** the receipt dropped in, then the agent's notes beside it, first *watching*, then *claim ready*.
+
+![Box Adjuster/Receipts: the Derry sectional receipt with the agent's status-1-watching and status-2-claim-ready notes beside it](docs/assets/box-receipts.jpg)
+
+**Claims:** the pack it filed the day the price was lower ([record](docs/runs/2026-12-28-claim-pack-live.json)).
+
+![Box Adjuster/Claims/Costco-1190412870: claim.txt, price-2026-12-28.png and .json, and a copy of the receipt](docs/assets/box-claim.jpg)
+
+**Guests:** a try-it run from the website. The emailed receipt and the agent's answer go to their own folder, never into Receipts ([record](docs/runs/2026-12-28-try-it-live.json)).
+
+![Box Adjuster/Guests/ADJ-PNAA: the email, the receipt image and the agent's answer](docs/assets/box-guest.jpg)
 
 ## Stores it watches
 
