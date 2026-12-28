@@ -1,0 +1,47 @@
+{
+  "what": "The owner flow, live on 28 Dec 2026: the Costco sample receipt image was put into Box Adjuster/Receipts, and `python3 -m adjuster new` on the Sprite read it (tesseract), priced it (costco.com and Costco's sale list) and filed a claim pack in Box. File ids and sha1s are as Box returned them.",
+  "ran_at": "2026-12-28T14:00:56+00:00",
+  "sprite": "adjuster-home",
+  "command": "python3 -m adjuster new",
+  "receipt": {
+    "box_folder": "Adjuster/Receipts",
+    "name": "demo-costco-derry-sectional.png",
+    "source": "web/samples/costco-sectional.png"
+  },
+  "result": "claim",
+  "paid": "$1,899.99",
+  "today": "$1,399.99",
+  "back": "$500.00",
+  "last_day": "2027-01-17",
+  "claim_folder": {
+    "path": "Adjuster/Claims/Costco-1190412870",
+    "folder_id": "451998505838",
+    "files": [
+      {
+        "id": "2684332110020",
+        "name": "demo-costco-derry-sectional.png",
+        "sha1": "fadacc5b9480695c392aec6cdf689eb5f3e8100d"
+      },
+      {
+        "id": "2684324449867",
+        "name": "price-2026-12-28.json",
+        "sha1": "f110a3d3421426053593596ba7f519a8d667ca8e"
+      },
+      {
+        "id": "2684320415438",
+        "name": "price-2026-12-28.png",
+        "sha1": "7b6caeee1215eb199b86636b69c8d738e45bb854"
+      },
+      {
+        "id": "2684322515078",
+        "name": "claim.txt",
+        "sha1": "1e64b588f6d38a1613ec2eefdb7fdf11a0aad2bc"
+      }
+    ]
+  },
+  "status_file": {
+    "id": "2684322167022",
+    "name": "demo-costco-derry-sectional.status-2-claim-ready.txt",
+    "sha1": "7c6c9310d8dd16c789cca5aa67569613c85727b7"
+  }
+}

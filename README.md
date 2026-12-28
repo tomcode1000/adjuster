@@ -13,7 +13,7 @@
 
 If the price drops within 14 to 30 days of buying, Costco, Target and Nike refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
-**People feel it:** "YSK: you can get price differences refunded" ([**1,091 upvotes**](https://www.reddit.com/r/YouShouldKnow/comments/1y2tw9b/)). A Costco member's $3,045 TV dropped **$1,045** a month after delivery ([**530 upvotes**](https://www.reddit.com/r/CostcoCanada/comments/1x7u5wh/costco_customer_care_refused_a_1000_price/)). "The hard part is just remembering to check. You have to catch it before the window closes" ([r/Frugal](https://www.reddit.com/r/Frugal/comments/1sa2a8k/most_major_retailers_have_price_adjustment/)). On 22 Dec a Costco shopper who is "not a coder" built their own tracker to do it ([**430 upvotes**](https://www.reddit.com/r/CostcoWholesale/comments/1yqr0tx/i_built_a_free_local_nologin_costco_30day_price/)).
+**People feel it:** a Costco member's $3,045 TV dropped **$1,045** a month after delivery ([**530 upvotes**](https://www.reddit.com/r/CostcoCanada/comments/1x7u5wh/costco_customer_care_refused_a_1000_price/)). "The hard part is just remembering to check. You have to catch it before the window closes" ([r/Frugal](https://www.reddit.com/r/Frugal/comments/1sa2a8k/most_major_retailers_have_price_adjustment/)).
 
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Every morning at 7am it wakes itself, reads today's price on the store's own site, and the day it is lower it files a claim pack in Box: the receipt, today's price, the policy line and the message to send. Its keys stay in **Sprites connectors**, never on the Sprite.
 
@@ -70,11 +70,13 @@ It ends with `12 of 12 passed`. What it checks:
 | Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
 | Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
 | Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
+| What the Sprite has cost this month | **$0.15** (Fly.io dashboard, 28 Dec, [screenshot](docs/assets/fly-sprite.jpg)) |
 | Wake-ups | `new-receipts` every 10 minutes, and `daily-check` at 7am New York time; its first run **exit 0** in 30 s, next runs 29 Dec – 2 Jan ([record](docs/runs/2026-12-28-price-check-live.json)) |
 | API keys in the agent's code, or env vars named like a key on the Sprite | **0** ([code check](tests/test_gateway.py) · [Sprite check](docs/runs/2026-12-27-sprite-checks.json)) |
 | A Sprite without the `agent:home` label calling Box, AgentMail or DeepSeek | **403** on all three ([record](docs/runs/2026-12-27-sprite-checks.json)) |
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
+| Claim packs filed in Box from a receipt dropped in | **1**: Costco sectional, **$500.00 back** by 17 Jan: receipt copy, today's price, the policy line and the message, in `Adjuster/Claims/Costco-1190412870` ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
 | Tests | **150 passing** on every push, plus CodeQL |
 
@@ -109,7 +111,6 @@ Anyone who buys something big and then sees it on sale a week later. People ask 
 - r/YouShouldKnow, ["YSK: you can get price differences refunded"](https://www.reddit.com/r/YouShouldKnow/comments/1y2tw9b/): **1,091 upvotes**, 22 Nov 2026.
 - r/LifeProTips, ["If you bought something and the price dropped at the same store, you can often get a refund of the difference..no return needed"](https://www.reddit.com/r/LifeProTips/comments/1salhwo/): **391 upvotes**.
 - r/CostcoCanada, ["Costco Customer Care refused a $1,000+ price adjustment on a TV—and told me to return it instead"](https://www.reddit.com/r/CostcoCanada/comments/1x7u5wh/costco_customer_care_refused_a_1000_price/): **530 upvotes**, 16 Oct 2026. A 77" TV bought for $3,045 was $1,999 a month later.
-- r/CostcoWholesale, ["I built a free, local, no-login Costco 30-day price adjustment tracker for myself"](https://www.reddit.com/r/CostcoWholesale/comments/1yqr0tx/i_built_a_free_local_nologin_costco_30day_price/): **430 upvotes**, 22 Dec 2026. It tracks Costco and alerts; it doesn't read receipts or write the claim.
 - r/Frugal, ["Most major retailers have price adjustment policies and almost nobody uses them"](https://www.reddit.com/r/Frugal/comments/1sa2a8k/most_major_retailers_have_price_adjustment/): **62 upvotes**. The writer tracked by hand and got $23 back on an order they'd forgotten.
 - r/AskUK, ["How would you feel about returning something to buy it at a cheaper price?"](https://www.reddit.com/r/AskUK/comments/1y3uicl/): **202 upvotes**, about a Christmas handbag that went 25% off on Black Friday.
 
@@ -117,18 +118,44 @@ The store policies are there; what's missing is someone checking every day until
 
 ## How it works
 
+What the agent filed in Box on 28 Dec, live ([record](docs/runs/2026-12-28-claim-pack-live.json)):
+
 ```
 Box
 └── Adjuster/
-    └── Receipts/
-    │   ├── demo-costco-tcl-75.txt                      ← you drop a receipt here
-    │   └── demo-costco-tcl-75.status-1-watching.txt    ← the agent files its note beside it
+    ├── Receipts/
+    │   ├── demo-costco-derry-sectional.png                       ← a receipt dropped in (an image)
+    │   └── demo-costco-derry-sectional.status-2-claim-ready.txt  ← the agent's note beside it
     └── Claims/
-        └── Costco-1190388472/                          ← the day the price drops
-            ├── demo-costco-tcl-75.txt                  ← a copy of the receipt
-            ├── price-2027-01-05.json · .png            ← today's price as read, and a screenshot
-            └── claim.txt                               ← amount, last day, policy line, message to send
+        └── Costco-1190412870/                                    ← filed the day the price is lower
+            ├── demo-costco-derry-sectional.png                   ← a copy of the receipt
+            ├── price-2026-12-28.json · .png                      ← today's price as read, and a screenshot
+            └── claim.txt                                         ← amount, last day, policy line, message to send
 ```
+
+The `claim.txt` it wrote:
+
+```
+Derry Fabric Sectional
+Costco order 1190412870, bought 2026-12-18 for $1,899.99.
+Today Costco sells it for $1,399.99 (costco-sale-list, read 2026-12-28T14:00:56+00:00).
+How: Costco's sale list: $1,399.99 after $500.00 off, online only, until 2027-01-18.
+Difference to claim: $500.00. Last day to claim: 2027-01-17.
+
+Why it is claimable
+"For members other than resellers, purchases that reduce in price within 30 days of the
+date of purchase are eligible for a price match."
+Policy: https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US
+
+Message to send (copy and paste)
+Hello, I bought Derry Fabric Sectional (order 1190412870) on 2026-12-18 for $1,899.99. It is
+now $1,399.99 on https://www.costco.com/p/-/4000405025. Under your price adjustment policy
+I'd like the $500.00 difference refunded to my original payment. ...
+```
+
+Costco's own page, as the Sprite's browser saw it on 28 Dec: $1,399.99, $500 off, was $1,899.99, valid to 18 Jan.
+
+![costco.com as the Sprite's Chromium saw it: Derry Fabric Sectional $1,399.99, $500 OFF, was $1,899.99](docs/assets/costco-price-sprite.jpg)
 
 1. **You drop a receipt into `Adjuster/Receipts` in Box**: a PDF, a phone photo, a saved web page or the order email as text. Or you forward the order email to the agent's inbox, and it saves it into Receipts for you.
 2. **Within 10 minutes the agent on the Sprite wakes, lists the folder** and picks up every file it hasn't seen, and checks a new order's price straight away. It turns each one into text on the Sprite itself (`pdftotext` for PDFs, `tesseract` for photos).
@@ -159,12 +186,16 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 
 ## How Fly.io Sprites are used
 
+![The Sprite adjuster-home in the Fly.io dashboard: running, labelled agent:home, $0.15 spent this month](docs/assets/fly-sprite.jpg)
+
 - **The agent's home.** Adjuster lives on one Sprite, `adjuster-home`. It pauses when idle, and its disk keeps the agent's memory (SQLite) and its tools (`pdftotext`, `tesseract`, a Chromium browser for store pages) across pauses.
 - **Connectors for every outside service.** Box, AgentMail and DeepSeek are each a Sprites connector. The agent calls `http://sprite.internal/v1/gateway/<connector>/…` and sends no `Authorization` header ([gateway.py](adjuster/gateway.py), [test](tests/test_gateway.py)).
 - **Access by label.** Each connector's access policy allows only Sprites labelled `agent:home`. A Sprite without the label gets `403` ([record](docs/runs/2026-12-27-sprite-checks.json)).
 - **Its website.** The Sprite serves its own site and try-it API as the service `http` on port 8080, at [adjuster-home-b62pz.sprites.app](https://adjuster-home-b62pz.sprites.app/). Opening the page wakes the Sprite.
 - **It wakes itself.** A Sprites automation, `daily-check`, runs `python3 -m adjuster daily` at 7am New York time even while the Sprite sleeps, then lets it sleep again ([record](docs/runs/2026-12-28-price-check-live.json)).
 - **Its own browser.** Chromium on the Sprite reads the stores: Costco's and Nike's product pages carry the price in the page data, and Target's price comes from its weekly ad, which the Sprite captures as target.com loads it ([records](docs/runs/2026-12-28-price-check-live.json)).
+
+![Its three connectors, each open only to Sprites labelled agent:home](docs/assets/fly-connectors.jpg)
 
 ## How Box is used
 

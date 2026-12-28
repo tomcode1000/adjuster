@@ -125,7 +125,14 @@ def fetch(url: str, screenshot: bool = True, timeout_ms: int = 45000) -> Price:
         blocks = pg.eval_on_selector_all('script[type="application/ld+json"]', "e => e.map(x => x.textContent)")
         cents, stock, name = from_ld_json(blocks, style(url))
         source = "json-ld" if cents else ""
-        shot = pg.screenshot() if screenshot else None
+        shot = None
+        if screenshot:
+            try:  # store pages fill the price box in late; wait for them to go quiet first
+                pg.wait_for_load_state("networkidle", timeout=15000)
+            except Exception:
+                pass
+            pg.wait_for_timeout(1500)
+            shot = pg.screenshot()
         title = name or pg.title()
         status = resp.status if resp else None
         ctx.close()
