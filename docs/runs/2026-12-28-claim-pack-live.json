@@ -43,5 +43,16 @@
     "id": "2684322167022",
     "name": "demo-costco-derry-sectional.status-2-claim-ready.txt",
     "sha1": "7c6c9310d8dd16c789cca5aa67569613c85727b7"
+  },
+  "owner_email": {
+    "what": "A second receipt, the Nike sample image, dropped into Adjuster/Receipts after the owner email was added. The same run filed its claim pack and emailed the owner (address kept private) from the agent's AgentMail inbox.",
+    "receipt": "demo-nike-p6000.png",
+    "result": "claim",
+    "paid": "$135.00",
+    "today": "$115.00",
+    "subject": "$20.00 back: Nike P-600@ Men's Shoes (Nike), claim by 3 Jan 2027",
+    "note": "The item name came from OCR of the first sample image, which drew zeros with a slash; the samples were re-rendered in a plain-zero font the same day and now read 'P-6000'.",
+    "sent_to": 1,
+    "message_id": "<010001a2bd7b30d6-5ace9058-7f19-4fb8-8fb5-b153f585344e-000000@email.amazonses.com>"
   }
 }

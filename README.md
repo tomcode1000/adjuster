@@ -77,8 +77,9 @@ It ends with `12 of 12 passed`. What it checks:
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Claim packs filed in Box from a receipt dropped in | **1**: Costco sectional, **$500.00 back** by 17 Jan: receipt copy, today's price, the policy line and the message, in `Adjuster/Claims/Costco-1190412870` ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
+| Owner emailed by the agent the moment a claim was ready | **1**: Nike shoes receipt image dropped into Box, *"$20.00 back: … claim by 3 Jan 2027"* sent from the agent's inbox ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
-| Tests | **150 passing** on every push, plus CodeQL |
+| Tests | **154 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
 
@@ -117,6 +118,26 @@ Anyone who buys something big and then sees it on sale a week later. People ask 
 The store policies are there; what's missing is someone checking every day until the window closes. On a $1,000 TV that drops to $800, that's $200.
 
 ## How it works
+
+```mermaid
+flowchart TD
+    A["You drop a receipt into Box<br/>or forward the order email"] --> B["The Sprite wakes<br/>every 10 minutes"]
+    B --> C["Reads the receipt on the Sprite<br/>DeepSeek proposes the fields, code checks each one"]
+    C --> D["Looks up the store's window<br/>Costco 30 days · Target 14 · Nike 14"]
+    D --> E["Files a note beside the receipt in Box<br/>watching until the last day"]
+    E --> F["7am New York: the Sprite wakes itself<br/>reads today's price on the store's own site"]
+    F -->|"lower than you paid"| G["Files a claim pack in Box<br/>and emails you: $ back, claim by date"]
+    F -->|"same or higher"| H["Sleeps until tomorrow"]
+    H --> F
+    F -->|"window closed"| I["Files a closed note<br/>and stops watching"]
+```
+
+Trying it from the website takes the same path, start to finish in under a minute:
+
+```mermaid
+flowchart LR
+    J["The page gives you a code"] --> K["You email a receipt<br/>with the code"] --> L["Read · store's rule ·<br/>today's price"] --> M["Filed in Box<br/>Guests/code"] --> N["Answer on the page<br/>and by email"]
+```
 
 What the agent filed in Box on 28 Dec, live ([record](docs/runs/2026-12-28-claim-pack-live.json)):
 
@@ -164,7 +185,7 @@ Costco's own page, as the Sprite's browser saw it on 28 Dec: $1,399.99, $500 off
 5. **The store's window comes from a table**, never from the model: Costco 30 days, Target and Nike 14, plus Target's 2026 holiday rule, each with a link to the store's policy page.
 6. **The agent files a note beside the receipt**: *watching* with the last day to claim, *too late*, *a store I don't know yet*, or *I'm missing the product link* (drop a short note with the order number and the link, and it carries on).
 7. **Every morning at 7am a Sprite automation wakes it.** For each order still inside its window it reads today's price from the store itself: the product page's own data for Costco and Nike, and Target's weekly ad for Target (matched by the item number in the link). It reads only the number in the store's data, never the page's text.
-8. **The day the price is lower, it files a claim pack** in `Adjuster/Claims/<store>-<order>/` and a note beside the receipt: *$200.00 back if you claim by 14 Jan*, with the folder link. If a page won't answer, that day has no price, and the next wake tries again; it never guesses. When the window closes it stops watching that order.
+8. **The day the price is lower, it files a claim pack** in `Adjuster/Claims/<store>-<order>/` and a note beside the receipt: *$200.00 back if you claim by 14 Jan*, with the folder link. It emails you the same from its own inbox, with the message to send the store. If a page won't answer, that day has no price, and the next wake tries again; it never guesses. When the window closes it stops watching that order.
 9. **It remembers on its own disk.** What it has read and what it is watching is kept in SQLite on the Sprite, which survives sleeps and restarts. Box keeps the owner's copy.
 
 ## What a receipt can't make it do
@@ -255,7 +276,7 @@ fly sprites automations create -s adjuster-home daily-check --cron '0 7 * * *' \
 fly sprites services register -s adjuster-home http --port 8080 --cwd /home/sprite/adjuster -- python3 -m adjuster web
 ```
 
-Connector IDs are set with `ADJUSTER_BOX`, `ADJUSTER_AGENTMAIL` and `ADJUSTER_LLM`. To take forwarded emails, set `ADJUSTER_INBOX` (the agent's AgentMail address) and `ADJUSTER_OWNERS` (your own addresses, comma-separated) on the Sprite.
+Connector IDs are set with `ADJUSTER_BOX`, `ADJUSTER_AGENTMAIL` and `ADJUSTER_LLM`. To take forwarded emails, set `ADJUSTER_INBOX` (the agent's AgentMail address) and `ADJUSTER_OWNERS` (your own addresses, comma-separated) on the Sprite. The owners are also who it emails when a claim is ready.
 
 To save the stores' sale lists again: `python3 scripts/fetch_sales.py docs/runs` on the Sprite.
 

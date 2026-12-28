@@ -132,6 +132,37 @@ def test_notify_is_called_once_on_a_claim(env):
     assert len(sent) == 1 and sent[0][3]["folder_url"].startswith("https://app.box.com/folder/")
 
 
+
+def test_owner_is_emailed_the_claim_from_the_agents_inbox(env):
+    api, box, st, _ = env
+    calls = []
+    mail = lambda method, path, body=None, **k: calls.append((method, path, body)) or {"message_id": "m1"}
+    r = watch.run(box, st, TODAY, at(79999), notify=watch.mail_owners(("me@example.com",), "agent@agentmail.to", mail))
+    (method, path, body), = calls
+    assert method == "POST" and path == "/v0/inboxes/agent%40agentmail.to/messages/send"
+    assert body["to"] == "me@example.com"
+    assert body["subject"].startswith("$200.00 back: ")
+    assert "claim by 14 Jan 2027" in body["subject"]
+    assert "https://app.box.com/folder/" in body["text"] and "Message to send" in body["text"]
+    assert r["checked"][0]["notified"] == {"to": 1, "subject": body["subject"], "message_ids": ["m1"]}
+
+
+def test_a_failed_email_does_not_lose_the_claim(env):
+    api, box, st, _ = env
+    def down(*a, **k):
+        raise OSError("mail down")
+    r = watch.run(box, st, TODAY, at(79999), notify=watch.mail_owners(("me@example.com",), "agent@agentmail.to", down))["checked"][0]
+    assert r["result"] == "claim" and r["notified"] == {"error": "mail down"}
+    assert st.orders("claim-ready") and "claim.txt" in api.names(api.folder_id("Adjuster", "Claims", "Costco-1190388472"))
+    assert "text" not in r["claim"]
+
+
+def test_no_owner_email_when_the_price_has_not_dropped(env):
+    api, box, st, _ = env
+    calls = []
+    watch.run(box, st, TODAY, at(99999), notify=watch.mail_owners(("me@example.com",), "a@agentmail.to", lambda *a, **k: calls.append(a)))
+    assert calls == []
+
 def test_target_price_comes_from_the_weekly_ad_once_per_run():
     ad_calls = []
     src = watch.PriceSource(fetch=lambda u: pytest.fail("Target pages are not fetched"),

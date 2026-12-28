@@ -60,14 +60,15 @@ def main(argv: list[str]) -> int:
         return 2
     st = State()
     out = {}
+    notify = watch.mail_owners(intake.OWNERS, intake.INBOX) if intake.OWNERS and intake.INBOX else None
     if cmd in ("intake", "daily", "new"):
         out["intake"] = intake.run(st=st, ask=llm.chat_json, mail=intake.mail_to_box)
     if cmd == "new":
         fresh = {r["order_id"] for r in out["intake"]["processed"] if r.get("status") == "watching"}
         if fresh:
-            out["watch"] = watch.run(st=st, only=fresh)
+            out["watch"] = watch.run(st=st, only=fresh, notify=notify)
     if cmd in ("watch", "daily"):
-        out["watch"] = watch.run(st=st)
+        out["watch"] = watch.run(st=st, notify=notify)
     kind = "morning" if cmd == "daily" else "wake"
     for line in describe(out, kind):
         st.log(kind, line)

@@ -39,6 +39,7 @@ def extract_text(name: str, data: bytes, run=subprocess.run) -> str:
     elif ext in IMAGE_EXT:
         text = run(["tesseract", "stdin", "stdout"], input=data, capture_output=True,
                    timeout=120, check=True).stdout.decode("utf-8", "replace")
+        text = re.sub(r"(?i)\b(https?)\s*:\s*/\s*/", r"\1://", text)  # OCR splits "https: //"
     else:
         raise UnreadableFile(f"Adjuster can't read {ext or 'this'} files yet")
     return text[:MAX_TEXT]

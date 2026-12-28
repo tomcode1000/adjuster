@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timezone
 
-from . import policies, prices
+from . import gateway, policies, prices
 from .box import ROOT_NAME, Box
 from .intake import money, status_name
 from .state import State
@@ -128,10 +128,12 @@ def file_claim(box: Box, st: State, order: dict, p: policies.Policy, pr: prices.
                             json.dumps(record, indent=2).encode(), "application/json"))
     if pr.screenshot:
         files.append(box.upload(folder, f"price-{today.isoformat()}.png", pr.screenshot, "image/png"))
-    files.append(box.upload(folder, "claim.txt", claim_text(order, p, pr, today, extra).encode()))
+    text = claim_text(order, p, pr, today, extra)
+    files.append(box.upload(folder, "claim.txt", text.encode()))
     for f in files:
         st.mark_file(f["id"], f["name"], "agent", "claim")
-    return {"folder_id": folder, "folder_url": box.folder_url(folder), "files": files}
+    return {"folder_id": folder, "folder_url": box.folder_url(folder), "files": files, "text": text,
+            "last_day": last_day(order, extra)}
 
 
 def status_note(order: dict, p: policies.Policy, pr: prices.Price | None, result: str, today: date,
@@ -187,8 +189,32 @@ def run(box: Box | None = None, st: State | None = None, today: date | None = No
                             status_note(order, p, pr, result, today, claim.get("folder_url", ""),
                                         last_day(order, extra)).encode())
             st.mark_file(up["id"], up["name"], "agent", "status")
-            row.update(claim=claim, status_file=up)
+            row.update(claim={k: v for k, v in claim.items() if k != "text"}, status_file=up)
             if result == "claim" and notify:
-                notify(order, p, pr, claim)
+                try:
+                    row["notified"] = notify(order, p, pr, claim)
+                except Exception as e:  # the claim pack is in Box either way; a failed email is reported, not fatal
+                    row["notified"] = {"error": str(e)[:200]}
         out.append(row)
     return {"today": today.isoformat(), "checked": out}
+
+
+def mail_owners(owners, inbox: str, call=None):
+    """The notify hook: email each owner from the agent's own inbox the day a claim is ready."""
+    from .intake import _q, nice
+    call = call or (lambda *a, **k: gateway.call("agentmail", *a, **k))
+
+    def send(order, p, pr, claim) -> dict:
+        back = money(order["price_paid_cents"] - pr.cents)
+        subject = f"{back} back: {order['item']} ({p.name}), claim by {nice(claim['last_day'])}"
+        text = (f"The price dropped on something you bought.\n\n"
+                f"{order['item']}: you paid {money(order['price_paid_cents'])}; {p.name} sells it for "
+                f"{money(pr.cents)} today. That's {back} back if you claim by {nice(claim['last_day'])}.\n\n"
+                f"Your claim pack in Box (receipt, today's price, policy line): {claim['folder_url']}\n\n"
+                f"----\n{claim['text']}")
+        sent = []
+        for to in owners:
+            r = call("POST", f"/v0/inboxes/{_q(inbox)}/messages/send", body={"to": to, "subject": subject, "text": text})
+            sent.append((r or {}).get("message_id", ""))
+        return {"to": len(sent), "subject": subject, "message_ids": sent}
+    return send

@@ -164,3 +164,11 @@ def test_extract_text_is_capped():
 def test_order_word_is_not_an_order_number():
     o = receipt.regex_read("COSTCO\nOrder Confirmation\nOrder Number: 1190388472\nTV $999.99\n")
     assert o.order_no == "1190388472"
+
+
+def test_ocr_split_link_is_joined():
+    class R:
+        stdout = b"Product link:\nhttps: //www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100\nHTTPS : / /www.costco.com/p/-/1\n"
+    text = receipt.extract_text("r.png", b"png", run=lambda *a, **k: R())
+    assert "https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100" in text
+    assert "HTTPS://www.costco.com/p/-/1" in text
