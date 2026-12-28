@@ -13,6 +13,8 @@
 
 If the price drops within 14 to 30 days of buying, Costco, Target and Nike refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
+**People feel it:** "YSK: you can get price differences refunded" ([**1,091 upvotes**](https://www.reddit.com/r/YouShouldKnow/comments/1y2tw9b/)). A Costco member's $3,045 TV dropped **$1,045** a month after delivery ([**530 upvotes**](https://www.reddit.com/r/CostcoCanada/comments/1x7u5wh/costco_customer_care_refused_a_1000_price/)). "The hard part is just remembering to check. You have to catch it before the window closes" ([r/Frugal](https://www.reddit.com/r/Frugal/comments/1sa2a8k/most_major_retailers_have_price_adjustment/)). On 22 Dec a Costco shopper who is "not a coder" built their own tracker to do it ([**430 upvotes**](https://www.reddit.com/r/CostcoWholesale/comments/1yqr0tx/i_built_a_free_local_nologin_costco_30day_price/)).
+
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Every morning at 7am it wakes itself, reads today's price on the store's own site, and the day it is lower it files a claim pack in Box: the receipt, today's price, the policy line and the message to send. Its keys stay in **Sprites connectors**, never on the Sprite.
 
 **What that looks like:** email it a Costco receipt for a $1,899.99 sectional, as text or an image, and about 45 seconds later it answers **$500.00 back**: the sectional is $1,399.99 on costco.com today, and Costco's 30-day window runs to 17 Jan ([three live runs](docs/runs/2026-12-28-try-it-live.json)). Across this week's Costco and Target sale lists, one full-price buyer is owed [up to **$6,380.70**](#what-it-would-have-got-you-up-to-638070).
@@ -106,6 +108,9 @@ Anyone who buys something big and then sees it on sale a week later. People ask 
 
 - r/YouShouldKnow, ["YSK: you can get price differences refunded"](https://www.reddit.com/r/YouShouldKnow/comments/1y2tw9b/): **1,091 upvotes**, 22 Nov 2026.
 - r/LifeProTips, ["If you bought something and the price dropped at the same store, you can often get a refund of the difference..no return needed"](https://www.reddit.com/r/LifeProTips/comments/1salhwo/): **391 upvotes**.
+- r/CostcoCanada, ["Costco Customer Care refused a $1,000+ price adjustment on a TV—and told me to return it instead"](https://www.reddit.com/r/CostcoCanada/comments/1x7u5wh/costco_customer_care_refused_a_1000_price/): **530 upvotes**, 16 Oct 2026. A 77" TV bought for $3,045 was $1,999 a month later.
+- r/CostcoWholesale, ["I built a free, local, no-login Costco 30-day price adjustment tracker for myself"](https://www.reddit.com/r/CostcoWholesale/comments/1yqr0tx/i_built_a_free_local_nologin_costco_30day_price/): **430 upvotes**, 22 Dec 2026. It tracks Costco and alerts; it doesn't read receipts or write the claim.
+- r/Frugal, ["Most major retailers have price adjustment policies and almost nobody uses them"](https://www.reddit.com/r/Frugal/comments/1sa2a8k/most_major_retailers_have_price_adjustment/): **62 upvotes**. The writer tracked by hand and got $23 back on an order they'd forgotten.
 - r/AskUK, ["How would you feel about returning something to buy it at a cheaper price?"](https://www.reddit.com/r/AskUK/comments/1y3uicl/): **202 upvotes**, about a Christmas handbag that went 25% off on Black Friday.
 
 The store policies are there; what's missing is someone checking every day until the window closes. On a $1,000 TV that drops to $800, that's $200.
