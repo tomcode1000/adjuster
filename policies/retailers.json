@@ -63,9 +63,16 @@
     "exclusions": [
       "store purchases",
       "promo-code and coupon discounts",
-      "final sale items"
+      "final sale items",
+      "the lower-priced item must be in stock in the same style, SKU, colour and size",
+      "for Nike Members only"
     ],
     "source_url": "https://www.nike.com/help/a/nike-price-adjustment-policy",
-    "checked_on": null
+    "checked_on": "2026-12-28",
+    "quote": "If you purchased an item on Nike.com or in the Nike App, we'll adjust the price you paid to a lower price if an eligible Nike promotion or sale lowers the price of the item within 14 days of your purchase.",
+    "claim_channels": {
+      "nike.com": "contact Nike within 14 days of the purchase, with the product details and price"
+    },
+    "checked_how": "read in a real browser on 28 Dec 2026"
   }
 }

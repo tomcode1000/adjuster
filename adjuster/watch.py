@@ -30,9 +30,11 @@ def decide(order: dict, today: date, now_cents: int | None) -> str:
 class PriceSource:
     """Reads today's price the right way for each store; one Target ad per run."""
 
-    def __init__(self, fetch=prices.fetch, target_ad=prices.target_ad, costco_savings=prices.costco_savings):
+    def __init__(self, fetch=prices.fetch, target_ad=prices.target_ad, costco_savings=prices.costco_savings,
+                 today: date | None = None):
         self._fetch, self._target_ad, self._ad = fetch, target_ad, None
         self._costco_savings, self._sv = costco_savings, None
+        self.today = (today or datetime.now(timezone.utc).date()).isoformat()
 
     def __call__(self, order: dict) -> tuple[prices.Price, dict]:
         url = order["url"]
@@ -43,24 +45,38 @@ class PriceSource:
             return prices.Price(url=url, cents=c, source="target-weekly-ad" if c else "", title=title), \
                 {"weekly_ad": self._ad.get("promotion_id"), "ad_entry": entry}
         pr = self._fetch(url)
-        if order["store"] == "costco" and not pr.cents:
-            # Costco sometimes refuses product pages to cloud machines (HTTP 429)
-            # while its warehouse savings list loads; a drop there is a real price.
-            if self._sv is None:
-                self._sv = self._costco_savings() or {}
-            _, title, entry = prices.from_costco_savings(self._sv, prices.costco_product_id(url))
-            valid, off = entry.get("valid"), entry.get("discount_cents")
-            # The list's prices are warehouse prices and online prices differ, so only
-            # the saving itself carries over, for orders bought before it began, and
-            # only where the tile says it applies online (receipts here are costco.com orders).
-            if off and valid and order["bought"] < valid[0] and "online" in entry.get("channels", []):
-                return prices.Price(url=url, cents=order["price_paid_cents"] - off,
-                                    source="costco-warehouse-savings", title=title,
-                                    status=pr.status, screenshot=pr.screenshot), \
-                    {"product_page_status": pr.status, "savings_entry": entry, "sale_ends": valid[1],
-                     "basis": f"bought {order['bought']}, before the {prices.money(off)} off "
-                              f"(warehouse and online) began on {valid[0]}"}
+        if order["store"] == "costco":
+            return self._costco(order, pr)
         return pr, {}
+
+    def _costco(self, order: dict, pr: prices.Price) -> tuple[prices.Price, dict]:
+        """Costco's product data shows the price before an instant saving (the Derry
+        sectional: $1,899.99 on the page, "$1,399.99 after $500 off" on the sale list),
+        and its sale list shows warehouse prices. So today's online price is: the list's
+        own price for an online-only item; else the page price minus the saving; else,
+        when the page won't answer, what was paid minus the saving if it was bought
+        before the sale began."""
+        if self._sv is None:
+            self._sv = self._costco_savings() or {}
+        tile, title, entry = prices.from_costco_savings(self._sv, prices.costco_product_id(order["url"]))
+        valid, off, ch = entry.get("valid"), entry.get("discount_cents"), entry.get("channels", [])
+        if not (off and valid and valid[0] <= self.today <= valid[1] and "online" in ch):
+            return pr, {}
+        m = prices.money
+        if tile and ch == ["online"]:
+            cents, basis = tile, f"Costco's sale list: {m(tile)} after {m(off)} off, online only, until {valid[1]}"
+        elif pr.cents:
+            cents, basis = pr.cents - off, (f"the page's {m(pr.cents)} minus the {m(off)} instant saving on "
+                                            f"Costco's sale list, until {valid[1]}")
+        elif order["bought"] < valid[0]:
+            cents, basis = order["price_paid_cents"] - off, (f"bought {order['bought']}, before the {m(off)} off "
+                                                              f"(warehouse and online) began on {valid[0]}")
+        else:
+            return pr, {}
+        return prices.Price(url=order["url"], cents=cents, source="costco-sale-list", title=pr.title or title,
+                            in_stock=pr.in_stock, status=pr.status, screenshot=pr.screenshot), \
+            {"product_page_status": pr.status, "product_page_cents": pr.cents, "savings_entry": entry,
+             "sale_ends": valid[1], "basis": basis}
 
 
 def last_day(order: dict, extra: dict) -> str:

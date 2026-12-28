@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS orders (
   bought TEXT, delivered TEXT, window_end TEXT, url TEXT,
   status TEXT, status_seq INTEGER DEFAULT 1, created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS mail (message_id TEXT PRIMARY KEY, result TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS guests (
+  code TEXT PRIMARY KEY, status TEXT, data TEXT, sender TEXT, day TEXT, ip TEXT, created_at TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, kind TEXT, text TEXT);
 CREATE TABLE IF NOT EXISTS checks (
   order_id INTEGER, day TEXT, price_cents INTEGER, source TEXT, result TEXT, at TEXT,
   PRIMARY KEY (order_id, day));
@@ -72,6 +75,41 @@ class State:
 
     def checks(self, order_id: int) -> list[dict]:
         return [dict(r) for r in self.db.execute("SELECT * FROM checks WHERE order_id=? ORDER BY day", (order_id,))]
+
+    # try-it sessions (guests never touch the owner's orders)
+    def add_guest(self, code: str, ip: str = "") -> None:
+        self.db.execute("INSERT INTO guests (code,status,data,ip,created_at,updated_at) VALUES (?,?,?,?,?,?)",
+                        (code, "waiting", "{}", ip, now(), now()))
+        self.db.commit()
+
+    def guest(self, code: str) -> dict | None:
+        r = self.db.execute("SELECT * FROM guests WHERE code=?", (code,)).fetchone()
+        return dict(r) if r else None
+
+    def save_guest(self, code: str, status: str, data: str) -> None:
+        self.db.execute("UPDATE guests SET status=?, data=?, updated_at=? WHERE code=?", (status, data, now(), code))
+        self.db.commit()
+
+    def guest_codes(self, status: str) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT code FROM guests WHERE status=?", (status,))]
+
+    def guest_sender(self, code: str, who: str, day: str) -> None:
+        self.db.execute("UPDATE guests SET sender=?, day=? WHERE code=?", (who, day, code))
+        self.db.commit()
+
+    def guest_mail_today(self, who: str, day: str) -> int:
+        return self.db.execute("SELECT count(*) FROM guests WHERE sender=? AND day=?", (who, day)).fetchone()[0]
+
+    def guests_from_ip(self, ip: str, since: str) -> int:
+        return self.db.execute("SELECT count(*) FROM guests WHERE ip=? AND created_at>=?", (ip, since)).fetchone()[0]
+
+    # what the agent did on its own, for the activity page
+    def log(self, kind: str, text: str) -> None:
+        self.db.execute("INSERT INTO events (at,kind,text) VALUES (?,?,?)", (now(), kind, text))
+        self.db.commit()
+
+    def events(self, limit: int = 200) -> list[dict]:
+        return [dict(r) for r in self.db.execute("SELECT * FROM events ORDER BY id DESC LIMIT ?", (limit,))]
 
     # orders
     def add_order(self, **f) -> int:

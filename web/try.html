@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Adjuster: email it a receipt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arr" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</defs></svg>
+
+<header class="wrap top">
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#how">How it works</a>
+    <a class="on" href="try.html">Try it</a>
+    <a href="activity.html">What it did</a>
+  </nav>
+  <a class="mark" href="index.html" aria-label="Adjuster home"></a>
+  <a class="btn end" href="activity.html">What it did <svg class="arr"><use href="#arr"/></svg></a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="label">Try it now</p>
+    <h1>Email it a receipt. Watch it work.</h1>
+    <p>Send a receipt from your own email. In under a minute it reads it, finds the store's rule and checks today's price on the store's own site.</p>
+  </div>
+
+  <div class="panel try-grid">
+    <div>
+      <p class="label">Your code</p>
+      <div class="code mono" id="code">ADJ-····</div>
+      <p class="how">Email your receipt to <b id="inbox">traptep@agentmail.to</b> with this code in the subject. Attach it, or forward the order email.</p>
+      <div class="addr"><span class="mono" id="inbox2">traptep@agentmail.to</span><button type="button" id="copy-addr">Copy</button></div>
+      <div class="samples">
+        <h5>No receipt to hand? Download a sample, then email it.</h5>
+        <div class="list3">
+          <a href="samples/costco-sectional.txt" download>
+            <span class="rcpt"><b>COSTCO WHOLESALE</b>DEMO RECEIPT<br>Derry sectional<br>$1,899.99</span>
+            <div class="rcpt-cap">Costco sectional<span>$1,899.99</span></div></a>
+          <a href="samples/nike-p6000.txt" download>
+            <span class="rcpt"><b>NIKE</b>DEMO RECEIPT<br>P-6000 shoes<br>$135.00</span>
+            <div class="rcpt-cap">Nike shoes<span>$135.00</span></div></a>
+          <a href="samples/target-weekly-ad-item.txt" download>
+            <span class="rcpt"><b>TARGET</b>DEMO RECEIPT<br>Lunch tote<br>$24.99</span>
+            <div class="rcpt-cap">Target lunch tote<span>$24.99</span></div></a>
+        </div>
+        <p class="fine">Samples are demo receipts for real products. Guest receipts go to a separate folder, and the agent never files a claim for a guest.</p>
+      </div>
+    </div>
+    <div>
+      <p class="label">What the agent is doing</p>
+      <div class="steps" id="steps"></div>
+      <p class="fine" id="status-line">Waiting for your email. This page updates by itself.</p>
+    </div>
+  </div>
+
+  <div class="panel result hidden" id="result">
+    <div>
+      <div class="amt" id="amt"></div>
+      <div class="by" id="by"></div>
+      <q id="quote"></q>
+    </div>
+    <div class="msg">
+      <h5>Message to send <button class="btn sm" type="button" id="copy-msg">Copy</button></h5>
+      <pre id="msg"></pre>
+      <p class="fine" id="fine"></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div><span class="mark"></span><p class="tag">Money back when the price drops.</p></div>
+    <div class="col"><h5>Try it</h5><a href="try.html">Email it a receipt</a><a href="activity.html">What it did on its own</a><a href="index.html#how">How it works</a></div>
+    <div class="col"><h5>Check every claim yourself</h5><a href="https://github.com/tomcode1000/adjuster">Source on GitHub</a><a href="https://github.com/tomcode1000/adjuster/tree/main/docs/runs">Run records</a><div class="cmd mono">python scripts/judge.py</div></div>
+  </div>
+  <div class="wrap base"><span>MIT licence. Built for the 12 Days of Hack-mas.</span><span>Runs on Fly.io Sprites. Records in Box.</span></div>
+</footer>
+
+<script>
+const STEPS = [
+  ["received", "Waiting for your email"],
+  ["read", "Read the receipt"],
+  ["rule", "Looked up the store's rule"],
+  ["price", "Checked today's price on the store's site"],
+  ["filed", "Filed it in Box"],
+  ["replied", "Replied to your email"],
+];
+const $ = id => document.getElementById(id);
+let code = sessionStorage.getItem("adj-code");
+
+function render(s) {
+  $("code").textContent = s.code;
+  $("inbox").textContent = $("inbox2").textContent = s.inbox;
+  const byKey = Object.fromEntries((s.steps || []).map(x => [x.key, x]));
+  let current = true;
+  $("steps").innerHTML = STEPS.map(([k, fallback]) => {
+    const x = byKey[k];
+    let cls = "todo";
+    if (x && x.done) cls = "done";
+    else if (current) { cls = "now"; current = false; }
+    if (x && x.done === false && x.failed) cls = "todo";
+    const t = x && x.ms != null ? `${(x.ms / 1000).toFixed(1)} s` : "";
+    return `<div class="step ${cls}"><span class="dot"></span><div><h4>${esc(x ? x.title : fallback)}</h4>${x && x.detail ? `<p>${esc(x.detail)}</p>` : ""}</div><span class="t">${t}</span></div>`;
+  }).join("");
+  $("status-line").textContent = s.message || "";
+  if (s.result) {
+    const r = s.result;
+    $("result").classList.remove("hidden");
+    $("amt").textContent = r.headline;
+    $("by").textContent = r.by;
+    $("quote").textContent = r.quote || "";
+    $("quote").classList.toggle("hidden", !r.quote);
+    $("msg").textContent = r.message || "";
+    $("fine").textContent = r.fine || "";
+  }
+}
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+
+async function start() {
+  if (code) {
+    const r = await fetch(`api/try/${code}`);
+    if (r.ok) return poll(await r.json());
+  }
+  const r = await fetch("api/try", {method: "POST"});
+  const s = await r.json();
+  code = s.code; sessionStorage.setItem("adj-code", code);
+  poll(s);
+}
+async function poll(s) {
+  render(s);
+  if (s.status === "done" || s.status === "expired") return;
+  setTimeout(async () => {
+    try { const r = await fetch(`api/try/${code}`); if (r.ok) return poll(await r.json()); } catch (e) {}
+    setTimeout(() => poll(s), 4000);
+  }, 3000);
+}
+$("copy-addr").onclick = () => navigator.clipboard.writeText($("inbox2").textContent);
+$("copy-msg").onclick = () => navigator.clipboard.writeText($("msg").textContent);
+start().catch(() => { $("status-line").textContent = "The agent didn't answer. Refresh the page to try again."; });
+</script>
+</body>
+</html>

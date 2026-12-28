@@ -121,3 +121,8 @@ def test_costco_product_ids_from_links():
     assert prices.costco_product_id("https://www.costco.com/p/-/acer-aspire-go/4201058887") == "4201058887"
     assert prices.costco_product_id("https://www.costco.com/tv.product.4000312345.html") == "4000312345"
     assert prices.costco_product_id("https://www.target.com/p/-/A-1234567") == ""
+
+
+def test_costco_tile_thousands_split_across_lines():
+    t = "Derry Fabric Sectional\nOnline Only\n\n$\n1\n,\n399\n.\n99\n\nAfter $500 OFF"
+    assert prices.tile_price(t) == 139999 and prices.tile_discount(t) == 50000

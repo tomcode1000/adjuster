@@ -5,6 +5,7 @@
 [![CI](https://github.com/tomcode1000/adjuster/actions/workflows/ci.yml/badge.svg)](https://github.com/tomcode1000/adjuster/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomcode1000/adjuster/main/docs/assets/test-summary.json)](tests/)
 [![CodeQL](https://github.com/tomcode1000/adjuster/actions/workflows/codeql.yml/badge.svg)](https://github.com/tomcode1000/adjuster/actions/workflows/codeql.yml)
+[![Live](https://img.shields.io/badge/live-adjuster--home.sprites.app-4fe0b0)](https://adjuster-home-b62pz.sprites.app/)
 ![Fly.io Sprites](https://img.shields.io/badge/runs%20on-Fly.io%20Sprites-7c3aed)
 ![Box](https://img.shields.io/badge/connector-Box-0061d5)
 ![AgentMail](https://img.shields.io/badge/connector-AgentMail-111111)
@@ -13,6 +14,10 @@
 If the price drops within 14 to 30 days of buying, Costco, Target and Nike refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Every morning at 7am it wakes itself, reads today's price on the store's own site, and the day it is lower it files a claim pack in Box: the receipt, today's price, the policy line and the message to send. Its keys stay in **Sprites connectors**, never on the Sprite.
+
+**Try it now:** open [adjuster-home-b62pz.sprites.app/try.html](https://adjuster-home-b62pz.sprites.app/try.html), email a receipt with the code it gives you, and watch the agent work. It answers in under a minute.
+
+[![Adjuster's website, served by the Sprite](docs/assets/site-index.jpg)](https://adjuster-home-b62pz.sprites.app/)
 
 ## What it would have got you: up to $6,380.70
 
@@ -54,11 +59,27 @@ Every item, with its store item number: [Costco](docs/runs/2026-12-27-costco-war
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Most the stores' own sale lists would refund one full-price buyer of each item, inside the window | **up to $6,380.70** across 245 items: Costco $4,761.70 ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)), Target $1,619.00 ([list](docs/runs/2026-12-27-target-weekly-ad-drops.json)) |
-| Tests | **131 passing** on every push, plus CodeQL |
+| Live try-it runs from the website | **2**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
+| Tests | **149 passing** on every push, plus CodeQL |
 
-## For judges: verify it first (1 minute)
+## For judges: try it, then verify it (2 minutes)
 
-No account or key needed. One command re-checks the claims above from the saved records and prints PASS or FAIL for each:
+**Try it (1 minute).** Open the [try-it page](https://adjuster-home-b62pz.sprites.app/try.html). It gives you a code. Email any receipt from Costco, Target or Nike to `traptep@agentmail.to` with that code in the subject, or download one of the page's sample receipts and send that. The page shows each step as the agent does it, and the agent replies to your email with the same answer. Your receipt goes to a separate guests folder, and the agent never files anything for a guest.
+
+| What you see on the page | What the agent did |
+|---|---|
+| Email received | Found your code in its inbox (it checks every few seconds while your page is open) |
+| Read the receipt | Store, item, price paid, date, order number, product link, each checked against the receipt |
+| Looked up the store's rule | The window from [retailers.json](policies/retailers.json), quoted from the store's own page |
+| Checked today's price | Opened the store's own site in Chromium on the Sprite |
+| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 |
+| Replied to your email | The answer, the store's rule and the message you'd send the store |
+
+![The try-it page after a live run](docs/assets/site-try.jpg)
+
+What it does on its own, every wake-up, is on the [activity page](https://adjuster-home-b62pz.sprites.app/activity.html).
+
+**Verify it (1 minute).** No account or key needed. One command re-checks the claims above from the saved records and prints PASS or FAIL for each:
 
 ```bash
 git clone https://github.com/tomcode1000/adjuster && cd adjuster
@@ -128,6 +149,7 @@ A receipt, a product page or an email is written by someone else. Adjuster treat
 | Code or a prompt on the Sprite tries to read a key | There is no key on the Sprite to read. The connector gateway adds it on the way out, and only for Sprites labelled `agent:home`. |
 | The record is changed afterwards | The agent never edits or deletes a Box file. Each new status is a new file, and Box's sha1 is read back. |
 | A product page says something odd, or won't load | Only the price in the store's structured data is read. A page that fails (Costco answered one page `429` on 28 Dec) is a day without a price, tried again on the next wake. Costco's sale list is warehouse pricing, so for an online order only the saving itself is used, and only if the order was bought before the sale began. |
+| A visitor tries it with a fake receipt | Guest receipts go to `Adjuster/Guests/`, never into the owner's records; the agent only answers, never files a claim. Five emails per address per day, twelve codes per visitor per hour, and an email without a live code is left alone. |
 | Box's connector hiccups while its token renews | The agent waits and retries (5 s, 30 s, 2 min). It happened twice on 27 Dec: `500 oauth_unreachable`, cleared within minutes. |
 
 The first three rows and the last two have tests in [tests/](tests/). The label rule is Fly's connector policy, shown in the [Sprite check record](docs/runs/2026-12-27-sprite-checks.json).
@@ -137,6 +159,7 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 - **The agent's home.** Adjuster lives on one Sprite, `adjuster-home`. It pauses when idle, and its disk keeps the agent's memory (SQLite) and its tools (`pdftotext`, `tesseract`, a Chromium browser for store pages) across pauses.
 - **Connectors for every outside service.** Box, AgentMail and DeepSeek are each a Sprites connector. The agent calls `http://sprite.internal/v1/gateway/<connector>/…` and sends no `Authorization` header ([gateway.py](adjuster/gateway.py), [test](tests/test_gateway.py)).
 - **Access by label.** Each connector's access policy allows only Sprites labelled `agent:home`. A Sprite without the label gets `403` ([record](docs/runs/2026-12-27-sprite-checks.json)).
+- **Its website.** The Sprite serves its own site and try-it API as the service `http` on port 8080, at [adjuster-home-b62pz.sprites.app](https://adjuster-home-b62pz.sprites.app/). Opening the page wakes the Sprite.
 - **It wakes itself.** A Sprites automation, `daily-check`, runs `python3 -m adjuster daily` at 7am New York time even while the Sprite sleeps, then lets it sleep again ([record](docs/runs/2026-12-28-price-check-live.json)).
 - **Its own browser.** Chromium on the Sprite reads the stores: Costco's and Nike's product pages carry the price in the page data, and Target's price comes from its weekly ad, which the Sprite captures as target.com loads it ([records](docs/runs/2026-12-28-price-check-live.json)).
 
@@ -156,7 +179,9 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 |---|---|---|---|
 | Costco | 30 days; for items with sale dates, claim while the sale is still on | purchase | [costco.com: Requesting a Price Match](https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US): *"purchases that reduce in price within 30 days of the date of purchase are eligible"* |
 | Target | 14 days; 2026 holiday rule: bought 1 Nov – 24 Dec, the drop must come by 24 Dec | purchase | [target.com](https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&parentcat=Policies+%26+Guidelines), quoted in [retailers.json](policies/retailers.json) |
-| Nike | 14 days | purchase | [nike.com](https://www.nike.com/help/a/nike-price-adjustment-policy) |
+| Nike | 14 days; for Nike Members; the cheaper item must be the same style, colour and size, in stock | purchase | [nike.com](https://www.nike.com/help/a/nike-price-adjustment-policy): *"we'll adjust the price you paid to a lower price if an eligible Nike promotion or sale lowers the price of the item within 14 days of your purchase"* |
+
+Costco's product data shows the price before an instant saving: on 28 Dec the Derry sectional's page said $1,899.99 while Costco's sale list said "$1,399.99 after $500 off", online only. So for Costco the agent reads both: the list's own price for an online-only item, otherwise the page price minus the saving, and the claim pack says which.
 
 ## Run it yourself
 
@@ -173,11 +198,13 @@ pip install playwright && python3 -m playwright install --with-deps chromium
 python3 -m adjuster intake        # reads new receipts in Box/Adjuster/Receipts and files notes beside them
 python3 -m adjuster watch         # today's price for every watched order; a claim pack on a drop
 python3 -m adjuster daily         # both, which is what the morning wake-up runs
+python3 -m adjuster web           # the website and try-it API on port 8080
 
 # on your machine: wake it every morning at 7am
 fly sprites automations create -s adjuster-home daily-check --cron '0 7 * * *' \
   --timezone America/New_York --after sleep_if_woken --timeout 30m \
   --exec -- sh -c 'cd ~/adjuster && python3 -m adjuster daily'
+fly sprites services register -s adjuster-home http --port 8080 --cwd /home/sprite/adjuster -- python3 -m adjuster web
 ```
 
 Connector IDs are set with `ADJUSTER_BOX`, `ADJUSTER_AGENTMAIL` and `ADJUSTER_LLM`. To take forwarded emails, set `ADJUSTER_INBOX` (the agent's AgentMail address) and `ADJUSTER_OWNERS` (your own addresses, comma-separated) on the Sprite.

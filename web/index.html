@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjuster: money back when the price drops</title>
+<meta name="description" content="Costco, Target and Nike refund the difference if the price drops after you buy. Adjuster is the agent that checks every morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.5" fill="#3b4642"/></pattern>
+    <pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.05" fill="#2c3532"/></pattern>
+    <symbol id="arr" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap top">
+  <nav aria-label="Main">
+    <a class="on" href="index.html">Home</a>
+    <a href="#how">How it works</a>
+    <a href="try.html">Try it</a>
+    <a href="activity.html">What it did</a>
+  </nav>
+  <a class="mark" href="index.html" aria-label="Adjuster home"></a>
+  <a class="btn light end" href="try.html">Try the agent <svg class="arr"><use href="#arr"/></svg></a>
+</header>
+
+<main class="wrap">
+  <!-- 1. The problem and the promise -->
+  <div class="hero">
+    <h1>Get paid when the price drops</h1>
+    <div>
+      <p class="lede">Costco, Target and Nike refund the difference if the price drops after you buy. Almost nobody claims it. Adjuster checks the price every morning, so you don't have to.</p>
+      <div class="row">
+        <a class="btn solid" href="try.html">Try it now <svg class="arr"><use href="#arr"/></svg></a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. What it is built on -->
+  <div class="strip">
+    <p>Lives on its own Fly.io Sprite. Watches three stores.</p>
+    <div class="marks">
+      <span>Fly.io Sprites</span><span>Box</span><span>AgentMail</span><span>DeepSeek</span>
+      <i class="sep"></i>
+      <span>Costco</span><span>Target</span><span>Nike</span>
+    </div>
+  </div>
+
+  <!-- 3. The number -->
+  <section id="number">
+    <div class="split">
+      <h2>What it would have got you this week</h2>
+      <div class="side">
+        <p>From the stores' own sale lists, read by the agent on 27 December: what one shopper who paid full price for one of each item could claim back, inside each store's own window.</p>
+        <a class="btn sm" href="https://github.com/tomcode1000/adjuster/tree/main/docs/runs">See the lists <svg class="arr"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="figures">
+      <div><div class="fig">$6,380.70</div><div class="cap">Up to, across 245 items</div></div>
+      <div><div class="fig">$4,761</div><div class="cap">Costco: 220 items, 30-day window</div></div>
+      <div><div class="fig">$1,619</div><div class="cap">Target: 25 items</div></div>
+    </div>
+    <p class="small-note">"Up to" because the store decides each claim, and a shopper who bought during an earlier sale is owed only the difference from what they paid.</p>
+  </section>
+
+  <!-- 4. How it works -->
+  <section id="how">
+    <p class="label">How it works</p>
+    <div class="pillars-head"><h2>It checks, so you don't have to</h2></div>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="n">[01]</span>
+        <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M42 14h66v122l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-10 6z" fill="url(#ht)"/><rect x="54" y="36" width="42" height="6" fill="#0e1110"/><rect x="54" y="54" width="30" height="5" fill="#0e1110"/><rect x="54" y="68" width="38" height="5" fill="#0e1110"/><rect x="54" y="96" width="42" height="7" fill="#0e1110"/></svg>
+        <div><h3>Drop a receipt in Box</h3><p>Or forward the order email to its inbox. A PDF, a photo or plain text.</p></div>
+      </article>
+      <article class="pillar">
+        <span class="n">[02]</span>
+        <svg viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="30" width="106" height="100" rx="8" fill="url(#ht)"/><rect x="22" y="30" width="106" height="22" fill="url(#ht2)"/><rect x="42" y="18" width="10" height="24" rx="3" fill="#3b4642"/><rect x="98" y="18" width="10" height="24" rx="3" fill="#2c3431"/><circle cx="98" cy="96" r="14" fill="#0e1110"/></svg>
+        <div><h3>It reads the store's rule</h3><p>Store, item, price paid and date, then the store's own refund window: 30 days at Costco, 14 at Target and Nike.</p></div>
+      </article>
+      <article class="pillar">
+        <span class="n">[03]</span>
+        <svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="58" fill="url(#ht)"/><circle cx="75" cy="75" r="44" fill="url(#ht2)"/><path d="M75 75V44M75 75l22 14" stroke="#0e1110" stroke-width="7" stroke-linecap="round"/></svg>
+        <div><h3>It checks every morning</h3><p>At 7am it wakes itself and reads today's price on the store's own site, until the window closes.</p></div>
+      </article>
+      <article class="pillar">
+        <span class="n">[04]</span>
+        <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M16 38h44l10 12h64v80H16z" fill="url(#ht)"/><rect x="16" y="58" width="118" height="72" fill="url(#ht2)"/><path d="M58 92l12 12 24-26" fill="none" stroke="#0e1110" stroke-width="8"/></svg>
+        <div><h3>It files the claim pack</h3><p>The day the price is lower: your receipt, today's price, the policy line and the message to send.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Why it has to be an agent -->
+  <div class="manifesto">
+    <p class="big">Stores already promise the money back. Almost nobody claims it, because someone has to check the price every day until the window closes.</p>
+    <div class="checker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="side">
+      <p><b>Adjuster</b> lives on its own Fly.io Sprite: a small computer that wakes itself every morning, does the checking and sleeps again. On a $1,000 TV that drops to $800, that check is worth $200.</p>
+      <p>It keeps your receipts and claim packs in Box. It holds no passwords or API keys: Box, its inbox and its model are reached through Sprites connectors, so nothing on the Sprite can leak them.</p>
+    </div>
+  </div>
+
+  <!-- 6. Stores and safety -->
+  <section id="rules">
+    <div class="split">
+      <div>
+        <p class="label">Stores it watches</p>
+        <h2>Three stores. Their own rules, quoted.</h2>
+      </div>
+      <div>
+        <div class="list list-group">
+          <details open><summary>Costco: 30 days from purchase</summary>
+            <div class="body"><q>Purchases that reduce in price within 30 days of the date of purchase are eligible for a price match.</q> For sale items, the claim must be made while the sale runs. <a href="https://customerservice.costco.com/app/answers/answer_view/a_id/628/loc/en_US">Costco's policy</a></div></details>
+          <details><summary>Target: 14 days, plus the 2026 holiday rule</summary>
+            <div class="body">Bought 1 Nov to 24 Dec: the lower price must come by 24 Dec. Same store's price only. <a href="https://help.target.com/help/subcategoryarticle?childcat=Price+Match+Guarantee&amp;parentcat=Policies+%26+Guidelines">Target's policy</a></div></details>
+          <details><summary>Nike: 14 days from purchase</summary>
+            <div class="body">Online orders at nike.com. <a href="https://www.nike.com/help/a/nike-price-adjustment-policy">Nike's policy</a></div></details>
+        </div>
+        <div class="list list-group">
+          <p class="label">What a receipt can't make it do</p>
+          <details><summary>Invent a price</summary><div class="body">The price must be printed on the receipt. A number the model makes up is dropped, and the store checks every claim against its own records.</div></details>
+          <details><summary>Send you to a lookalike site</summary><div class="body">A product link counts only if it is printed on the receipt and on the store's own domain. <span class="mono">target.com.evil.test</span> is refused.</div></details>
+          <details><summary>Turn a stranger's email into a claim</summary><div class="body">Only your own address feeds your records. Visitors who try it get a reply, never a claim.</div></details>
+          <details><summary>Leak a key</summary><div class="body">There is no key on the Sprite to leak. The Sprites gateway adds it on the way out, only for this Sprite.</div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Try it -->
+  <div class="try-tease" id="try">
+    <div class="frag f1">
+      <h4>What the Sprite holds</h4>
+      <div class="kv">Box connector <i class="toggle"></i></div>
+      <div class="kv">Inbox connector <i class="toggle"></i></div>
+      <div class="kv">Model connector <i class="toggle"></i></div>
+      <div class="kv">API keys on the Sprite <span>0</span></div>
+    </div>
+    <div class="frag f2">
+      <h4>Costco rule</h4>
+      <div class="chips"><span>30 days</span><span>from purchase</span><span class="on">until 17 Jan</span></div>
+    </div>
+    <div class="center">
+      <h2>Try the agent now</h2>
+      <p>Email it a receipt and watch it read it, find the rule and check today's price, in under a minute.</p>
+      <a class="btn solid" href="try.html">Try it now <svg class="arr"><use href="#arr"/></svg></a>
+    </div>
+    <div class="frag f3 chk">
+      <div><span>Read the receipt: <em>Costco, Derry sectional, $1,899.99</em></span></div>
+      <div><span>Checked costco.com: <em>$1,399.99 today</em></span></div>
+      <div><span>Filed the claim pack in Box</span></div>
+      <div class="wait"><span>Replying to your email</span></div>
+    </div>
+    <div class="frag f4">
+      <h4>Note filed in Box</h4>
+      <div class="kv"><span>Guests/ADJ-9PKV/answer.txt</span></div>
+      <div class="kv"><span>sha1 read back</span><span style="color:var(--mint)">matches</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div><span class="mark"></span><p class="tag">Money back when the price drops.</p></div>
+    <div class="col">
+      <h5>Try it</h5>
+      <a href="try.html">Email it a receipt</a>
+      <a href="activity.html">What it did on its own</a>
+      <a href="#how">How it works</a>
+    </div>
+    <div class="col">
+      <h5>Check every claim yourself</h5>
+      <a href="https://github.com/tomcode1000/adjuster">Source on GitHub</a>
+      <a href="https://github.com/tomcode1000/adjuster/tree/main/docs/runs">Run records</a>
+      <div class="cmd mono">python scripts/judge.py</div>
+    </div>
+  </div>
+  <div class="wrap base"><span>MIT licence. Built for the 12 Days of Hack-mas.</span><span>Runs on Fly.io Sprites. Records in Box.</span></div>
+</footer>
+</body>
+</html>

@@ -184,6 +184,7 @@ def costco_product_id(url: str) -> str:
 
 
 def _join(t: str) -> str:
+    t = re.sub(r"(\d)\s*\n\s*,\s*\n\s*(\d)", r"\1,\2", t)  # "$\n1\n,\n399" -> "$\n1,399"
     t = re.sub(r"\$\s*\n\s*(\d[\d,]*)\s*\n\s*\.\s*\n\s*(\d\d)", r"$\1.\2", t)
     return re.sub(r"\$\s*\n\s*(\d[\d,]*)", r"$\1", t)
 

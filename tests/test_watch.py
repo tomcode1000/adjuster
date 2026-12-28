@@ -177,40 +177,54 @@ from tests.test_prices import SV  # noqa: E402
 ORDER = {"store": "costco", "url": "https://www.costco.com/p/-/11072245", "price_paid_cents": 1999,
          "bought": "2026-12-15", "window_end": "2027-01-14"}
 BLOCKED = lambda u: prices.Price(url=u, cents=None, source="", status=429)  # noqa: E731
+SALE_DAY = date(2026, 12, 28)
+DERRY = {"text": SV["text"], "tiles": {"4000405025": "Derry Fabric Sectional\nOnline Only\nDerry Fabric Sectional\n"
+         "Item 1862077\nLimit 5.\n\n$\n1\n,\n399\n.\n99\n\nAfter $500 OFF\nBuy Online"}}
 
 
-def test_costco_blocked_page_uses_the_saving_not_the_warehouse_price():
-    # Clorox: warehouse $14.99 after $4 off, but costco.com sold it at $21.99 that day
-    src = watch.PriceSource(fetch=BLOCKED, costco_savings=lambda: SV)
-    pr, extra = src({**ORDER, "price_paid_cents": 2599, "url": "https://www.costco.com/p/-/100534416"})
-    assert pr.cents == 2599 - 400 and pr.source == "costco-warehouse-savings"
-    assert extra["product_page_status"] == 429 and extra["sale_ends"] == "2027-01-18"
+def src(fetch, sv=SV, today=SALE_DAY):
+    return watch.PriceSource(fetch=fetch, costco_savings=lambda: sv, today=today)
+
+
+def test_costco_online_only_sale_uses_the_lists_price_not_the_pages():
+    # live 28 Dec: page data $1,899.99, sale list "$1,399.99 after $500 off", online only
+    pr, extra = src(lambda u: prices.Price(url=u, cents=189999, source="json-ld", status=200), DERRY)(
+        {**ORDER, "url": "https://www.costco.com/p/-/4000405025", "price_paid_cents": 189999})
+    assert pr.cents == 139999 and pr.source == "costco-sale-list" and extra["product_page_cents"] == 189999
+    assert "online only" in extra["basis"]
+
+
+def test_costco_page_price_minus_the_instant_saving():
+    pr, extra = src(lambda u: prices.Price(url=u, cents=2199, source="json-ld", status=200))(
+        {**ORDER, "url": "https://www.costco.com/p/-/100534416"})
+    assert pr.cents == 2199 - 400 and "minus the $4.00 instant saving" in extra["basis"]
+
+
+def test_costco_blocked_page_uses_the_saving_if_bought_before_the_sale():
+    pr, extra = src(BLOCKED)({**ORDER, "price_paid_cents": 2599, "url": "https://www.costco.com/p/-/100534416"})
+    assert pr.cents == 2599 - 400 and extra["product_page_status"] == 429 and extra["sale_ends"] == "2027-01-18"
+    assert "before the $4.00 off (warehouse and online) began on 2026-12-21" in extra["basis"]
+    pr2, _ = src(BLOCKED)({**ORDER, "bought": "2026-12-22", "url": "https://www.costco.com/p/-/100534416"})
+    assert pr2.cents is None
 
 
 def test_costco_warehouse_only_saving_is_not_claimed_for_an_online_order():
     wh = {**SV, "tiles": {"5": "Wipes\nWarehouse Only\nWipes\nItem 1\n\n$\n9\n.\n99\n\nAfter $3 OFF"}}
-    src = watch.PriceSource(fetch=BLOCKED, costco_savings=lambda: wh)
-    assert src({**ORDER, "url": "https://www.costco.com/p/-/5"})[0].cents is None
+    pr, _ = src(lambda u: prices.Price(url=u, cents=1299, source="json-ld"), wh)({**ORDER, "url": "https://www.costco.com/p/-/5"})
+    assert pr.cents == 1299 and pr.source == "json-ld"
 
 
-def test_costco_save_tile_counts_only_if_bought_before_the_sale_started():
-    src = watch.PriceSource(fetch=BLOCKED, costco_savings=lambda: SV)
-    pr, extra = src(ORDER)
-    assert pr.cents == 1999 - 350 and "before the $3.50 off (warehouse and online) began on 2026-12-21" in extra["basis"]
-    pr2, _ = watch.PriceSource(fetch=BLOCKED, costco_savings=lambda: SV)({**ORDER, "bought": "2026-12-22"})
-    assert pr2.cents is None
+def test_costco_sale_not_running_today_changes_nothing():
+    pr, extra = src(lambda u: prices.Price(url=u, cents=2199, source="json-ld"), today=date(2027, 1, 19))(
+        {**ORDER, "url": "https://www.costco.com/p/-/100534416"})
+    assert pr.cents == 2199 and extra == {}
 
 
-def test_costco_page_price_wins_over_the_list():
-    calls = []
-    src = watch.PriceSource(fetch=lambda u: prices.Price(url=u, cents=1899, source="json-ld"),
-                            costco_savings=lambda: calls.append(1) or SV)
-    assert src(ORDER)[0].cents == 1899 and not calls
-
-
-def test_costco_item_not_on_the_list_is_no_price():
-    src = watch.PriceSource(fetch=BLOCKED, costco_savings=lambda: SV)
-    assert src({**ORDER, "url": "https://www.costco.com/p/-/4000364018"})[0].cents is None
+def test_costco_item_not_on_the_list_keeps_the_page_price():
+    pr, extra = src(lambda u: prices.Price(url=u, cents=79999, source="json-ld"))(
+        {**ORDER, "url": "https://www.costco.com/p/-/4000364018"})
+    assert pr.cents == 79999 and extra == {}
+    assert src(BLOCKED)({**ORDER, "url": "https://www.costco.com/p/-/4000364018"})[0].cents is None
 
 
 def test_last_day_is_cut_to_the_sale_end():
@@ -223,7 +237,7 @@ def test_claim_from_savings_list_says_how_and_the_cut_deadline(env):
     api, box, st, _ = env
     st.update_order(1, window_end="2027-01-20")
     st.db.execute("UPDATE orders SET status='watching'")
-    pr = prices.Price(url="https://www.costco.com/p/-/4000364018", cents=79999, source="costco-warehouse-savings")
+    pr = prices.Price(url="https://www.costco.com/p/-/4000364018", cents=79999, source="costco-sale-list")
     extra = {"basis": "bought 2026-12-15, before the $200.00 off began on 2026-12-21", "sale_ends": "2027-01-18"}
     watch.run(box, st, TODAY, lambda o: (pr, extra))
     t = text(api, "claim.txt")

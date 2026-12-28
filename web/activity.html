@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Adjuster did on its own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arr" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+</defs></svg>
+
+<header class="wrap top">
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#how">How it works</a>
+    <a href="try.html">Try it</a>
+    <a class="on" href="activity.html">What it did</a>
+  </nav>
+  <a class="mark" href="index.html" aria-label="Adjuster home"></a>
+  <a class="btn end" href="try.html">Try the agent <svg class="arr"><use href="#arr"/></svg></a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="label">What it did</p>
+    <h1>Nobody types into it. It wakes itself.</h1>
+    <p>Every 10 minutes for new receipts, and at 7am New York time for price checks. Then it sleeps.</p>
+  </div>
+
+  <div class="panel stats3">
+    <div><div class="fig" id="n-watch">–</div><div class="cap">orders watched</div></div>
+    <div><div class="fig" id="n-wake">–</div><div class="cap" id="c-wake">wake-ups</div></div>
+    <div><div class="fig" id="n-claim">–</div><div class="cap">found to claim so far</div></div>
+  </div>
+
+  <div class="panel" style="margin-top:12px;padding:clamp(24px,3vw,40px)">
+    <h2>Orders it is watching</h2>
+    <table class="ledger">
+      <thead><tr><th>Store</th><th>Item</th><th class="num">Paid</th><th class="num">Today</th><th>Last day</th><th>Status</th></tr></thead>
+      <tbody id="orders"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-top:12px;padding:clamp(24px,3vw,40px)">
+    <h2>Wake-ups</h2>
+    <div class="log" id="log"></div>
+  </div>
+  <p class="fine">Each wake-up is a Fly.io Sprites automation. The Sprite holds no API keys: Box, the inbox and the model are reached through Sprites connectors. Order numbers and email addresses are never shown here.</p>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div><span class="mark"></span><p class="tag">Money back when the price drops.</p></div>
+    <div class="col"><h5>Try it</h5><a href="try.html">Email it a receipt</a><a href="activity.html">What it did on its own</a><a href="index.html#how">How it works</a></div>
+    <div class="col"><h5>Check every claim yourself</h5><a href="https://github.com/tomcode1000/adjuster">Source on GitHub</a><a href="https://github.com/tomcode1000/adjuster/tree/main/docs/runs">Run records</a><div class="cmd mono">python scripts/judge.py</div></div>
+  </div>
+  <div class="wrap base"><span>MIT licence. Built for the 12 Days of Hack-mas.</span><span>Runs on Fly.io Sprites. Records in Box.</span></div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = c => c == null ? "" : "$" + (c / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const day = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+const NY = {timeZone: "America/New_York"};
+fetch("api/activity").then(r => r.json()).then(a => {
+  $("n-watch").textContent = a.watching;
+  $("n-wake").textContent = a.wakeups;
+  if (a.since) $("c-wake").textContent = "wake-ups since " + new Date(a.since).toLocaleDateString("en-GB", {day: "numeric", month: "short", ...NY});
+  const claim = a.orders.filter(o => o.status === "claim-ready").reduce((s, o) => s + (o.paid_cents - (o.today_cents || o.paid_cents)), 0);
+  $("n-claim").textContent = money(claim);
+  $("orders").innerHTML = a.orders.map(o => `<tr><td>${esc(o.store[0].toUpperCase() + o.store.slice(1))}</td><td>${esc(o.item)}</td>
+    <td class="num">${money(o.paid_cents)}</td><td class="num">${o.today_cents ? money(o.today_cents) : "no price yet"}</td>
+    <td>${day(o.last_day)}</td><td class="${o.status === "claim-ready" ? "claim" : ""}">${{watching: "Watching", "claim-ready": "Claim ready", closed: "Window closed"}[o.status]}</td></tr>`).join("")
+    || `<tr><td colspan="6">Nothing watched right now.</td></tr>`;
+  let last = "", html = "";
+  for (const e of a.events) {
+    const d = new Date(e.at);
+    const ds = d.toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", ...NY});
+    if (ds !== last) { html += `<h5>${ds}</h5>`; last = ds; }
+    html += `<div class="e"><time>${d.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", ...NY})}</time><span>${esc(e.text)}</span></div>`;
+  }
+  $("log").innerHTML = html || "<p class='fine'>No wake-ups recorded yet.</p>";
+}).catch(() => { $("log").innerHTML = "<p class='fine'>The agent didn't answer. Refresh to try again.</p>"; });
+</script>
+</body>
+</html>

@@ -9,3 +9,6 @@ __pycache__/
 report.xml
 state/
 .env*
+
+# Flow design frames (placeholder numbers)
+design/

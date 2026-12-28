@@ -23,6 +23,15 @@ OWNERS = tuple(a.strip().lower() for a in os.environ.get("ADJUSTER_OWNERS", "").
 INBOX = os.environ.get("ADJUSTER_INBOX", "")
 
 
+def nice(d: str) -> str:
+    """2027-01-14 -> 14 Jan 2027, for anything a person reads."""
+    try:
+        x = date.fromisoformat(d)
+    except (TypeError, ValueError):
+        return d or ""
+    return f"{x.day} {x:%b %Y}"
+
+
 def money(c: int) -> str:
     return f"${c / 100:,.2f}"
 
@@ -165,6 +174,8 @@ def mail_to_box(box: Box, st: State, folder: str, today: date, inbox: str = INBO
         mid = m.get("message_id") or m.get("id")
         if not mid or st.mail_known(mid) or "received" not in (m.get("labels") or []):
             continue
+        if re.search(r"\bADJ-[A-Z0-9]{4}\b", str(m.get("subject") or ""), re.I):
+            continue  # a try-it email from the website: the guest flow answers it
         who = sender(m)
         if who not in owners:
             st.mark_mail(mid, "ignored: not the owner")

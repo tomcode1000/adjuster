@@ -1,0 +1,7 @@
+DEMO RECEIPT (a sample for trying Adjuster; not a real purchase)
+NIKE
+Order #C01987654321
+Order Date: 12/20/2026
+Nike P-6000 Men's Shoes, White/Metallic Dark Grey, size 10   $135.00
+https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100
+Total $135.00
