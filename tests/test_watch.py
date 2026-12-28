@@ -228,3 +228,13 @@ def test_claim_from_savings_list_says_how_and_the_cut_deadline(env):
     watch.run(box, st, TODAY, lambda o: (pr, extra))
     t = text(api, "claim.txt")
     assert "How: bought 2026-12-15, before the $200.00 off began" in t and "Last day to claim: 2027-01-18" in t
+
+
+def test_first_check_of_a_new_receipt_touches_only_that_order(env):
+    api, box, st, folder = env
+    api.add_file(folder, "tv2.txt", COSTCO.replace(b"1190388472", b"1190388999"))
+    intake.run(box, st, today=TODAY)
+    seen = []
+    watch.run(box, st, TODAY, lambda o: seen.append(o["id"]) or (prices.Price(url=o["url"], cents=99999, source="x"), {}),
+              only={2})
+    assert seen == [2]

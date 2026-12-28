@@ -47,13 +47,14 @@ Every item, with its store item number: [Costco](docs/runs/2026-12-27-costco-war
 | Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
 | Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
 | Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
+| Wake-ups | Sprite automations: `new-receipts` every 10 minutes (a new receipt gets its note and first price check within minutes) and `daily-check` at 7am New York time |
 | The 7am wake-up | Sprite automation `daily-check`, `0 7 * * *` New York time; first run **exit 0** in 30 s, next runs 29 Dec – 2 Jan ([record](docs/runs/2026-12-28-price-check-live.json)) |
 | API keys in the agent's code, or env vars named like a key on the Sprite | **0** ([code check](tests/test_gateway.py) · [Sprite check](docs/runs/2026-12-27-sprite-checks.json)) |
 | A Sprite without the `agent:home` label calling Box, AgentMail or DeepSeek | **403** on all three ([record](docs/runs/2026-12-27-sprite-checks.json)) |
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Most the stores' own sale lists would refund one full-price buyer of each item, inside the window | **up to $6,380.70** across 245 items: Costco $4,761.70 ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)), Target $1,619.00 ([list](docs/runs/2026-12-27-target-weekly-ad-drops.json)) |
-| Tests | **128 passing** on every push, plus CodeQL |
+| Tests | **131 passing** on every push, plus CodeQL |
 
 ## For judges: verify it first (1 minute)
 
@@ -106,7 +107,7 @@ Box
 ```
 
 1. **You drop a receipt into `Adjuster/Receipts` in Box**: a PDF, a phone photo, a saved web page or the order email as text. Or you forward the order email to the agent's inbox, and it saves it into Receipts for you.
-2. **The agent on the Sprite lists the folder** and picks up every file it hasn't seen. It turns each one into text on the Sprite itself (`pdftotext` for PDFs, `tesseract` for photos).
+2. **Within 10 minutes the agent on the Sprite wakes, lists the folder** and picks up every file it hasn't seen, and checks a new order's price straight away. It turns each one into text on the Sprite itself (`pdftotext` for PDFs, `tesseract` for photos).
 3. **DeepSeek proposes the fields**: store, item, order number, price paid, purchase and delivery dates, product link.
 4. **Plain code checks every field against the receipt.** The price and order number must be printed on it, and the product link must be printed and on the store's own site. Anything that fails is dropped and read again with plain rules instead.
 5. **The store's window comes from a table**, never from the model: Costco 30 days, Target and Nike 14, plus Target's 2026 holiday rule, each with a link to the store's policy page.

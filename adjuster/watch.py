@@ -133,7 +133,9 @@ def status_note(order: dict, p: policies.Policy, pr: prices.Price | None, result
 
 
 def run(box: Box | None = None, st: State | None = None, today: date | None = None, price_of=None,
-        notify=None) -> dict:
+        notify=None, only: set[int] | None = None) -> dict:
+    """Check every watched order (the 7am run), or only the orders in `only`
+    (the first check of a receipt that just arrived)."""
     box, st = box or Box(), st or State()
     today = today or datetime.now(timezone.utc).date()
     price_of = price_of or PriceSource()
@@ -141,6 +143,8 @@ def run(box: Box | None = None, st: State | None = None, today: date | None = No
     out = []
     receipts = None
     for order in st.orders("watching"):
+        if only is not None and order["id"] not in only:
+            continue
         p = table.get(order["store"])
         if not p:
             continue
