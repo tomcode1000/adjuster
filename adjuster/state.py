@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS orders (
   bought TEXT, delivered TEXT, window_end TEXT, url TEXT,
   status TEXT, status_seq INTEGER DEFAULT 1, created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS mail (message_id TEXT PRIMARY KEY, result TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS checks (
+  order_id INTEGER, day TEXT, price_cents INTEGER, source TEXT, result TEXT, at TEXT,
+  PRIMARY KEY (order_id, day));
 """
 
 ORDER_FIELDS = ("receipt_file_id", "receipt_name", "store", "item", "order_no", "price_paid_cents",
@@ -56,6 +59,19 @@ class State:
     def mark_mail(self, message_id: str, result: str) -> None:
         self.db.execute("INSERT OR REPLACE INTO mail VALUES (?,?,?)", (message_id, result, now()))
         self.db.commit()
+
+    # one price read per order per day: a second wake the same day changes nothing,
+    # but a day the page didn't answer (no-price) is tried again on the next wake
+    def checked(self, order_id: int, day: str) -> bool:
+        return self.db.execute("SELECT 1 FROM checks WHERE order_id=? AND day=? AND result!='no-price'",
+                               (order_id, day)).fetchone() is not None
+
+    def add_check(self, order_id: int, day: str, cents: int | None, source: str, result: str) -> None:
+        self.db.execute("INSERT OR REPLACE INTO checks VALUES (?,?,?,?,?,?)", (order_id, day, cents, source, result, now()))
+        self.db.commit()
+
+    def checks(self, order_id: int) -> list[dict]:
+        return [dict(r) for r in self.db.execute("SELECT * FROM checks WHERE order_id=? ORDER BY day", (order_id,))]
 
     # orders
     def add_order(self, **f) -> int:

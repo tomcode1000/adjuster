@@ -1,0 +1,181 @@
+{
+ "what": "Adjuster's morning check, run live on the Sprite adjuster-home on 28 Dec 2026 (UTC): today's price for each watched order, read from the store's own site by Chromium on the Sprite.",
+ "price_reads": {
+  "nike": {
+   "url": "https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100",
+   "cents": 11500,
+   "source": "json-ld",
+   "title": "Nike P-6000 Men's Shoes - White/Metallic Dark Grey/Sail/Black - Size 6",
+   "in_stock": true,
+   "status": 200,
+   "fetched_at": "2026-12-28T11:40:09+00:00",
+   "price": "$115.00"
+  },
+  "target": {
+   "weekly_ad": "0003-20261227",
+   "tcin": "1011631699",
+   "cents": 1999,
+   "title": "Fit & Fresh Montauk lunch tote or Thermos 16-oz. food jar",
+   "ad_entry": {
+    "tcin": "1011631699",
+    "title": "Fit & Fresh Montauk lunch tote or Thermos 16-oz. food jar",
+    "price": "19.99",
+    "reg_price": "",
+    "start_date": null,
+    "end_date": null,
+    "fine_print": ""
+   },
+   "how": "Target's product pages show no price to the Sprite (its price service answers 435), so the price is the one in Target's weekly ad, captured as target.com/weekly-ad loads it and matched by the item number (TCIN) in the product link. The ad had 179 items, 109 with one plain price."
+  },
+  "costco_product_pages": [
+   {
+    "url": "https://www.costco.com/p/-/4000364018",
+    "status": 429,
+    "price": null,
+    "note": "this page refused the Sprite all day (too many requests); the home page and the savings list loaded"
+   },
+   {
+    "url": "https://www.costco.com/p/-/100534416",
+    "status": 200,
+    "price": "$21.99",
+    "source": "json-ld"
+   }
+  ],
+  "costco_warehouse_savings": {
+   "tiles": 207,
+   "with_final_price": 41,
+   "with_saving": 205,
+   "online": 176,
+   "valid": [
+    "2026-12-21",
+    "2027-01-18"
+   ],
+   "clorox": {
+    "product_id": "100534416",
+    "item": "2189436",
+    "channels": [
+     "warehouse",
+     "online"
+    ],
+    "discount_cents": 400,
+    "tile": "Clorox Disinfecting Wipes\nWarehouse\n \n&\n \nOnline\nClorox Disinfecting Wipes\nVariety pack, 5/85 ct\nItem 2189436\nLimit 5.\n\n$\n14\n.\n99\n\nAfter $4 OFF\nBuy Online",
+    "valid": [
+     "2026-12-21",
+     "2027-01-18"
+    ],
+    "list": "https://www.costco.com/o/-/warehouse-savings"
+   },
+   "url": "https://www.costco.com/o/-/warehouse-savings"
+  }
+ },
+ "finding": "Costco's savings list shows warehouse prices: Clorox wipes are $14.99 after $4 off in the warehouse but $21.99 on costco.com the same day. So when a product page won't answer, the agent uses only the saving itself (for orders bought before it began, on tiles that say Online), never the warehouse price.",
+ "daily_run": {
+  "intake": {
+   "today": "2026-12-28",
+   "receipts_folder": "https://app.box.com/folder/451697783632",
+   "forwarded": [],
+   "processed": [
+    {
+     "file": "demo-costco-clorox-2026-12-15.txt",
+     "order_id": 2,
+     "status": "watching",
+     "store": "costco",
+     "item": "Clorox Disinfecting Wipes, Variety pack, 5/85 ct",
+     "price_paid": "$18.99",
+     "window_end": "2027-01-14",
+     "missing": [],
+     "read_by": "model",
+     "status_file": {
+      "id": "2684160184702",
+      "name": "demo-costco-clorox-2026-12-15.status-1-watching.txt",
+      "sha1": "4688554f564b93d3a4ef61dd665ad5522d0a46f7"
+     }
+    }
+   ]
+  },
+  "watch": {
+   "today": "2026-12-28",
+   "checked": [
+    {
+     "order_id": 1,
+     "store": "costco",
+     "item": "TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV",
+     "result": "no-price",
+     "paid": "$999.99",
+     "today": null
+    },
+    {
+     "order_id": 2,
+     "store": "costco",
+     "item": "Clorox Disinfecting Wipes, Variety pack, 5/85 ct",
+     "result": "wait",
+     "paid": "$18.99",
+     "today": "$21.99"
+    }
+   ]
+  }
+ },
+ "demo_receipts": "Both receipts in this run are demo receipts made for the Adjuster demo (each says so in its first line or name): no real purchase.",
+ "automation": {
+  "how": "fly sprites automations get adjuster-home daily-check --json",
+  "record": {
+   "action": {
+    "after": "sleep_if_woken",
+    "argv": [
+     "sh",
+     "-c",
+     "mkdir -p /home/sprite/adjuster/runs && cd /home/sprite/adjuster/app && python3 -m adjuster daily > /home/sprite/adjuster/runs/$(date -u +%Y-%m-%dT%H%M).json 2>&1"
+    ],
+    "timeout": 1800,
+    "type": "exec"
+   },
+   "created_at": "2026-12-28T11:58:04Z",
+   "enabled": true,
+   "id": "Cvro5QdSWQVTx9-1tW321A",
+   "last_error": null,
+   "last_exit_code": 0,
+   "last_finished_at": "2026-12-28T11:58:47Z",
+   "last_triggered_at": "2026-12-28T11:58:17Z",
+   "name": "daily-check",
+   "next_run_at": "2026-12-29T12:00:00Z",
+   "next_runs": [
+    "2026-12-29T12:00:00Z",
+    "2026-12-30T12:00:00Z",
+    "2026-12-31T12:00:00Z",
+    "2027-01-01T12:00:00Z",
+    "2027-01-02T12:00:00Z"
+   ],
+   "updated_at": "2026-12-28T12:02:59Z",
+   "when": {
+    "expression": "0 7 * * *",
+    "timezone": "America/New_York",
+    "type": "cron"
+   }
+  },
+  "first_run_output": {
+   "intake": {
+    "today": "2026-12-28",
+    "receipts_folder": "https://app.box.com/folder/451697783632",
+    "forwarded": [],
+    "processed": []
+   },
+   "watch": {
+    "today": "2026-12-28",
+    "checked": [
+     {
+      "order_id": 1,
+      "store": "costco",
+      "item": "TCL 75\" Class - QM6K Pro Series - 4K UHD QD-Mini LED Smart TV",
+      "result": "no-price",
+      "paid": "$999.99",
+      "today": null
+     },
+     {
+      "order_id": 2,
+      "result": "already checked today"
+     }
+    ]
+   }
+  }
+ }
+}

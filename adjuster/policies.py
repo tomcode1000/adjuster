@@ -24,6 +24,16 @@ class Policy:
     source_url: str
     holiday: dict | None = None
     window_from: str = "purchase"
+    quote: str = ""
+    promo_rule: str = ""
+    claim_channels: dict | None = None
+
+    def rule_for(self, bought: date) -> tuple[str, str]:
+        """The policy sentence that applies to this purchase, and where it was read."""
+        h = self.holiday
+        if h and date.fromisoformat(h["bought_from"]) <= bought <= date.fromisoformat(h["bought_to"]):
+            return h.get("quote", ""), h.get("source_url", self.source_url)
+        return self.quote, self.source_url
 
     def window_end(self, bought: date, delivered: date | None = None) -> date:
         """Last day a claim is accepted; counts from delivery when the store does.
@@ -51,7 +61,8 @@ def load(path: Path = TABLE) -> dict[str, Policy]:
                       window_days=int(v["window_days"]), channel=v["channel"],
                       claim_url=v["claim_url"], exclusions=tuple(v["exclusions"]),
                       source_url=v["source_url"], holiday=v.get("holiday"),
-                      window_from=v.get("window_from", "purchase"))
+                      window_from=v.get("window_from", "purchase"), quote=v.get("quote", ""),
+                      promo_rule=v.get("promo_rule", ""), claim_channels=v.get("claim_channels"))
             for k, v in raw.items()}
 
 

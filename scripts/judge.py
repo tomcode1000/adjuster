@@ -100,6 +100,18 @@ def main() -> int:
     check(not bad and set(table) == {"costco", "target", "nike"}, f"every store window ({len(table)} stores) links to that store's own policy page",
           ", ".join(f"{p.name} {p.window_days}d" for p in table.values()))
 
+    from adjuster import prices
+    pc = json.loads((tr / "2026-12-28-price-check-live.json").read_text(encoding="utf-8"))
+    nk, tg, au = pc["price_reads"]["nike"], pc["price_reads"]["target"], pc["automation"]["record"]
+    ran = pc["automation"]["first_run_output"]["watch"]["checked"]
+    check(nk["status"] == 200 and nk["source"] == "json-ld" and nk["cents"] == 11500
+          and tg["cents"] == prices.to_cents(tg["ad_entry"]["price"])
+          and au["when"] == {"expression": "0 7 * * *", "timezone": "America/New_York", "type": "cron"}
+          and au["last_exit_code"] == 0 and au["enabled"] and len(ran) >= 1,
+          "the morning check ran on the Sprite: a 7am automation, exit 0, prices from the stores' own data",
+          f"Nike {nk['price']} (page data) · Target {prices.money(tg['cents'])} (weekly ad {tg['weekly_ad']}) · "
+          f"next run {au['next_run_at']}")
+
     pat = re.compile(r"(sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._-]{16,}|am_[A-Za-z0-9]{20,})")
     leaks = [str(f.relative_to(ROOT)) for f in (ROOT / "adjuster").rglob("*.py") if pat.search(f.read_text(encoding="utf-8"))]
     check(not leaks, "no API key anywhere in the agent's code: every call goes through a Sprites connector")

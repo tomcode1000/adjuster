@@ -12,7 +12,7 @@
 
 If the price drops within 14 to 30 days of buying, Costco, Target and Nike refund the difference. Almost nobody claims it, because someone has to check the price every day until the window closes.
 
-Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Its keys stay in **Sprites connectors**, never on the Sprite.
+Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Every morning at 7am it wakes itself, reads today's price on the store's own site, and the day it is lower it files a claim pack in Box: the receipt, today's price, the policy line and the message to send. Its keys stay in **Sprites connectors**, never on the Sprite.
 
 ## What it would have got you: up to $6,380.70
 
@@ -46,12 +46,14 @@ Every item, with its store item number: [Costco](docs/runs/2026-12-27-costco-war
 |---|---|
 | Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
 | Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
+| Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
+| The 7am wake-up | Sprite automation `daily-check`, `0 7 * * *` New York time; first run **exit 0** in 30 s, next runs 29 Dec – 2 Jan ([record](docs/runs/2026-12-28-price-check-live.json)) |
 | API keys in the agent's code, or env vars named like a key on the Sprite | **0** ([code check](tests/test_gateway.py) · [Sprite check](docs/runs/2026-12-27-sprite-checks.json)) |
 | A Sprite without the `agent:home` label calling Box, AgentMail or DeepSeek | **403** on all three ([record](docs/runs/2026-12-27-sprite-checks.json)) |
 | Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Most the stores' own sale lists would refund one full-price buyer of each item, inside the window | **up to $6,380.70** across 245 items: Costco $4,761.70 ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)), Target $1,619.00 ([list](docs/runs/2026-12-27-target-weekly-ad-drops.json)) |
-| Tests | **87 passing** on every push, plus CodeQL |
+| Tests | **128 passing** on every push, plus CodeQL |
 
 ## For judges: verify it first (1 minute)
 
@@ -63,7 +65,7 @@ python -m pip install pytest
 python scripts/judge.py
 ```
 
-It ends with `11 of 11 passed`. What it checks:
+It ends with `12 of 12 passed`. What it checks:
 
 1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
 2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
@@ -75,7 +77,8 @@ It ends with `11 of 11 passed`. What it checks:
 8. **Target's holiday rule is applied:** a 20 Dec purchase is not owed the 27 Dec drop; a 25 Dec purchase is.
 9. **The three stores' windows each link to the store's policy page.**
 10. **No API key anywhere in the agent's code.**
-11. **The full test suite passes.**
+11. **The morning check ran on the Sprite.** The saved automation is `daily-check` at 7am New York time, its run exited 0, and its prices match what the stores' own data said (Nike's page data, Target's ad entry).
+12. **The full test suite passes.**
 
 ## Who it is for
 
@@ -93,8 +96,13 @@ The store policies are there; what's missing is someone checking every day until
 Box
 └── Adjuster/
     └── Receipts/
-        ├── demo-costco-tcl-75.txt                      ← you drop a receipt here
-        └── demo-costco-tcl-75.status-1-watching.txt    ← the agent files its note beside it
+    │   ├── demo-costco-tcl-75.txt                      ← you drop a receipt here
+    │   └── demo-costco-tcl-75.status-1-watching.txt    ← the agent files its note beside it
+    └── Claims/
+        └── Costco-1190388472/                          ← the day the price drops
+            ├── demo-costco-tcl-75.txt                  ← a copy of the receipt
+            ├── price-2027-01-05.json · .png            ← today's price as read, and a screenshot
+            └── claim.txt                               ← amount, last day, policy line, message to send
 ```
 
 1. **You drop a receipt into `Adjuster/Receipts` in Box**: a PDF, a phone photo, a saved web page or the order email as text. Or you forward the order email to the agent's inbox, and it saves it into Receipts for you.
@@ -103,7 +111,9 @@ Box
 4. **Plain code checks every field against the receipt.** The price and order number must be printed on it, and the product link must be printed and on the store's own site. Anything that fails is dropped and read again with plain rules instead.
 5. **The store's window comes from a table**, never from the model: Costco 30 days, Target and Nike 14, plus Target's 2026 holiday rule, each with a link to the store's policy page.
 6. **The agent files a note beside the receipt**: *watching* with the last day to claim, *too late*, *a store I don't know yet*, or *I'm missing the product link* (drop a short note with the order number and the link, and it carries on).
-7. **It remembers on its own disk.** What it has read and what it is watching is kept in SQLite on the Sprite, which survives sleeps and restarts. Box keeps the owner's copy.
+7. **Every morning at 7am a Sprite automation wakes it.** For each order still inside its window it reads today's price from the store itself: the product page's own data for Costco and Nike, and Target's weekly ad for Target (matched by the item number in the link). It reads only the number in the store's data, never the page's text.
+8. **The day the price is lower, it files a claim pack** in `Adjuster/Claims/<store>-<order>/` and a note beside the receipt: *$200.00 back if you claim by 14 Jan*, with the folder link. If a page won't answer, that day has no price, and the next wake tries again; it never guesses. When the window closes it stops watching that order.
+9. **It remembers on its own disk.** What it has read and what it is watching is kept in SQLite on the Sprite, which survives sleeps and restarts. Box keeps the owner's copy.
 
 ## What a receipt can't make it do
 
@@ -116,6 +126,7 @@ A receipt, a product page or an email is written by someone else. Adjuster treat
 | A stranger emails the agent a fake "receipt" | Only the owner's own addresses are saved to Box. Anyone else's email is never saved, and its body is never even fetched. |
 | Code or a prompt on the Sprite tries to read a key | There is no key on the Sprite to read. The connector gateway adds it on the way out, and only for Sprites labelled `agent:home`. |
 | The record is changed afterwards | The agent never edits or deletes a Box file. Each new status is a new file, and Box's sha1 is read back. |
+| A product page says something odd, or won't load | Only the price in the store's structured data is read. A page that fails (Costco answered one page `429` on 28 Dec) is a day without a price, tried again on the next wake. Costco's sale list is warehouse pricing, so for an online order only the saving itself is used, and only if the order was bought before the sale began. |
 | Box's connector hiccups while its token renews | The agent waits and retries (5 s, 30 s, 2 min). It happened twice on 27 Dec: `500 oauth_unreachable`, cleared within minutes. |
 
 The first three rows and the last two have tests in [tests/](tests/). The label rule is Fly's connector policy, shown in the [Sprite check record](docs/runs/2026-12-27-sprite-checks.json).
@@ -125,7 +136,8 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 - **The agent's home.** Adjuster lives on one Sprite, `adjuster-home`. It pauses when idle, and its disk keeps the agent's memory (SQLite) and its tools (`pdftotext`, `tesseract`, a Chromium browser for store pages) across pauses.
 - **Connectors for every outside service.** Box, AgentMail and DeepSeek are each a Sprites connector. The agent calls `http://sprite.internal/v1/gateway/<connector>/…` and sends no `Authorization` header ([gateway.py](adjuster/gateway.py), [test](tests/test_gateway.py)).
 - **Access by label.** Each connector's access policy allows only Sprites labelled `agent:home`. A Sprite without the label gets `403` ([record](docs/runs/2026-12-27-sprite-checks.json)).
-- **Its own browser.** Chromium on the Sprite reads store pages: a Costco, a Target and a Nike product page all load (`200`), and Costco's and Nike's carry the price in the page data ([record](docs/runs/2026-12-27-sprite-checks.json)).
+- **It wakes itself.** A Sprites automation, `daily-check`, runs `python3 -m adjuster daily` at 7am New York time even while the Sprite sleeps, then lets it sleep again ([record](docs/runs/2026-12-28-price-check-live.json)).
+- **Its own browser.** Chromium on the Sprite reads the stores: Costco's and Nike's product pages carry the price in the page data, and Target's price comes from its weekly ad, which the Sprite captures as target.com loads it ([records](docs/runs/2026-12-28-price-check-live.json)).
 
 ## How Box is used
 
@@ -134,6 +146,7 @@ The first three rows and the last two have tests in [tests/](tests/). The label 
 | **The inbox**: you drop receipts into `Adjuster/Receipts` | `GET /2.0/folders/{id}/items` |
 | **The agent reads each receipt** | `GET /2.0/files/{id}/content` |
 | **The owner's record**: a status note beside every receipt, never edited | `POST /upload/files/content` (Box returns the sha1) |
+| **The claim pack**: receipt copy, today's price (JSON + screenshot), claim text | `GET /2.0/files/{id}/content`, then `POST /upload/files/content` |
 | **The agent's folders**, created on first run | `POST /2.0/folders` (an existing folder's `409` is reused) |
 
 ## Stores it watches
@@ -155,12 +168,20 @@ fly sprites create adjuster-home --label agent:home
 # on the Sprite
 sudo apt-get install -y poppler-utils tesseract-ocr
 git clone https://github.com/tomcode1000/adjuster && cd adjuster
+pip install playwright && python3 -m playwright install --with-deps chromium
 python3 -m adjuster intake        # reads new receipts in Box/Adjuster/Receipts and files notes beside them
+python3 -m adjuster watch         # today's price for every watched order; a claim pack on a drop
+python3 -m adjuster daily         # both, which is what the morning wake-up runs
+
+# on your machine: wake it every morning at 7am
+fly sprites automations create -s adjuster-home daily-check --cron '0 7 * * *' \
+  --timezone America/New_York --after sleep_if_woken --timeout 30m \
+  --exec -- sh -c 'cd ~/adjuster && python3 -m adjuster daily'
 ```
 
 Connector IDs are set with `ADJUSTER_BOX`, `ADJUSTER_AGENTMAIL` and `ADJUSTER_LLM`. To take forwarded emails, set `ADJUSTER_INBOX` (the agent's AgentMail address) and `ADJUSTER_OWNERS` (your own addresses, comma-separated) on the Sprite.
 
-To save the stores' sale lists again: `pip install playwright && python3 -m playwright install --with-deps chromium`, then `python3 scripts/fetch_sales.py docs/runs` on the Sprite.
+To save the stores' sale lists again: `python3 scripts/fetch_sales.py docs/runs` on the Sprite.
 
 Tests: `python -m pytest -q`.
 
@@ -169,7 +190,7 @@ Tests: `python -m pytest -q`.
 - **You send the claim.** Store chats and forms need your login, so Adjuster prepares the message, the link and the evidence, and you paste it. It never signs in as you.
 - **Three stores.** A store is added only when its policy is published and the Sprite's browser can read its product pages.
 - **The store you bought from.** It claims a drop at that store, which is what these policies cover, not a competitor's lower price.
-- **The run's purchase is a demo receipt** against a real product page and its real price.
+- **The runs' purchases are demo receipts** (each says so) against real product pages and their real prices.
 
 ## License
 
