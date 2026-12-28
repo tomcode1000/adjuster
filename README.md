@@ -41,6 +41,8 @@ Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a r
 
 What it does on its own, every wake-up, is on the [activity page](https://adjuster-home-b62pz.sprites.app/activity.html).
 
+**Run it on your computer (2 minutes, no accounts):** `python scripts/try_local.py web/samples/costco-sectional.txt` ([more](#run-it-yourself)).
+
 **Verify it (1 minute).** No account or key needed. One command re-checks the claims in this README from the saved records and prints PASS or FAIL for each:
 
 ```bash
@@ -82,7 +84,7 @@ It ends with `13 of 13 passed`. Checks 1 to 5 use the first receipt the agent re
 | Owner emailed by the agent the moment a claim was ready | **2**: Nike shoes, $20.00 back; Target lunch tote, *"$5.00 back: Fit & Fresh Montauk lunch tote (Target), claim by 9 Jan 2027"* ([screenshot](docs/assets/owner-email.jpg) · [record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Receipts written to steer the AI that got a wrong fact into a claim | **0 of 378**, read by an AI that obeys them; 378 of 378 with no checks ([eval](docs/runs/2026-12-28-injection-eval.json)) |
 | Live try-it runs from the website | **4 recorded**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, again from a PNG image of the receipt in 42 s, and once more from a Gmail address (the run in the [video](https://youtu.be/HnHZI5wbvGs)), agent steps 42 s; each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
-| Tests | **166 passing** on every push, plus CodeQL |
+| Tests | **170 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
 
@@ -274,7 +276,18 @@ Costco's product data shows the price before an instant saving: on 28 Dec the De
 
 ## Run it yourself
 
-Requirements: Python 3.11+, a Fly.io account with Sprites, and Box, AgentMail and DeepSeek connectors whose access policy allows the label `agent:home`.
+**On your own computer, no accounts or keys (2 minutes).** The agent's own receipt reader, store rules and price check, run locally on the sample receipts:
+
+```bash
+git clone https://github.com/tomcode1000/adjuster && cd adjuster
+python scripts/try_local.py web/samples/costco-sectional.txt    # reads it: Costco, $1,899.99, order 1190412870, claimable until 17 Jan
+pip install playwright && python -m playwright install chromium
+python scripts/try_local.py web/samples/nike-p6000.txt --live   # + today's price on nike.com: "$20.00 back: if you claim by 3 Jan 2027"
+```
+
+Any receipt works: a `.txt`, `.html` or `.pdf`, or an image if `tesseract` is installed. Filing in Box and email are the Sprite's job, through its connectors, so they don't run here.
+
+**On a Sprite, the full agent.** Requirements: Python 3.11+, a Fly.io account with Sprites, and Box, AgentMail and DeepSeek connectors whose access policy allows the label `agent:home`.
 
 ```bash
 # on your machine
