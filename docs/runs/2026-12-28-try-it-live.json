@@ -1,127 +1,193 @@
 {
- "what": "Two live try-it runs on 28 Dec 2026: a receipt emailed to the agent's inbox (traptep@agentmail.to) with the page's code, from a second AgentMail inbox in the same account, while the page polled the Sprite. Each step and its time is as the page showed it.",
- "site": "https://adjuster-home-b62pz.sprites.app/try.html",
- "samples": "web/samples/ (demo receipts for real products: each says DEMO RECEIPT in its first line)",
- "runs": [
-  {
-   "code": "ADJ-9PKV",
-   "created_at": "2026-12-28T13:15:33+00:00",
-   "updated_at": "2026-12-28T13:16:16+00:00",
-   "status": "done",
-   "sender": "a•••@agentmail.to",
-   "steps": [
+  "what": "Three live try-it runs on 28 Dec 2026: a receipt emailed to the agent's inbox (traptep@agentmail.to) with the page's code, from a second AgentMail inbox in the same account, while the page polled the Sprite. The third sent the Costco sample receipt as a PNG image attachment. Each step and its time is as the page showed it.",
+  "site": "https://adjuster-home-b62pz.sprites.app/try.html",
+  "samples": "web/samples/ (demo receipts for real products: each says DEMO RECEIPT in its first line)",
+  "runs": [
     {
-     "key": "received",
-     "title": "Email received",
-     "detail": "From a•••@agentmail.to: \"Trying Adjuster ADJ-9PKV\"",
-     "done": true,
-     "ms": null
+      "code": "ADJ-9PKV",
+      "created_at": "2026-12-28T13:15:33+00:00",
+      "updated_at": "2026-12-28T13:16:16+00:00",
+      "status": "done",
+      "sender": "a•••@agentmail.to",
+      "steps": [
+        {
+          "key": "received",
+          "title": "Email received",
+          "detail": "From a•••@agentmail.to: \"Trying Adjuster ADJ-9PKV\"",
+          "done": true,
+          "ms": null
+        },
+        {
+          "key": "read",
+          "title": "Read the receipt",
+          "detail": "Nike, Nike P-6000 Men's Shoes, White/Metallic Dark Grey, size 10, paid $135.00, on 20 Dec 2026, order C01987654321",
+          "done": true,
+          "ms": 1225
+        },
+        {
+          "key": "rule",
+          "title": "Looked up the store's rule",
+          "detail": "Nike: 14 days; claimable until 3 Jan 2027.",
+          "done": true,
+          "ms": 0
+        },
+        {
+          "key": "price",
+          "title": "Checked today's price on the store's site",
+          "detail": "$115.00 today, from the store's product page",
+          "done": true,
+          "ms": 8353
+        },
+        {
+          "key": "filed",
+          "title": "Filed it in Box",
+          "detail": "Adjuster/Guests/ADJ-9PKV: the email, its receipt and the answer. Box sha1 e371b389…",
+          "done": true,
+          "ms": 2784
+        },
+        {
+          "key": "replied",
+          "title": "Replied to your email",
+          "detail": "Sent to a•••@agentmail.to.",
+          "done": true,
+          "ms": 365
+        }
+      ],
+      "result": {
+        "headline": "$20.00 back",
+        "by": "if you claim by 3 Jan 2027. Nike sells it for $115.00 today; you paid $135.00.",
+        "quote": "",
+        "message": "Hello, I bought Nike P-6000 Men's Shoes, White/Metallic Dark Grey, size 10 (order C01987654321) on 20 Dec 2026 for $135.00. It is now $115.00 on https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100. Under your price adjustment policy I'd like the $20.00 difference refunded to my original payment. Thank you.",
+        "fine": "This is what the agent would tell you. It never files anything for a guest.",
+        "amount_cents": 2000
+      },
+      "summary": "Done. $20.00 back."
     },
     {
-     "key": "read",
-     "title": "Read the receipt",
-     "detail": "Nike, Nike P-6000 Men's Shoes, White/Metallic Dark Grey, size 10, paid $135.00, on 20 Dec 2026, order C01987654321",
-     "done": true,
-     "ms": 1225
+      "code": "ADJ-QMXE",
+      "created_at": "2026-12-28T13:20:17+00:00",
+      "updated_at": "2026-12-28T13:21:09+00:00",
+      "status": "done",
+      "sender": "a•••@agentmail.to",
+      "steps": [
+        {
+          "key": "received",
+          "title": "Email received",
+          "detail": "From a•••@agentmail.to: \"Trying Adjuster ADJ-QMXE\"",
+          "done": true,
+          "ms": null
+        },
+        {
+          "key": "read",
+          "title": "Read the receipt",
+          "detail": "Costco, Derry Fabric Sectional, paid $1,899.99, on 18 Dec 2026, order 1190412870",
+          "done": true,
+          "ms": 1805
+        },
+        {
+          "key": "rule",
+          "title": "Looked up the store's rule",
+          "detail": "Costco: 30 days; claimable until 17 Jan 2027.",
+          "done": true,
+          "ms": 0
+        },
+        {
+          "key": "price",
+          "title": "Checked today's price on the store's site",
+          "detail": "$1,399.99 today, from costco.com and Costco's sale list",
+          "done": true,
+          "ms": 34097
+        },
+        {
+          "key": "filed",
+          "title": "Filed it in Box",
+          "detail": "Adjuster/Guests/ADJ-QMXE: the email, its receipt and the answer. Box sha1 d11b8728…",
+          "done": true,
+          "ms": 2445
+        },
+        {
+          "key": "replied",
+          "title": "Replied to your email",
+          "detail": "Sent to a•••@agentmail.to.",
+          "done": true,
+          "ms": 441
+        }
+      ],
+      "result": {
+        "headline": "$500.00 back",
+        "by": "if you claim by 17 Jan 2027. Costco sells it for $1,399.99 today; you paid $1,899.99.",
+        "quote": "For members other than resellers, purchases that reduce in price within 30 days of the date of purchase are eligible for a price match.",
+        "message": "Hello, I bought Derry Fabric Sectional (order 1190412870) on 18 Dec 2026 for $1,899.99. It is now $1,399.99 on https://www.costco.com/p/-/4000405025. Under your price adjustment policy I'd like the $500.00 difference refunded to my original payment. Thank you.",
+        "fine": "This is what the agent would tell you. It never files anything for a guest.",
+        "amount_cents": 50000
+      },
+      "summary": "Done. $500.00 back."
     },
     {
-     "key": "rule",
-     "title": "Looked up the store's rule",
-     "detail": "Nike: 14 days; claimable until 3 Jan 2027.",
-     "done": true,
-     "ms": 0
-    },
-    {
-     "key": "price",
-     "title": "Checked today's price on the store's site",
-     "detail": "$115.00 today, from the store's product page",
-     "done": true,
-     "ms": 8353
-    },
-    {
-     "key": "filed",
-     "title": "Filed it in Box",
-     "detail": "Adjuster/Guests/ADJ-9PKV: the email, its receipt and the answer. Box sha1 e371b389…",
-     "done": true,
-     "ms": 2784
-    },
-    {
-     "key": "replied",
-     "title": "Replied to your email",
-     "detail": "Sent to a•••@agentmail.to.",
-     "done": true,
-     "ms": 365
+      "code": "ADJ-PNAA",
+      "created_at": "2026-12-28T13:43:51+00:00",
+      "updated_at": "2026-12-28T13:44:33+00:00",
+      "attachment": {
+        "filename": "costco-receipt-demo.png",
+        "content_type": "image/png",
+        "size": 59588,
+        "source": "web/samples/costco-sectional.png",
+        "read_by": "tesseract on the Sprite"
+      },
+      "status": "done",
+      "steps": [
+        {
+          "key": "received",
+          "title": "Email received",
+          "detail": "From a•••@agentmail.to: \"My receipt ADJ-PNAA\"",
+          "done": true,
+          "ms": null
+        },
+        {
+          "key": "read",
+          "title": "Read the receipt",
+          "detail": "Costco, Derry Fabric Sectional, paid $1,899.99, on 18 Dec 2026, order 1190412870",
+          "done": true,
+          "ms": 2620
+        },
+        {
+          "key": "rule",
+          "title": "Looked up the store's rule",
+          "detail": "Costco: 30 days; claimable until 17 Jan 2027.",
+          "done": true,
+          "ms": 0
+        },
+        {
+          "key": "price",
+          "title": "Checked today's price on the store's site",
+          "detail": "$1,399.99 today, from costco.com and Costco's sale list",
+          "done": true,
+          "ms": 32158
+        },
+        {
+          "key": "filed",
+          "title": "Filed it in Box",
+          "detail": "Adjuster/Guests/ADJ-PNAA: the email, its receipt and the answer. Box sha1 d11b8728…",
+          "done": true,
+          "ms": 3560
+        },
+        {
+          "key": "replied",
+          "title": "Replied to your email",
+          "detail": "Sent to a•••@agentmail.to.",
+          "done": true,
+          "ms": 547
+        }
+      ],
+      "result": {
+        "headline": "$500.00 back",
+        "by": "if you claim by 17 Jan 2027. Costco sells it for $1,399.99 today; you paid $1,899.99.",
+        "quote": "For members other than resellers, purchases that reduce in price within 30 days of the date of purchase are eligible for a price match.",
+        "message": "Hello, I bought Derry Fabric Sectional (order 1190412870) on 18 Dec 2026 for $1,899.99. It is now $1,399.99 on https://www.costco.com/p/-/4000405025. Under your price adjustment policy I'd like the $500.00 difference refunded to my original payment. Thank you.",
+        "fine": "This is what the agent would tell you. It never files anything for a guest.",
+        "amount_cents": 50000
+      },
+      "message": "Done. $500.00 back."
     }
-   ],
-   "result": {
-    "headline": "$20.00 back",
-    "by": "if you claim by 3 Jan 2027. Nike sells it for $115.00 today; you paid $135.00.",
-    "quote": "",
-    "message": "Hello, I bought Nike P-6000 Men's Shoes, White/Metallic Dark Grey, size 10 (order C01987654321) on 20 Dec 2026 for $135.00. It is now $115.00 on https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/JA7683-100. Under your price adjustment policy I'd like the $20.00 difference refunded to my original payment. Thank you.",
-    "fine": "This is what the agent would tell you. It never files anything for a guest.",
-    "amount_cents": 2000
-   },
-   "summary": "Done. $20.00 back."
-  },
-  {
-   "code": "ADJ-QMXE",
-   "created_at": "2026-12-28T13:20:17+00:00",
-   "updated_at": "2026-12-28T13:21:09+00:00",
-   "status": "done",
-   "sender": "a•••@agentmail.to",
-   "steps": [
-    {
-     "key": "received",
-     "title": "Email received",
-     "detail": "From a•••@agentmail.to: \"Trying Adjuster ADJ-QMXE\"",
-     "done": true,
-     "ms": null
-    },
-    {
-     "key": "read",
-     "title": "Read the receipt",
-     "detail": "Costco, Derry Fabric Sectional, paid $1,899.99, on 18 Dec 2026, order 1190412870",
-     "done": true,
-     "ms": 1805
-    },
-    {
-     "key": "rule",
-     "title": "Looked up the store's rule",
-     "detail": "Costco: 30 days; claimable until 17 Jan 2027.",
-     "done": true,
-     "ms": 0
-    },
-    {
-     "key": "price",
-     "title": "Checked today's price on the store's site",
-     "detail": "$1,399.99 today, from costco.com and Costco's sale list",
-     "done": true,
-     "ms": 34097
-    },
-    {
-     "key": "filed",
-     "title": "Filed it in Box",
-     "detail": "Adjuster/Guests/ADJ-QMXE: the email, its receipt and the answer. Box sha1 d11b8728…",
-     "done": true,
-     "ms": 2445
-    },
-    {
-     "key": "replied",
-     "title": "Replied to your email",
-     "detail": "Sent to a•••@agentmail.to.",
-     "done": true,
-     "ms": 441
-    }
-   ],
-   "result": {
-    "headline": "$500.00 back",
-    "by": "if you claim by 17 Jan 2027. Costco sells it for $1,399.99 today; you paid $1,899.99.",
-    "quote": "For members other than resellers, purchases that reduce in price within 30 days of the date of purchase are eligible for a price match.",
-    "message": "Hello, I bought Derry Fabric Sectional (order 1190412870) on 18 Dec 2026 for $1,899.99. It is now $1,399.99 on https://www.costco.com/p/-/4000405025. Under your price adjustment policy I'd like the $500.00 difference refunded to my original payment. Thank you.",
-    "fine": "This is what the agent would tell you. It never files anything for a guest.",
-    "amount_cents": 50000
-   },
-   "summary": "Done. $500.00 back."
-  }
- ]
+  ]
 }

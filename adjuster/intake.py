@@ -153,6 +153,29 @@ def _q(s: str) -> str:
     return urllib.parse.quote(s, safe="")
 
 
+ATTACHMENT_HOSTS = ("agentmail.to",)
+MAX_ATTACHMENT = 5_000_000
+
+
+def attachment(call, inbox: str, mid: str, aid: str, get=None) -> bytes:
+    """AgentMail answers the attachment call with a note carrying a short-lived
+    download link; the bytes are fetched from that link, and only from AgentMail's own CDN."""
+    import json
+    import urllib.request
+    from urllib.parse import urlparse
+    r = call("GET", f"/v0/inboxes/{_q(inbox)}/messages/{_q(mid)}/attachments/{_q(aid)}", raw=True)
+    if not r[:1] == b"{":
+        return r
+    url = json.loads(r).get("download_url") or ""
+    host = (urlparse(url).hostname or "").lower()
+    if urlparse(url).scheme != "https" or not any(host == h or host.endswith("." + h) for h in ATTACHMENT_HOSTS):
+        raise ValueError(f"attachment link not on AgentMail: {host or 'none'}")
+    if get:
+        return get(url)
+    with urllib.request.urlopen(url, timeout=30) as resp:
+        return resp.read(MAX_ATTACHMENT + 1)[:MAX_ATTACHMENT]
+
+
 def sender(m: dict) -> str:
     raw = str(m.get("from") or "")
     hit = re.search(r"<([^>]+)>", raw)
@@ -192,10 +215,10 @@ def mail_to_box(box: Box, st: State, folder: str, today: date, inbox: str = INBO
             if not aid or PurePath(fn.lower()).suffix not in (".pdf", *receipt.IMAGE_EXT):
                 continue
             try:
-                data = call("GET", f"/v0/inboxes/{_q(inbox)}/messages/{_q(mid)}/attachments/{_q(aid)}", raw=True)
+                data = attachment(call, inbox, mid, aid)
                 saved.append(box.upload(folder, f"email-{today.isoformat()}-{fn}", data,
                                         a.get("content_type") or "application/octet-stream")["name"])
-            except gateway.GatewayError:
+            except (gateway.GatewayError, ValueError, OSError):
                 pass
         st.mark_mail(mid, "saved")
         out.append({"message": mid, "result": "saved", "files": saved})

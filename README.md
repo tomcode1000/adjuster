@@ -15,9 +15,66 @@ If the price drops within 14 to 30 days of buying, Costco, Target and Nike refun
 
 Adjuster is the agent that checks. It lives on a **Fly.io Sprite**: you drop a receipt into **Box**, and it reads it, works out the store's refund window and files the last day to claim back beside the receipt. Every morning at 7am it wakes itself, reads today's price on the store's own site, and the day it is lower it files a claim pack in Box: the receipt, today's price, the policy line and the message to send. Its keys stay in **Sprites connectors**, never on the Sprite.
 
-**Try it now:** open [adjuster-home-b62pz.sprites.app/try.html](https://adjuster-home-b62pz.sprites.app/try.html), email a receipt with the code it gives you, and watch the agent work. It answers in under a minute.
+**What that looks like:** email it a Costco receipt for a $1,899.99 sectional, as text or an image, and about 45 seconds later it answers **$500.00 back**: the sectional is $1,399.99 on costco.com today, and Costco's 30-day window runs to 17 Jan ([three live runs](docs/runs/2026-12-28-try-it-live.json)). Across this week's Costco and Target sale lists, one full-price buyer is owed [up to **$6,380.70**](#what-it-would-have-got-you-up-to-638070).
+
+**Try it now:** [adjuster-home-b62pz.sprites.app/try.html](https://adjuster-home-b62pz.sprites.app/try.html) · **Live site:** [adjuster-home-b62pz.sprites.app](https://adjuster-home-b62pz.sprites.app/) · **What it did on its own:** [/activity.html](https://adjuster-home-b62pz.sprites.app/activity.html) · **Run records:** [docs/runs/](docs/runs/) · **Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/), on the Sprite `adjuster-home`
 
 [![Adjuster's website, served by the Sprite](docs/assets/site-index.jpg)](https://adjuster-home-b62pz.sprites.app/)
+
+## For judges: try it, then verify it (2 minutes)
+
+**Try it (1 minute).** Open the [try-it page](https://adjuster-home-b62pz.sprites.app/try.html). It gives you a code. Email any receipt from Costco, Target or Nike to `traptep@agentmail.to` with that code in the subject, or download one of the page's sample receipts and send that. The page shows each step as the agent does it, and the agent replies to your email with the same answer. Your receipt goes to a separate guests folder, and the agent never files anything for a guest.
+
+| What you see on the page | What the agent did |
+|---|---|
+| Email received | Found your code in its inbox (it checks every few seconds while your page is open) |
+| Read the receipt | Store, item, price paid, date, order number, product link, each checked against the receipt |
+| Looked up the store's rule | The window from [retailers.json](policies/retailers.json), quoted from the store's own page |
+| Checked today's price | Opened the store's own site in Chromium on the Sprite |
+| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 |
+| Replied to your email | The answer, the store's rule and the message you'd send the store |
+
+![The try-it page after a live run](docs/assets/site-try.jpg)
+
+What it does on its own, every wake-up, is on the [activity page](https://adjuster-home-b62pz.sprites.app/activity.html).
+
+**Verify it (1 minute).** No account or key needed. One command re-checks the claims in this README from the saved records and prints PASS or FAIL for each:
+
+```bash
+git clone https://github.com/tomcode1000/adjuster && cd adjuster
+python -m pip install pytest
+python scripts/judge.py
+```
+
+It ends with `12 of 12 passed`. What it checks:
+
+1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
+2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
+3. **The reading doesn't depend on the model.** Plain code, with no model, reads the same store, order number and price from the receipt that the agent used.
+4. **The deadline is the store's rule, not a guess.** 15 Dec + Costco's 30 days = 14 Jan 2027, 18 days after the run, exactly as the note says, and the note cites Costco's policy page.
+5. **The note cites the store's policy page.**
+6. **The $4,761.70 from Costco.** It adds up the saved Costco savings page again (220 items) and checks it is the page that was saved (sha1).
+7. **The $1,619.00 from Target.** The same for the saved Target weekly ad (25 items).
+8. **Target's holiday rule is applied:** a 20 Dec purchase is not owed the 27 Dec drop; a 25 Dec purchase is.
+9. **The three stores' windows each link to the store's policy page.**
+10. **No API key anywhere in the agent's code.**
+11. **The morning check ran on the Sprite.** The saved automation is `daily-check` at 7am New York time, its run exited 0, and its prices match what the stores' own data said (Nike's page data, Target's ad entry).
+12. **The full test suite passes.**
+
+## What it has done so far
+
+| | |
+|---|---|
+| Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
+| Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
+| Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
+| Wake-ups | `new-receipts` every 10 minutes, and `daily-check` at 7am New York time; its first run **exit 0** in 30 s, next runs 29 Dec – 2 Jan ([record](docs/runs/2026-12-28-price-check-live.json)) |
+| API keys in the agent's code, or env vars named like a key on the Sprite | **0** ([code check](tests/test_gateway.py) · [Sprite check](docs/runs/2026-12-27-sprite-checks.json)) |
+| A Sprite without the `agent:home` label calling Box, AgentMail or DeepSeek | **403** on all three ([record](docs/runs/2026-12-27-sprite-checks.json)) |
+| Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
+| Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
+| Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
+| Tests | **150 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
 
@@ -42,65 +99,6 @@ What the stores' own sale lists would refund **one buyer who paid full price for
 | Shark Rotator Pet Lift-Away · Shark Lift-Away LA486 | Target | $150 each |
 
 Every item, with its store item number: [Costco](docs/runs/2026-12-27-costco-warehouse-savings.json) · [Target](docs/runs/2026-12-27-target-weekly-ad-drops.json). The pages that were saved are next to them, and `python scripts/missed.py <file>` adds them up again. Only one fixed price drop per item is counted: no ranges on a group of products ("Save $350 - $1,000"), shop cards, % offers, buy-one-get-one, "starting at" prices or gift-card deals.
-
-**Built for:** [The 12 Days of Hack-mas](https://fly.io/hackmas/) (26 Dec 2026 – 1 Jan 2027) · **Runs on:** the Sprite `adjuster-home` (Sprites 2) · **Run records:** [docs/runs/](docs/runs/)
-
-## What it has done so far
-
-| | |
-|---|---|
-| Receipts read live on the Sprite, from Box | **1**: Costco order 1190388472, watched until 2027-01-14 ([run record](docs/runs/2026-12-27-intake-live.json)) |
-| Notes filed back to Box, checked against Box's own sha1 after download | **1 of 1 match** (`ce37f0ca…`) |
-| Morning price checks, read live by the Sprite's browser | **3 stores**: Nike $115.00 (page data), Target $19.99 (Target's weekly ad), Costco $21.99 online (page data) ([run record](docs/runs/2026-12-28-price-check-live.json)) |
-| Wake-ups | Sprite automations: `new-receipts` every 10 minutes (a new receipt gets its note and first price check within minutes) and `daily-check` at 7am New York time |
-| The 7am wake-up | Sprite automation `daily-check`, `0 7 * * *` New York time; first run **exit 0** in 30 s, next runs 29 Dec – 2 Jan ([record](docs/runs/2026-12-28-price-check-live.json)) |
-| API keys in the agent's code, or env vars named like a key on the Sprite | **0** ([code check](tests/test_gateway.py) · [Sprite check](docs/runs/2026-12-27-sprite-checks.json)) |
-| A Sprite without the `agent:home` label calling Box, AgentMail or DeepSeek | **403** on all three ([record](docs/runs/2026-12-27-sprite-checks.json)) |
-| Box files the agent has edited or deleted | **0**: every status is a new file, and Box's sha1 is read back |
-| Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
-| Most the stores' own sale lists would refund one full-price buyer of each item, inside the window | **up to $6,380.70** across 245 items: Costco $4,761.70 ([list](docs/runs/2026-12-27-costco-warehouse-savings.json)), Target $1,619.00 ([list](docs/runs/2026-12-27-target-weekly-ad-drops.json)) |
-| Live try-it runs from the website | **2**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
-| Tests | **149 passing** on every push, plus CodeQL |
-
-## For judges: try it, then verify it (2 minutes)
-
-**Try it (1 minute).** Open the [try-it page](https://adjuster-home-b62pz.sprites.app/try.html). It gives you a code. Email any receipt from Costco, Target or Nike to `traptep@agentmail.to` with that code in the subject, or download one of the page's sample receipts and send that. The page shows each step as the agent does it, and the agent replies to your email with the same answer. Your receipt goes to a separate guests folder, and the agent never files anything for a guest.
-
-| What you see on the page | What the agent did |
-|---|---|
-| Email received | Found your code in its inbox (it checks every few seconds while your page is open) |
-| Read the receipt | Store, item, price paid, date, order number, product link, each checked against the receipt |
-| Looked up the store's rule | The window from [retailers.json](policies/retailers.json), quoted from the store's own page |
-| Checked today's price | Opened the store's own site in Chromium on the Sprite |
-| Filed it in Box | `Adjuster/Guests/<code>/`: your email, the receipt and the answer, with Box's sha1 |
-| Replied to your email | The answer, the store's rule and the message you'd send the store |
-
-![The try-it page after a live run](docs/assets/site-try.jpg)
-
-What it does on its own, every wake-up, is on the [activity page](https://adjuster-home-b62pz.sprites.app/activity.html).
-
-**Verify it (1 minute).** No account or key needed. One command re-checks the claims above from the saved records and prints PASS or FAIL for each:
-
-```bash
-git clone https://github.com/tomcode1000/adjuster && cd adjuster
-python -m pip install pytest
-python scripts/judge.py
-```
-
-It ends with `12 of 12 passed`. What it checks:
-
-1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
-2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
-3. **The reading doesn't depend on the model.** Plain code, with no model, reads the same store, order number and price from the receipt that the agent used.
-4. **The deadline is the store's rule, not a guess.** 15 Dec + Costco's 30 days = 14 Jan 2027, 18 days after the run, exactly as the note says, and the note cites Costco's policy page.
-5. **The note cites the store's policy page.**
-6. **The $4,761.70 from Costco.** It adds up the saved Costco savings page again (220 items) and checks it is the page that was saved (sha1).
-7. **The $1,619.00 from Target.** The same for the saved Target weekly ad (25 items).
-8. **Target's holiday rule is applied:** a 20 Dec purchase is not owed the 27 Dec drop; a 25 Dec purchase is.
-9. **The three stores' windows each link to the store's policy page.**
-10. **No API key anywhere in the agent's code.**
-11. **The morning check ran on the Sprite.** The saved automation is `daily-check` at 7am New York time, its run exited 0, and its prices match what the stores' own data said (Nike's page data, Target's ad entry).
-12. **The full test suite passes.**
 
 ## Who it is for
 

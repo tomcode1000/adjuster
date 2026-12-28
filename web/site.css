@@ -236,3 +236,11 @@ table.ledger { width: 100%; border-collapse: collapse; font-size: 14px; margin-t
 .code.mono { font-family: "Geist Mono", monospace; font-weight: 400; letter-spacing: -.02em; }
 
 .page-head p.label { color: var(--mint); font-size: 12px; margin: 0 0 16px; }
+
+.code-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 8px 0 22px; }
+.code-row .code { margin: 0; cursor: pointer; }
+.btn.copied, .addr button.copied { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
+.addr span { user-select: all; }
+.code { user-select: all; }
+.rcpt-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 3px; transition: transform .15s; }
+a:hover .rcpt-img { transform: translateY(-2px); }

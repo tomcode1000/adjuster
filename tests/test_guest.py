@@ -194,7 +194,7 @@ def test_site_limits_codes_per_visitor(site):
 def test_site_serves_pages_but_nothing_outside_web(site):
     base, *_ = site
     assert req(base + "/")[0] == 200 and b"Get paid when the price drops" in req(base + "/")[1]
-    assert req(base + "/try.html")[0] == 200 and req(base + "/samples/costco-sectional.txt")[0] == 200
+    assert req(base + "/try.html")[0] == 200 and req(base + "/samples/costco-sectional.png")[0] == 200
     assert req(base + "/../adjuster/gateway.py")[0] == 404
     assert req(base + "/%2e%2e/pyproject.toml")[0] == 404
 
@@ -219,3 +219,15 @@ def test_samples_are_marked_demo_and_read_as_the_store():
         assert t.startswith("DEMO RECEIPT")
         o = receipt.read(t, None, TODAY)
         assert o.store in ("costco", "nike", "target") and not o.missing(), (f.name, o)
+
+
+def test_attachment_is_fetched_from_agentmails_download_link_only():
+    note = json.dumps({"attachment_id": "a1", "download_url": "https://cdn.agentmail.to/x/receipt.png?sig=1"}).encode()
+    got = []
+    data = intake.attachment(lambda *a, **k: note, INBOX, "m1", "a1", get=lambda u: got.append(u) or b"PNG")
+    assert data == b"PNG" and got == ["https://cdn.agentmail.to/x/receipt.png?sig=1"]
+    for bad in ("https://evil.test/x.png", "http://cdn.agentmail.to/x.png", "https://agentmail.to.evil.test/x"):
+        with pytest.raises(ValueError):
+            intake.attachment(lambda *a, **k: json.dumps({"download_url": bad}).encode(), INBOX, "m1", "a1",
+                              get=lambda u: pytest.fail("must not fetch"))
+    assert intake.attachment(lambda *a, **k: b"\x89PNG raw", INBOX, "m1", "a1") == b"\x89PNG raw"

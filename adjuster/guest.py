@@ -21,7 +21,7 @@ from pathlib import PurePath
 
 from . import gateway, policies, receipt
 from .box import ROOT_NAME, Box
-from .intake import _q, money, nice, sender
+from .intake import _q, attachment, money, nice, sender
 from .state import State, now
 
 CODE_RE = re.compile(r"\bADJ-([A-Z0-9]{4})\b", re.I)
@@ -148,9 +148,9 @@ def handle(st: State, box: Box, call, inbox: str, code: str, m: dict, ask, price
     for a in full.get("attachments") or []:
         fn, aid = a.get("filename") or "", a.get("attachment_id") or ""
         if aid and PurePath(fn.lower()).suffix in (".pdf", ".txt", *receipt.IMAGE_EXT) and (a.get("size") or 0) < 5_000_000:
-            data = call("GET", f"/v0/inboxes/{_q(inbox)}/messages/{_q(mid)}/attachments/{_q(aid)}", raw=True)
-            files.append((fn, data))
             try:
+                data = attachment(call, inbox, mid, aid)
+                files.append((fn, data))
                 text += "\n\n" + receipt.extract_text(fn, data)
             except Exception:
                 pass

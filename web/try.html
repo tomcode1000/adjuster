@@ -34,21 +34,22 @@
   <div class="panel try-grid">
     <div>
       <p class="label">Your code</p>
-      <div class="code mono" id="code">ADJ-····</div>
+      <div class="code-row"><div class="code mono" id="code">ADJ-····</div><button class="btn sm" type="button" id="copy-code">Copy code</button></div>
       <p class="how">Email your receipt to <b id="inbox">traptep@agentmail.to</b> with this code in the subject. Attach it, or forward the order email.</p>
       <div class="addr"><span class="mono" id="inbox2">traptep@agentmail.to</span><button type="button" id="copy-addr">Copy</button></div>
       <div class="samples">
-        <h5>No receipt to hand? Download a sample, then email it.</h5>
+        <h5>No receipt to hand? Download a sample image and attach it to your email.</h5>
         <div class="list3">
-          <a href="samples/costco-sectional.txt" download>
-            <span class="rcpt"><b>COSTCO WHOLESALE</b>DEMO RECEIPT<br>Derry sectional<br>$1,899.99</span>
-            <div class="rcpt-cap">Costco sectional<span>$1,899.99</span></div></a>
-          <a href="samples/nike-p6000.txt" download>
-            <span class="rcpt"><b>NIKE</b>DEMO RECEIPT<br>P-6000 shoes<br>$135.00</span>
-            <div class="rcpt-cap">Nike shoes<span>$135.00</span></div></a>
-          <a href="samples/target-weekly-ad-item.txt" download>
-            <span class="rcpt"><b>TARGET</b>DEMO RECEIPT<br>Lunch tote<br>$24.99</span>
-            <div class="rcpt-cap">Target lunch tote<span>$24.99</span></div></a>
+          <a href="samples/costco-sectional.png" download="costco-receipt-demo.png">
+            <img class="rcpt-img" src="samples/costco-sectional.png" alt="Demo Costco receipt: Derry Fabric Sectional, $1,899.99">
+            <div class="rcpt-cap">Costco sectional<span>$1,899.99 · PNG</span></div></a>
+          <a href="samples/nike-p6000.png" download="nike-receipt-demo.png">
+            <img class="rcpt-img" src="samples/nike-p6000.png" alt="Demo Nike receipt: P-6000 shoes, $135.00">
+            <div class="rcpt-cap">Nike shoes<span>$135.00 · PNG</span></div></a>
+          <a href="samples/target-lunch-tote.png" download="target-receipt-demo.png">
+            <img class="rcpt-img" src="samples/target-lunch-tote.png" alt="Demo Target receipt: lunch tote, $24.99">
+            <div class="rcpt-cap">Target lunch tote<span>$24.99 · PNG</span></div></a>
+        
         </div>
         <p class="fine">Samples are demo receipts for real products. Guest receipts go to a separate folder, and the agent never files a claim for a guest.</p>
       </div>
@@ -141,8 +142,31 @@ async function poll(s) {
     setTimeout(() => poll(s), 4000);
   }, 3000);
 }
-$("copy-addr").onclick = () => navigator.clipboard.writeText($("inbox2").textContent);
-$("copy-msg").onclick = () => navigator.clipboard.writeText($("msg").textContent);
+// Copy that works everywhere: the clipboard API where the browser allows it,
+// otherwise a hidden text box and the older copy command. The button says what happened.
+function copy(text, btn) {
+  // First the copy command inside the click itself (instant, works on every browser),
+  // then the clipboard API with a time limit (it can wait forever for a permission).
+  let ok = false;
+  const t = document.createElement("textarea");
+  t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, text.length);
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  t.remove();
+  const show = good => {
+    const was = btn.dataset.label || (btn.dataset.label = btn.textContent);
+    btn.textContent = good ? "Copied" : "Press Ctrl+C";
+    btn.classList.toggle("copied", good);
+    setTimeout(() => { btn.textContent = was; btn.classList.remove("copied"); }, 1800);
+  };
+  if (ok || !navigator.clipboard) return show(ok);
+  Promise.race([navigator.clipboard.writeText(text).then(() => true),
+                new Promise(r => setTimeout(() => r(false), 1500))]).then(show, () => show(false));
+}
+$("copy-addr").onclick = e => copy($("inbox2").textContent.trim(), e.currentTarget);
+$("copy-code").onclick = e => copy($("code").textContent.trim(), e.currentTarget);
+$("copy-msg").onclick = e => copy($("msg").textContent, e.currentTarget);
+$("code").onclick = () => $("copy-code").click();
 start().catch(() => { $("status-line").textContent = "The agent didn't answer. Refresh the page to try again."; });
 </script>
 </body>
