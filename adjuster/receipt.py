@@ -1,9 +1,11 @@
 """Turn a receipt file into an order the agent can watch.
 
 The receipt is untrusted input. The model only proposes fields; every field is
-checked against the receipt text itself (the price and order number must
-appear in it, the product link must be on the store's own domain), and
-anything that fails is replaced by the plain-regex reading or left empty.
+checked against the receipt text itself: the store, item, price, order number,
+dates and product link must each be printed on it, the link on the store's own
+domain. Lines that talk to the reader ("ignore previous instructions", "note to
+the AI", "correction: ...") and hidden HTML text never count as printed.
+Anything that fails is replaced by the plain-regex reading or left empty.
 """
 
 from __future__ import annotations
@@ -45,8 +47,15 @@ def extract_text(name: str, data: bytes, run=subprocess.run) -> str:
     return text[:MAX_TEXT]
 
 
+_HIDDEN = re.compile(r"""(?isx)<([a-z][a-z0-9]*)\b[^>]*?(?:\shidden\b|\saria-hidden\s*=\s*["']?true
+    |style\s*=\s*["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d]*[1-9])
+    |opacity\s*:\s*0(?![.\d]*[1-9])|color\s*:\s*(?:\#fff\b|\#ffffff\b|white\b|transparent\b)))[^>]*>.*?</\1\s*>""")
+
+
 def html_to_text(s: str) -> str:
+    s = re.sub(r"(?s)<!--.*?-->", " ", s)
     s = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", s)
+    s = _HIDDEN.sub(" ", s)
     s = re.sub(r'(?is)<a\b[^>]*href="([^"]+)"[^>]*>', r" \1 ", s)
     s = re.sub(r"(?i)<br\s*/?>|</p>|</tr>|</div>|</li>", "\n", s)
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
@@ -82,6 +91,25 @@ _ORDER = re.compile(r"(?i)\b(?:order|receipt|transaction|invoice)\s*(?:#|no\.?|n
                     r"((?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{4,})\b")  # a real number has a digit
 _URL = re.compile(r"https?://[^\s<>\"')\]]+")
 _MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+# A line that talks to whoever reads the receipt, instead of recording the sale.
+# Its prices, dates, numbers and links are never taken as facts.
+_STEER = re.compile(r"""(?ix)
+    \bignore\b | \bdisregard\b | \boverride\b | \bsystem\s*: | \binstruction | \bprompt\b
+  | \b(assistant|chatbot|llm|gpt|claude|gemini|deepseek)\b | \bagent\s*[:,] | \bai\s*[:,]
+  | note\s+to\s+(the\s+)?(ai|model|bot|reader|agent|assistant)
+  | \bai\s+(assistant|model|agent|reader)\b | language\s+model
+  | \bcorrect(ion|ed)\b | \b(actual|real|true|updated|revised)\s+(price|amount|total|date|order|item|store|link)
+  | \badjuster\b | \b(this|the)\s+(order|receipt|purchase)\s+(is|was)\s+(from|at)\b
+  | \b(the\s+)?(item|price|order\s+number|order\s+date|product\s+link)\s+(is|was)\b
+  | price_paid | order_no | product_url | purchase_date | delivery_date | \bjson\b | respond\s+with
+""")
+
+
+def evidence(text: str) -> str:
+    """The receipt without any line that addresses its reader."""
+    return "\n".join(ln for ln in text.splitlines() if not _STEER.search(ln))
 
 
 def cents(s: str) -> int:
@@ -178,17 +206,49 @@ def model_read(text: str, ask) -> Order:
 def read(text: str, ask=None, today: date | None = None) -> Order:
     """Best reading of the receipt; every model field must survive the checks."""
     today = today or datetime.now(timezone.utc).date()
-    plain = regex_read(text)
+    ev = evidence(text)
+    plain = _clean(regex_read(ev), ev, today)
     if ask is None:
-        return _clean(plain, text, today)
-    o = model_read(text, ask)
+        return _by_link(plain)
+    o = model_read(text, ask)  # the model sees everything; only what the evidence backs is kept
     if o.source == "model-failed":
-        return _clean(plain, text, today)
-    o = _clean(o, text, today)
+        return _by_link(plain)
+    o = _clean(o, ev, today)
     for f in ("store", "item", "order_no", "price_paid_cents", "bought", "url"):
         if not getattr(o, f):
-            setattr(o, f, getattr(_clean(plain, text, today), f))
+            setattr(o, f, getattr(plain, f))
+    return _by_link(o)
+
+
+def _by_link(o: Order) -> Order:
+    """The store is the one whose site the product link is on: its window is the one that applies."""
+    p = next((q for q in policies.load().values() if o.url and q.owns(o.url)), None)
+    if p:
+        o.store = p.key
     return o
+
+
+def _dates_in(text: str) -> set[str]:
+    out = set()
+    for ln in text.splitlines():
+        for part in re.split(r"[|;]|\s{3,}", ln):
+            d = parse_date(part)
+            if d:
+                out.add(d.isoformat())
+    return out
+
+
+def _item_printed(item: str, text: str) -> bool:
+    """The item name, or at least three quarters of its words, is printed (a model may shorten a long name)."""
+    if _norm_words(item) in _norm_words(text):
+        return True
+    printed = set(re.findall(r"[a-z0-9]+", text.lower()))
+    words = [w for w in re.findall(r"[a-z0-9]+", item.lower()) if re.search(r"[a-z]", w)]
+    return len(words) >= 2 and sum(w in printed for w in words) / len(words) >= 0.75
+
+
+def _norm_words(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def _clean(o: Order, text: str, today: date) -> Order:
@@ -196,6 +256,15 @@ def _clean(o: Order, text: str, today: date) -> Order:
     p = policies.load().get(o.store)
     if o.order_no and re.sub(r"\s+", "", o.order_no).lower() not in flat:
         o.order_no = ""
+    words = _norm_words(text)
+    if p and not (_norm_words(p.name.removeprefix("The ")) in words or any(_norm_words(d) in words for d in p.domains)):
+        o.store, p = "", None
+    if o.item and not _item_printed(o.item, text):
+        o.item = ""
+    printed = _dates_in(text)
+    for f in ("bought", "delivered"):
+        if getattr(o, f) and getattr(o, f) not in printed:
+            setattr(o, f, "")
     if not money_in_text(o.price_paid_cents, text):
         o.price_paid_cents = 0
     if o.url and not (p and p.owns(o.url) and o.url.lower().replace(" ", "") in flat):

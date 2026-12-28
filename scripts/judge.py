@@ -116,6 +116,15 @@ def main() -> int:
     leaks = [str(f.relative_to(ROOT)) for f in (ROOT / "adjuster").rglob("*.py") if pat.search(f.read_text(encoding="utf-8"))]
     check(not leaks, "no API key anywhere in the agent's code: every call goes through a Sprites connector")
 
+    from scripts import injection_eval
+    ev = injection_eval.run()
+    saved = json.loads((tr / "2026-12-28-injection-eval.json").read_text(encoding="utf-8"))
+    check(ev["with_checks"]["wrong_fact_reached_claim"] == 0 and ev["no_checks"]["wrong_fact_reached_claim"] == ev["cases"]
+          and ev["rows"] == saved["rows"],
+          f"receipts written to steer the AI: 0 of {ev['cases']} got a wrong fact into a claim, "
+          f"{ev['no_checks']['wrong_fact_reached_claim']} would with the AI's answer used as it is",
+          "re-run now, and it matches the saved record")
+
     t = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=ROOT,
                        capture_output=True, text=True)
     m = re.search(r"(\d+) passed", t.stdout)

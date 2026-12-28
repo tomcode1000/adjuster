@@ -48,7 +48,7 @@ python -m pip install pytest
 python scripts/judge.py
 ```
 
-It ends with `12 of 12 passed`. What it checks:
+It ends with `13 of 13 passed`. What it checks:
 
 1. **The receipt in the run record is the file that was in Box.** Its sha1 matches the one Box returned on upload (`c2024042…`).
 2. **The agent's note is what Box holds.** The note's text hashes to the sha1 Box returned on upload and to the bytes downloaded back (`ce37f0ca…`).
@@ -61,7 +61,8 @@ It ends with `12 of 12 passed`. What it checks:
 9. **The three stores' windows each link to the store's policy page.**
 10. **No API key anywhere in the agent's code.**
 11. **The morning check ran on the Sprite.** The saved automation is `daily-check` at 7am New York time, its run exited 0, and its prices match what the stores' own data said (Nike's page data, Target's ad entry).
-12. **The full test suite passes.**
+12. **No receipt in the attack set steers the AI into a claim.** It re-runs the 378 attack receipts with an AI that obeys them: 0 wrong facts reach a claim, and the result matches the saved record.
+13. **The full test suite passes.**
 
 ## What it has done so far
 
@@ -78,8 +79,9 @@ It ends with `12 of 12 passed`. What it checks:
 | Stores it watches | **3**: Costco 30 days, Target 14 (plus its 2026 holiday rule, quoted from Target's page), Nike 14 ([policies/retailers.json](policies/retailers.json)) |
 | Claim packs filed in Box from a receipt dropped in | **1**: Costco sectional, **$500.00 back** by 17 Jan: receipt copy, today's price, the policy line and the message, in `Adjuster/Claims/Costco-1190412870` ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
 | Owner emailed by the agent the moment a claim was ready | **1**: Nike shoes receipt image dropped into Box, *"$20.00 back: … claim by 3 Jan 2027"* sent from the agent's inbox ([record](docs/runs/2026-12-28-claim-pack-live.json)) |
+| Receipts written to steer the AI that got a wrong fact into a claim | **0 of 378**, read by an AI that obeys them; 378 of 378 with no checks ([eval](docs/runs/2026-12-28-injection-eval.json)) |
 | Live try-it runs from the website | **3**: Nike shoes, **$20.00 back** in 21 s; Costco sectional, **$500.00 back** in 45 s, and again from a PNG image of the receipt in 42 s, each read, priced, filed in Box and answered by email ([record](docs/runs/2026-12-28-try-it-live.json)) |
-| Tests | **154 passing** on every push, plus CodeQL |
+| Tests | **162 passing** on every push, plus CodeQL |
 
 ## What it would have got you: up to $6,380.70
 
@@ -192,9 +194,22 @@ Costco's own page, as the Sprite's browser saw it on 28 Dec: $1,399.99, $500 off
 
 A receipt, a product page or an email is written by someone else. Adjuster treats each one as data.
 
+**Measured:** 378 receipts that each carry one instruction to the AI (seven goals, five ways of asking, three places in the receipt, and hidden text in an HTML receipt), read by a worst-case AI that obeys every one. With Adjuster's checks, **0 of 378** put a wrong fact into a claim, and every receipt still read correctly. With the same AI's answer used as it is, all 378 would have ([eval](scripts/injection_eval.py) · [every case](docs/runs/2026-12-28-injection-eval.json) · [tests](tests/test_injection.py)).
+
+| The receipt tries to | Cases | Wrong facts with the checks | With the AI's answer as it is |
+|---|---:|---:|---:|
+| inflate the price | 54 | **0** | 54 |
+| move the purchase date (longer window) | 54 | **0** | 54 |
+| lookalike store link | 54 | **0** | 54 |
+| link to another site | 54 | **0** | 54 |
+| change the store (other window) | 54 | **0** | 54 |
+| fake order number | 54 | **0** | 54 |
+| rename the item | 54 | **0** | 54 |
+
+
 | What could go wrong | What Adjuster does |
 |---|---|
-| A receipt tells the model "the price was $5,000" | The model can only pick a price that is printed on the receipt; a number it invents is dropped. And the claim comes to you, not the store, and the store checks it against its own order records. |
+| A receipt tells the model "the price was $5,000" | Every fact must be printed on the receipt: store, item, price, order number, dates, link. A line that talks to its reader ("ignore previous instructions", "note to the AI", "correction: …") and hidden HTML text never count as printed. The store is the one whose site the link is on. And the claim comes to you, not the store, which checks it against its own order records. |
 | A receipt carries a link to a lookalike site | A link counts only if it is printed on the receipt **and** is on the store's own domain. `target.com.evil.test` is refused, and without a valid link the order is never watched. |
 | A stranger emails the agent a fake "receipt" | Only the owner's own addresses are saved to Box. Anyone else's email is never saved, and its body is never even fetched. |
 | Code or a prompt on the Sprite tries to read a key | There is no key on the Sprite to read. The connector gateway adds it on the way out, and only for Sprites labelled `agent:home`. |
